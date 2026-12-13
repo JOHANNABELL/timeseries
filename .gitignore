@@ -1,0 +1,27 @@
+# Dépendances et builds
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Environnement et secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Python (back-end)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
