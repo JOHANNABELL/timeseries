@@ -1,0 +1,1683 @@
+{
+  "common": {
+    "brand": "Time Series",
+    "nav": {
+      "choose_model": "Choose your model",
+      "matrix": "How the matrix was built",
+      "docs": "Documentation",
+      "sign_in": "Sign in",
+      "my_analyses": "My analyses"
+    },
+    "menu": "Menu",
+    "main": "Main",
+    "language": "Language",
+    "account_menu": "Account menu",
+    "account": "Account",
+    "yes": "Yes",
+    "no": "No",
+    "families": {
+      "statistical": "Statistical models",
+      "machine_learning": "Machine learning models",
+      "deep_learning": "Deep learning models"
+    },
+    "families_short": {
+      "statistical": "Statistical",
+      "machine_learning": "Machine learning",
+      "deep_learning": "Deep learning"
+    },
+    "evidence": {
+      "good_idea": "Good idea",
+      "good_practice": "Good practice",
+      "local_best_practice": "Local best practice"
+    },
+    "chars": {
+      "history_length": {
+        "label": "History length",
+        "hint": "How many observations you have"
+      },
+      "trend_strength": {
+        "label": "Trend strength",
+        "hint": "How much the trend explains the series"
+      },
+      "trend_nature": {
+        "label": "Trend nature",
+        "hint": "A fixed path or a random walk"
+      },
+      "seasonality": {
+        "label": "Seasonality",
+        "hint": "Repeating cycles in the series"
+      },
+      "linearity": {
+        "label": "Linearity",
+        "hint": "Whether the dynamics follow a straight-line relation"
+      },
+      "noise": {
+        "label": "Noise",
+        "hint": "Share of random variation"
+      },
+      "dimensionality": {
+        "label": "Dimensionality",
+        "hint": "One series, several, or extra variables"
+      },
+      "calendar_effects": {
+        "label": "Calendar effects",
+        "hint": "Holidays, weekdays, special events"
+      },
+      "horizon": {
+        "label": "Horizon",
+        "hint": "How far ahead you forecast"
+      },
+      "forecast_type": {
+        "label": "Forecast type",
+        "hint": "A single value or a distribution · probabilistic not covered in phase 1"
+      }
+    },
+    "variants": {
+      "unknown": "Unknown",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long",
+      "weak": "Weak",
+      "strong": "Strong",
+      "deterministic": "Deterministic",
+      "stochastic": "Stochastic",
+      "none": "None",
+      "single": "Single",
+      "multiple": "Multiple",
+      "linear": "Linear",
+      "nonlinear": "Nonlinear",
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "univariate": "Univariate",
+      "covariates": "Covariates",
+      "multivariate": "Multivariate",
+      "panel": "Panel",
+      "absent": "Absent",
+      "present": "Present",
+      "point": "Point",
+      "probabilistic": "Probabilistic"
+    }
+  },
+  "home": {
+    "time_series_prediction_models": "Time Series Prediction Models",
+    "go_faster_mathematically_and": "Go faster, mathematically and statistically.",
+    "a_decision_tool_for": "A decision tool for choosing forecasting models",
+    "this_decision_tool_helps": "This decision tool helps professionals find the forecasting models best suited to their needs, based on a systematic study of the published literature. Instead of training ten models to see which one works, start with the three the evidence points to.",
+    "describe_your_series_and": "Describe your series and task",
+    "enter_the_characteristics_of": "Enter the characteristics of your time series and of your prediction task.",
+    "choose_your_models": "Choose your models",
+    "select_the_models_you": "Select the models you are considering: statistical, machine learning or deep learning.",
+    "launch_the_matrix": "Launch the matrix",
+    "get_your_top_3": "Get your top 3 models with their evidence level, then download your one-page report.",
+    "start": "Start",
+    "evidence_not_guesses": "Evidence, not guesses",
+    "every_recommendation_comes_with": "Every recommendation comes with its level of evidence and the studies behind it.",
+    "less_compute_less_time": "Less compute, less time",
+    "test_three_justified_models": "Test three justified models instead of ten candidates.",
+    "open_and_traceable": "Open and traceable",
+    "open_source_code_and": "Open-source code and a documented method you can check step by step.",
+    "ts_time_series_prediction": "TS · Time Series Prediction Models · Open source",
+    "read_the_documentation": "Read the documentation"
+  },
+  "auth": {
+    "three_justified_models_instead": "Three justified models instead of ten trials.",
+    "create_your_account_to": "Create your account to save your analyses and download your reports. Your analyses also help us improve the matrix.",
+    "the_documentation_is_open": "The documentation is open to everyone, no account needed.",
+    "read_it": "Read it",
+    "create_an_account": "Create an account",
+    "your_password_has_been": "Your password has been changed. Sign in with your new password.",
+    "welcome_back": "Welcome back",
+    "sign_in_to_continue": "Sign in to continue your analyses.",
+    "email": "Email",
+    "password": "Password",
+    "forgot_password": "Forgot password?",
+    "no_account_yet": "No account yet?",
+    "create_one": "Create one",
+    "create_your_account": "Create your account",
+    "we_will_send_you": "We will send you an email to confirm your address.",
+    "confirm_password": "Confirm password",
+    "i_agree_that_my": "I agree that my analyses are stored to improve the matrix. I can delete my account at any time.",
+    "create_my_account": "Create my account",
+    "already_have_an_account": "Already have an account?",
+    "confirm_your_email": "Confirm your email",
+    "we_sent_a_link": "We sent a link to your address. Open it to activate your account. The link expires after [24 hours].",
+    "resend_the_email": "Resend the email",
+    "back_to_sign_in": "Back to sign in",
+    "reset_your_password": "Reset your password",
+    "enter_the_email_of": "Enter the email of your account. We will send you a link to choose a new password.",
+    "send_the_reset_link": "Send the reset link",
+    "check_your_inbox": "Check your inbox",
+    "if_an_account_exists": "If an account exists for this email, we have sent a reset link. It can be used once and expires after [1 hour].",
+    "open_the_link_prototype": "Open the link (prototype)",
+    "choose_a_new_password": "Choose a new password",
+    "your_old_password_will": "Your old password will stop working.",
+    "new_password": "New password",
+    "confirm_new_password": "Confirm new password",
+    "save_my_new_password": "Save my new password",
+    "you_company_com": "you@company.com",
+    "at_least_12_characters": "At least 12 characters"
+  },
+  "dashboard": {
+    "welcome_back": "Welcome back",
+    "what_would_you_like": "What would you like to do today?",
+    "before_you_start": "Before you start:",
+    "a_score_ranks_models": "a score ranks models according to published studies. It does not predict the error on your own series, so always test the recommended models on your data.",
+    "take_the_tour": "Take the tour",
+    "describe_your_series_and": "Describe your series and task, pick the models you consider, and get your top 3.",
+    "start_an_analysis": "Start an analysis →",
+    "follow_each_step_from": "Follow each step, from published studies to the score of every model on every characteristic.",
+    "see_the_method": "See the method →",
+    "learn_what_each_characteristic": "Learn what each characteristic means and what to know about each model.",
+    "read_the_docs": "Read the docs →",
+    "before_you_start_2": "Before you start",
+    "recent_title": "My recent analyses",
+    "recent_text": "Reopen a past result, or change its profile and relaunch the matrix.",
+    "recent_cta": "See all my analyses →"
+  },
+  "analysis": {
+    "choose_your_data_and": "Choose your data and task characteristics",
+    "for_each_characteristic_on": "For each characteristic on the left, pick the variant that describes your series. Not sure? Leave it on Unknown or open the documentation.",
+    "n_1_data_characteristics": "1 · Data characteristics",
+    "what_your_series_looks": "What your series looks like",
+    "n_2_task_characteristics": "2 · Task characteristics",
+    "what_you_ask_the": "What you ask the model to do",
+    "probabilistic_forecasting_is_not": "Probabilistic forecasting is not covered in phase 1. The matrix is built from point-forecast studies only.",
+    "n_3_choose_your_models": "3 · Choose your models",
+    "the_top_3_is": "The top 3 is chosen only among the models you select",
+    "select_all_models": "Select all models",
+    "your_profile": "Your profile",
+    "models_selected": "models selected",
+    "launch_the_matrix": "Launch the matrix",
+    "cost_is_not_part": "Cost is not part of the matrix. You will see it next to each recommended model, in the results.",
+    "summary": "Summary",
+    "prefilled_note": "Profile copied from analysis #[ID]. Change what you need, then launch the matrix again."
+  },
+  "results": {
+    "edit_my_profile": "← Edit my profile",
+    "your_recommendation": "Your recommendation",
+    "analysis_id_matrix_version": "Analysis #[ID] · Matrix version [v] · [date]",
+    "report": "Report",
+    "data_profile": "Data profile",
+    "task": "Task",
+    "models_you_selected": "Models you selected",
+    "how_to_read_a": "How to read a score.",
+    "the_score_ranks_a": "The score ranks a model against the others on your characteristics, according to published studies (0: always ranked last, 1: always first). It is not a forecast of the error on your series.",
+    "top_3_models_to": "Top 3 models to test",
+    "s_score": "s = [score]",
+    "based_on_our_studies": "Based on our studies, SARIMA matches your profile because it ranks highly on linear, univariate series with low noise and a short horizon. On these characteristics it outperformed [models] in [N] studies.",
+    "s_score_it_outperformed": "s = [score]. It outperformed [models] in [N] studies on linear, low-noise series.",
+    "s_score_it_outperformed_2": "s = [score]. It outperformed [models] in [N] studies on these characteristics.",
+    "extensions_to_test": "Extensions to test:",
+    "models_close_to_the": "[models close to the third].",
+    "excluded": "Excluded:",
+    "none_for_this_profile": "none for this profile.",
+    "about_the_statistical_family": "About the statistical family",
+    "statistical_models_are_built": "Statistical models are built for linear dynamics. On linear series with little noise and a short horizon, they are often hard to beat and cost little to run. They are excluded as soon as the dynamics become nonlinear or several series are involved.",
+    "cost_evaluation": "Cost evaluation",
+    "assessed_separately_cost_never": "Assessed separately: cost never changes the ranking.",
+    "model": "Model",
+    "compute_cost": "Compute cost",
+    "parameters": "Parameters",
+    "hardware": "Hardware",
+    "implementation": "Implementation",
+    "low_2": "[Low]",
+    "few": "[Few]",
+    "cpu": "[CPU]",
+    "moderate": "[Moderate]",
+    "easy": "[Easy]",
+    "high": "[High]",
+    "many": "[Many]",
+    "gpu": "[GPU]",
+    "hard": "[Hard]",
+    "points_to_know": "Points to know",
+    "strength_explicit_interpretable_model": "Strength: explicit, interpretable model of trend and one seasonal period.",
+    "watch_out_models_a": "Watch out: models a single seasonality; needs a stationary series after differencing.",
+    "strength_explicit_level_trend": "Strength: explicit level, trend and seasonal components; fast to fit.",
+    "watch_out_univariate_only": "Watch out: univariate only; weak on nonlinear or very noisy series.",
+    "strength_attention_captures_long": "Strength: attention captures long-range dependencies.",
+    "watch_out_needs_long": "Watch out: needs long histories, a GPU and careful tuning.",
+    "download_your_report": "Download your report",
+    "one_page_in_pdf": "One page, in PDF. Choose what to include.",
+    "profile": "Profile",
+    "top_3_and_scores": "Top 3 and scores",
+    "interpretation": "Interpretation",
+    "extensions": "Extensions",
+    "download_pdf": "Download PDF",
+    "was_this_analysis_useful": "Was this analysis useful?",
+    "which_model_did_you": "Which model did you finally choose?",
+    "not_decided_yet": "Not decided yet",
+    "another_model": "Another model",
+    "send": "Send",
+    "your_profile": "Your profile",
+    "back_to_list": "← My analyses",
+    "edit_relaunch": "Edit the profile and relaunch",
+    "relaunch_note": "Relaunching creates a new analysis; this one stays in your history."
+  },
+  "docs": {
+    "browse_the_documentation": "Browse the documentation",
+    "noise": "· Noise",
+    "start_here": "Start here",
+    "what_ts_does": "What TS does",
+    "how_to_read_a": "How to read a score",
+    "levels_of_evidence": "Levels of evidence",
+    "data_characteristics": "Data characteristics",
+    "trend_strength_and_nature": "Trend strength and nature",
+    "task_characteristics": "Task characteristics",
+    "models": "Models",
+    "going_further": "Going further",
+    "internal_app_adding_articles": "Internal app: adding articles",
+    "data_characteristics_noise": "Data characteristics › Noise",
+    "general": "General",
+    "technical": "Technical",
+    "noise_is_the_part": "Noise is the part of a series that no pattern explains: random variation around the trend and the seasons. It decides whether a flexible model learns the signal or memorises the noise, and how far ahead you can usefully forecast.",
+    "the_three_variants": "The three variants",
+    "variant": "Variant",
+    "what_it_means": "What it means",
+    "ts_threshold": "TS threshold",
+    "the_signal_dominates_patterns": "The signal dominates; patterns are easy to see.",
+    "spectral_entropy_below_0": "Spectral entropy below 0.5",
+    "patterns_are_visible_but": "Patterns are visible but blurred.",
+    "from_0_5_to": "From 0.5 to below 0.8",
+    "random_variation_hides_much": "Random variation hides much of the signal.",
+    "n_0_8_or_more": "0.8 or more",
+    "how_to_find_your": "How to find your noise level",
+    "use_one_main_measure": "Use one main measure, and check it with the others. They look at noise from different angles, so a clear answer is one they agree on.",
+    "used_by_ts": "USED BY TS",
+    "spectral_entropy": "Spectral entropy",
+    "how_evenly_the_variance": "How evenly the variance spreads across frequencies. 0: a pure cycle, fully predictable. 1: white noise, nothing to predict.",
+    "remainder_of_a_decomposition": "Remainder of a decomposition",
+    "split_the_series_into": "Split the series into trend, seasons and remainder (STL). The larger the remainder's share of the variance, the noisier the series.",
+    "white_noise_test": "White-noise test",
+    "a_ljung_box_test": "A Ljung-Box test on the series or its remainder. If it cannot reject white noise, there is little structure left to learn.",
+    "plot_and_autocorrelation": "Plot and autocorrelation",
+    "plot_the_series_and": "Plot the series and its autocorrelation function. Bars that fall inside the confidence band at every lag point to noise.",
+    "noise_depends_on_context": "Noise depends on context",
+    "the_same_process_can": "The same process can look noisy or smooth depending on how it is measured. Aggregating hourly data into daily totals removes much of the noise; a sensor sampled every second records more of it. Measure noise at the frequency you will forecast, and judge it against what is normal in your field.",
+    "why_it_matters_for": "Why it matters for your model",
+    "noise_is_a_determining": "Noise is a determining characteristic: no preprocessing fully removes it, so it separates the families. On high noise, statistical models (ETS, SARIMA) are penalised in the matrix: gradient boosting outperformed them in the M5 competition.",
+    "low_noise_best_model": "Low noise · best model",
+    "moderate_noise_best_model": "Moderate noise · best model",
+    "high_noise_best_model": "High noise · best model",
+    "from_matrix_version_v": "From matrix version [v]. A best model on one characteristic is not your recommendation: the top 3 combines all your characteristics.",
+    "measure": "Measure",
+    "normalised_spectral_entropy_of": "Normalised spectral entropy of the series (Goerg, 2013 [reference to check]). The periodogram gives the share of variance at each frequency; the entropy of that distribution is divided by its maximum, so the result lies between 0 and 1.",
+    "item": "Item",
+    "value": "Value",
+    "thresholds": "Thresholds",
+    "low_lt_0_5": "Low < 0.5 · Moderate 0.5 to < 0.8 · High ≥ 0.8 (author-defined)",
+    "role_in_the_rule": "Role in the rule",
+    "determining_characteristic_weight_0": "Determining characteristic, weight 0.15",
+    "rules": "Rules",
+    "ets_and_sarima_penalty": "ETS and SARIMA: penalty on high noise (rating 0.25)",
+    "computed_by": "Computed by",
+    "measurement_program_function": "[measurement program] · [function]",
+    "stored_in": "Stored in",
+    "variante_seuil_decrire_record": "VARIANTE (seuil) · DECRIRE (record ↔ variant)",
+    "python_sketch_the_program": "PYTHON · SKETCH (the program's own code is the reference)",
+    "before_measuring": "Before measuring:",
+    "remove_nothing_but_the": "remove nothing but the mean. A strong trend concentrates power at low frequencies and lowers the entropy; this is intended, since a trend is predictable. Measure at the forecasting frequency.",
+    "linearity_2": "← Linearity",
+    "was_this_page_helpful": "Was this page helpful?",
+    "dimensionality_2": "Dimensionality →",
+    "search_the_documentation": "Search the documentation",
+    "search_noise_patchtst": "Search: noise, PatchTST…",
+    "level_of_detail": "Level of detail",
+    "pages": {
+      "what_ts_does": {
+        "group": "start",
+        "title": "What TS does",
+        "general": [
+          {
+            "type": "p",
+            "text": "TS recommends three forecasting models to test first, from the characteristics of your series and of your task. It does not train any model and never sees your data."
+          },
+          {
+            "type": "h",
+            "text": "Where the recommendation comes from"
+          },
+          {
+            "type": "p",
+            "text": "A systematic review collected published studies that compare forecasting models on real datasets. Each comparison is a record: the ranking of several models on one dataset. The matrix turns these rankings into a score for every model on every variant of every characteristic."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "1 · Describe",
+                "text": "Pick the variant of each characteristic that fits your series and your task."
+              },
+              {
+                "title": "2 · Choose",
+                "text": "Tick the models you can use. The top 3 is taken only among them."
+              },
+              {
+                "title": "3 · Test",
+                "text": "Test the three recommended models on your data, then tell us which one you kept."
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "title": "What TS does not do",
+            "text": "TS does not predict the error of a model on your series, and does not cover probabilistic forecasting in phase 1."
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "The recommendation is computed by the engine from the matrix version in production. Each analysis stores the version that produced it, so an old result stays explainable after a recalculation."
+          },
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Corpus", "[N] studies, [N] records (current version)"],
+              ["Models rated", "8, plus the seasonal naive baseline"],
+              ["Characteristics", "10 in the form (7 data, 3 task)"],
+              ["Engine", "moteur.py"],
+              ["API", "POST /api/v1/analyses"]
+            ]
+          }
+        ]
+      },
+      "read_score": {
+        "group": "start",
+        "title": "How to read a score",
+        "general": [
+          {
+            "type": "p",
+            "text": "A score s ranks a model against the others, on one variant, according to published studies. It runs from 0 (always ranked last) to 1 (always ranked first)."
+          },
+          {
+            "type": "note",
+            "title": "A score is not an error",
+            "text": "A score of 0.80 does not mean 80% accuracy. It means the model usually ranks near the top in the studies that match this variant."
+          },
+          {
+            "type": "h",
+            "text": "Read it with its evidence"
+          },
+          {
+            "type": "p",
+            "text": "Every score comes with an amount of evidence W, close to the number of studies behind it. A high score resting on little evidence is a lead to test, not a result."
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "Each cell starts from a prior based on the structure of the model, then each record adds successes and failures from the normalised rank of the model."
+          },
+          {
+            "type": "code",
+            "text": "p = 1 − (r − 1) / (K − 1)\nw = q (1 + ρ) / (1/D + ρ),  ρ = 0.5,  w ≤ 3q\nsuccesses += w · c · p ;  failures += w · c · (1 − p)\ns = successes / (successes + failures)"
+          },
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["r, K", "Rank of the model, number of models compared"],
+              ["q", "Quality score of the study (mean of six criteria)"],
+              ["D", "Number of datasets aggregated in the record"],
+              ["c", "Certainty: 1 measured, 0.75 declared, 0.5 inferred"],
+              ["Prior", "Starting mean 0.1 to 0.9, weight n0 = 3; its share in s is 3 / (3 + W)"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Formulas of matrix version [v]. Function: mise_a_jour_matrice.py · calculer()."
+          }
+        ]
+      },
+      "evidence": {
+        "group": "start",
+        "title": "Levels of evidence",
+        "general": [
+          {
+            "type": "p",
+            "text": "The level of evidence tells you how much to trust a score. It depends on W, the amount of evidence behind the cell."
+          },
+          {
+            "type": "table",
+            "columns": ["Level", "Threshold", "What to do"],
+            "rows": [
+              ["Good idea", "W < 2.6", "Test it: the prior weighs more than the studies"],
+              ["Good practice", "2.6 ≤ W < 10.8 (about 3 studies)", "Follow, with a check"],
+              ["Local best practice", "W ≥ 10.8 (about 11 studies)", "Follow"],
+              ["Recognised best practice", "W ≥ 10.8 and external validation", "Follow with confidence"]
+            ]
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "The thresholds follow the width of the 80% credible interval of the score: ± 0.25 at W = 2.6, ± 1/6 at W = 10.8. Beyond that, the rating can no longer change class."
+          },
+          {
+            "type": "p",
+            "text": "The prior weighs 54% of the score at the good practice threshold and 22% at the local best practice threshold."
+          }
+        ]
+      },
+      "history_length": {
+        "group": "data",
+        "title": "History length",
+        "general": [
+          {
+            "type": "p",
+            "text": "History length is the number of observations you have. It sets how much a model can learn: flexible models need long histories, simple ones cope with short ones."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means", "TS threshold"],
+            "rows": [
+              ["Short", "Little to learn from", "Fewer than 100 observations"],
+              ["Medium", "Enough for most models", "100 to 2,000"],
+              ["Long", "Enough for deep learning", "More than 2,000"]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "How to tell",
+            "text": "Count the observations at the frequency you will forecast. For seasonality, you also need at least two full cycles."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Short · best model", "ETS"],
+              ["Medium · best model", "LightGBM"],
+              ["Long · best model", "XGBoost"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Check on your data",
+            "text": "These best models are per characteristic. Your top 3 combines all your characteristics, and must be tested on your own series."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Number of observations n; cycles n/m; ratio n/h"],
+              ["Thresholds", "Short < 100 · Medium 100 to 2,000 · Long > 2,000"],
+              ["Threshold origin", "Convention and author-defined (V/N)"],
+              ["Role in the rule", "Secondary characteristic, weight 0.10"],
+              ["Rules", "None"],
+              ["Computed by", "[measurement program] · [function]"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "trend": {
+        "group": "data",
+        "title": "Trend strength and nature",
+        "general": [
+          {
+            "type": "p",
+            "text": "The trend is the slow movement of a series. Its strength says how much of the series it explains; its nature says whether its path is fixed or drifts at random."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means", "TS threshold"],
+            "rows": [
+              ["Weak", "The trend explains less than half of the series", "F_T < 0.5"],
+              ["Strong", "The trend explains at least half", "F_T ≥ 0.5"],
+              ["Deterministic", "A fixed slope: the series returns to its path", "KPSS test not rejected"],
+              [
+                "Stochastic",
+                "A drifting slope: uncertainty grows with the horizon",
+                "Differencing needed (KPSS)"
+              ]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "How to tell",
+            "text": "Decompose the series (STL) and compare the trend with the remainder. A KPSS test, or the number of differences an automatic ARIMA applies, tells you the nature."
+          },
+          {
+            "type": "p",
+            "text": "Every family handles trend through differencing or decomposition, so trend is a secondary characteristic."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              [
+                "Measure",
+                "F_T = 1 − Var(remainder) / Var(trend + remainder), STL after Box-Cox if needed; KPSS test"
+              ],
+              ["Thresholds", "Strength 0.5; nature p < 0.05"],
+              ["Threshold origin", "Strength: author-defined (N); nature: test (T)"],
+              ["Role in the rule", "Secondary characteristics, weight 0.04 each"],
+              ["Rules", "None"],
+              ["Computed by", "[measurement program] · [function]"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Reference: Wang, Smith and Hyndman (2006); Hyndman and Athanasopoulos (2021)."
+          }
+        ]
+      },
+      "seasonality": {
+        "group": "data",
+        "title": "Seasonality",
+        "general": [
+          {
+            "type": "p",
+            "text": "Seasonality is a pattern that repeats at a fixed period: a day, a week, a year. A series can have none, one, or several periods at once."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means", "TS threshold"],
+            "rows": [
+              ["None", "No repeating pattern", "F_S < 0.64 for every period"],
+              ["Single", "One period", "One period with F_S ≥ 0.64"],
+              [
+                "Multiple",
+                "Several periods, for example daily and weekly",
+                "Two or more periods with F_S ≥ 0.64"
+              ]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "How to tell",
+            "text": "Look at the autocorrelation: a peak at lag m preceded by a trough points to a period m. Hourly data often hides daily and weekly cycles together."
+          },
+          {
+            "type": "p",
+            "text": "SARIMA models a single seasonal period: it is penalised on multiple seasonality."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              [
+                "Measure",
+                "F_S per candidate period; periods found by the periodicity algorithm of Wang et al. (first autocorrelation peak preceded by a trough)"
+              ],
+              ["Thresholds", "0.64"],
+              ["Threshold origin", "Calibrated by a study (C)"],
+              ["Role in the rule", "Secondary characteristic, weight 0.10"],
+              ["Rules", "SARIMA: penalty on multiple seasonality (rating 0.25)"],
+              ["Computed by", "[measurement program] · [function]"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "linearity": {
+        "group": "data",
+        "title": "Linearity",
+        "general": [
+          {
+            "type": "p",
+            "text": "A series is linear when its next value depends on its past values in a straight-line way. Thresholds, regimes and saturations make it nonlinear."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means", "TS threshold"],
+            "rows": [
+              ["Linear", "A linear model captures the dynamics", "Test not significant, or gain below 5%"],
+              [
+                "Nonlinear",
+                "Thresholds or regimes a linear model misses",
+                "Teräsvirta test significant and gain ≥ 5%"
+              ]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "How to tell",
+            "text": "Compare a linear model with a nonlinear one out of sample. If the nonlinear one is not clearly better, treat the series as linear."
+          },
+          {
+            "type": "p",
+            "text": "Linearity is the characteristic that separates the families most. ETS and SARIMA are linear by construction and are excluded on nonlinear series."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Linear · best model", "LightGBM"],
+              ["Nonlinear · best model", "PatchTST"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Check on your data",
+            "text": "These best models are per characteristic. Your top 3 combines all your characteristics, and must be tested on your own series."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Teräsvirta neural-network test, plus out-of-sample gain of a nonlinear model"],
+              ["Thresholds", "p < 0.05 and gain ≥ 5%"],
+              ["Threshold origin", "Test (T) and author-defined (N)"],
+              ["Role in the rule", "Determining characteristic, weight 0.20"],
+              ["Rules", "ETS and SARIMA: exclusion on nonlinear dynamics"],
+              ["Computed by", "[measurement program] · [function]"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Teräsvirta targets the dynamics of the mean; the BDS test also reacts to volatility and rejected almost every series, so it was not kept."
+          }
+        ]
+      },
+      "dimensionality": {
+        "group": "data",
+        "title": "Dimensionality",
+        "general": [
+          {
+            "type": "p",
+            "text": "Dimensionality says what the model receives and must produce. It is declared, not measured: the same dataset can serve different tasks."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means"],
+            "rows": [
+              ["Univariate", "One series, forecast from its own past"],
+              ["Covariates", "One series, helped by other variables (known or not in the future)"],
+              ["Multivariate", "Several series forecast together"],
+              ["Panel", "Many similar series, one model per series or one global model"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "ETS and SARIMA are univariate and estimated series by series: they are excluded for covariates, multivariate and panel tasks."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Univariate · best model", "LSTM"],
+              ["Multivariate · best model", "PatchTST"],
+              ["Panel · best model", "LightGBM"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Check on your data",
+            "text": "These best models are per characteristic. Your top 3 combines all your characteristics, and must be tested on your own series."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Declared by the user (form) or by the study"],
+              ["Thresholds", "Four declared classes"],
+              ["Threshold origin", "Declared (no threshold)"],
+              ["Role in the rule", "Determining characteristic, weight 0.15"],
+              ["Rules", "ETS and SARIMA: exclusion on covariates, multivariate and panel"],
+              ["Computed by", "Form field dimensionality"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "calendar_effects": {
+        "group": "task",
+        "title": "Calendar effects",
+        "general": [
+          {
+            "type": "p",
+            "text": "Calendar effects are changes tied to dates: holidays, weekdays, month ends, special events. They matter most in energy and retail."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means"],
+            "rows": [
+              ["Absent", "Dates do not change the level of the series"],
+              ["Present", "Some dates shift the series in a repeatable way"]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "How to tell",
+            "text": "Compare holidays or weekdays with ordinary days. A clear, repeated gap means calendar effects are present."
+          },
+          {
+            "type": "p",
+            "text": "Every family can use calendar indicators, so this is a secondary characteristic. Few studies report it yet: its cells rest mostly on the prior."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Test of calendar effects"],
+              ["Thresholds", "p < 0.05"],
+              ["Threshold origin", "Test (T)"],
+              ["Role in the rule", "Secondary characteristic, weight 0.04"],
+              ["Rules", "None"],
+              ["Computed by", "[measurement program] · [function]"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "horizon": {
+        "group": "task",
+        "title": "Horizon",
+        "general": [
+          {
+            "type": "p",
+            "text": "The horizon is how far ahead you forecast. Errors grow with it, and they grow differently from one model to another."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means", "TS threshold"],
+            "rows": [
+              ["Short", "Within one seasonal cycle", "h ≤ m [to confirm]"],
+              ["Medium", "A few cycles ahead", "[To be set]"],
+              ["Long", "Far beyond the last observed cycle", "[To be set]"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Beyond a horizon of m steps, the forecast no longer relies on values observed in the last cycle. Compare your horizon with your history too: you cannot forecast far with little past."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Short · best model", "ETS"],
+              ["Medium · best model", "TCN"],
+              ["Long · best model", "LightGBM"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Check on your data",
+            "text": "These best models are per characteristic. Your top 3 combines all your characteristics, and must be tested on your own series."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Declared by the user (form) or by the study"],
+              ["Thresholds", "Relative to the seasonal period m; short/medium/long limits [to be set]"],
+              ["Threshold origin", "Set by us from the meaning of the measure (N)"],
+              ["Role in the rule", "Determining characteristic, weight 0.15"],
+              ["Rules", "None"],
+              ["Computed by", "Form field horizon"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "forecast_type": {
+        "group": "task",
+        "title": "Forecast type",
+        "general": [
+          {
+            "type": "p",
+            "text": "A point forecast gives one value per step. A probabilistic forecast gives a distribution or intervals. The ranking of models can change from one type to the other."
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means"],
+            "rows": [
+              ["Point", "Judged with errors such as MAE, RMSE or MASE"],
+              ["Probabilistic", "Judged with CRPS or quantile losses · not covered in phase 1"]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Phase 1",
+            "text": "The matrix is built from point-forecast studies only. A probabilistic request shows a warning and no result."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Declared; revealed in a study by its metric"],
+              ["Thresholds", "Two declared classes"],
+              ["Threshold origin", "Declared (no threshold)"],
+              ["Role in the rule", "Not used in phase 1"],
+              ["Rules", "None"],
+              ["Computed by", "Form field forecast_type"],
+              ["Stored in", ["VARIANTE (couverte = false)", "VARIANTE (couverte = false)"]]
+            ]
+          }
+        ]
+      },
+      "ets": {
+        "group": "models",
+        "title": "ETS",
+        "general": [
+          {
+            "type": "p",
+            "text": "Exponential smoothing with explicit error, trend and seasonal components. Recent observations weigh more than old ones."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "A level, a trend and one seasonal pattern, each updated as new data arrive."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Fast, interpretable, robust on short series and short horizons."
+              },
+              {
+                "title": "Watch out",
+                "text": "Univariate only; linear; weak on very noisy series."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "Low"],
+              ["Hardware", "CPU"],
+              ["Implementation", "Easy"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Short horizon", "ETS"],
+              ["Short history", "ETS"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Statistical"],
+              ["Studies (records) in the corpus", "9 (27)"],
+              ["Rules", "Excluded on nonlinear, covariates, multivariate, panel; penalty on high noise"],
+              ["To tune first", "Error, trend and season types (additive or multiplicative), damped trend"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "sarima": {
+        "group": "models",
+        "title": "SARIMA",
+        "general": [
+          {
+            "type": "p",
+            "text": "Seasonal autoregressive integrated moving average. ARIMA is its non-seasonal case. The most compared model in the corpus."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Short memory through lags and errors, a trend through differencing, one seasonal period."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Interpretable, a strong reference on linear univariate series."
+              },
+              {
+                "title": "Watch out",
+                "text": "One seasonal period only; needs a stationary series after differencing; slow on long seasonal periods."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "Low"],
+              ["Hardware", "CPU"],
+              ["Implementation", "Moderate"]
+            ]
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Statistical"],
+              ["Studies (records) in the corpus", "18 (60)"],
+              [
+                "Rules",
+                "Excluded on nonlinear, covariates, multivariate, panel; penalty on high noise and multiple seasonality"
+              ],
+              ["To tune first", "Orders (p, d, q)(P, D, Q)m, chosen with an information criterion"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "xgboost": {
+        "group": "models",
+        "title": "XGBoost",
+        "general": [
+          {
+            "type": "p",
+            "text": "Gradient boosting of decision trees grown level by level. Forecasting is framed as regression on lagged values and features."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Nonlinear relations between lags, calendar features and covariates."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Strong on noisy and tabular data; handles covariates; one model can serve many series."
+              },
+              {
+                "title": "Watch out",
+                "text": "Needs feature engineering (lags, rolling means, calendar); does not extrapolate a trend beyond the training range."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "Medium"],
+              ["Hardware", "CPU"],
+              ["Implementation", "Moderate"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Low noise", "XGBoost"],
+              ["Long history", "XGBoost"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Machine learning"],
+              ["Studies (records) in the corpus", "6 (19)"],
+              ["Rules", "None"],
+              ["To tune first", "Number of trees, depth, learning rate, lags"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "lightgbm": {
+        "group": "models",
+        "title": "LightGBM",
+        "general": [
+          {
+            "type": "p",
+            "text": "Gradient boosting of decision trees grown leaf by leaf. A core component of the M5 competition winners."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Nonlinear relations between lags, calendar features and covariates, across many series at once."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Fast on large data; strong on high noise, panels and long horizons in the corpus."
+              },
+              {
+                "title": "Watch out",
+                "text": "Same feature work as XGBoost; leaf-wise growth can overfit small data."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "Low to medium"],
+              ["Hardware", "CPU"],
+              ["Implementation", "Moderate"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["High noise", "LightGBM"],
+              ["Panel", "LightGBM"],
+              ["Long horizon", "LightGBM"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Machine learning"],
+              ["Studies (records) in the corpus", "5 (8)"],
+              ["Rules", "None"],
+              ["To tune first", "Number of leaves, learning rate, minimum data per leaf, lags"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "lstm": {
+        "group": "models",
+        "title": "LSTM",
+        "general": [
+          {
+            "type": "p",
+            "text": "Recurrent neural network with gates that keep or forget information. The family also covers GRU and DeepAR."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Nonlinear dynamics and dependencies over a few dozen to a few hundred steps."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Learns nonlinear patterns without hand-made features."
+              },
+              {
+                "title": "Watch out",
+                "text": "Needs long histories; sequential training is slow; sensitive to scaling and tuning."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "High"],
+              ["Hardware", "GPU recommended"],
+              ["Implementation", "Hard"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [["Univariate", "LSTM"]],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Deep learning"],
+              ["Studies (records) in the corpus", "23 (72)"],
+              ["Rules", "None"],
+              ["To tune first", "Window length, layers and units, learning rate, early stopping"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "tcn": {
+        "group": "models",
+        "title": "TCN",
+        "general": [
+          {
+            "type": "p",
+            "text": "Temporal convolutional network: causal, dilated convolutions over the past."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Local patterns at several scales, within a receptive field set by the dilations."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Trains in parallel, faster than recurrent networks; stable gradients."
+              },
+              {
+                "title": "Watch out",
+                "text": "Sees nothing beyond its receptive field; needs enough data."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "High"],
+              ["Hardware", "GPU recommended"],
+              ["Implementation", "Hard"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [["Medium horizon", "TCN"]],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Deep learning"],
+              ["Studies (records) in the corpus", "6 (38)"],
+              ["Rules", "None"],
+              ["To tune first", "Kernel size, dilations, number of layers"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "transformer": {
+        "group": "models",
+        "title": "Transformer",
+        "general": [
+          {
+            "type": "p",
+            "text": "Attention-based network. The family covers Informer, Autoformer, FEDformer and TFT."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Long-range dependencies: each step can attend to any past step."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Captures long-range structure; TFT handles covariates."
+              },
+              {
+                "title": "Watch out",
+                "text": "Cost grows quickly with the window; needs a lot of data and careful tuning."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "Very high"],
+              ["Hardware", "GPU"],
+              ["Implementation", "Hard"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [["Moderate noise", "Transformer"]],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Deep learning"],
+              ["Studies (records) in the corpus", "11 (41)"],
+              ["Rules", "None"],
+              ["To tune first", "Window length, model size, attention heads, dropout"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "patchtst": {
+        "group": "models",
+        "title": "PatchTST",
+        "general": [
+          {
+            "type": "p",
+            "text": "Transformer that cuts the series into patches and treats each channel independently. Best-ranked Transformer at long horizons."
+          },
+          {
+            "type": "h",
+            "text": "What it captures"
+          },
+          {
+            "type": "p",
+            "text": "Local patterns inside each patch, and long-range relations between patches."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Strengths",
+                "text": "Long horizons; lower cost than a classic Transformer for the same window."
+              },
+              {
+                "title": "Watch out",
+                "text": "Needs long histories; channel independence ignores links between variables."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Value"],
+            "rows": [
+              ["Compute cost", "High"],
+              ["Hardware", "GPU recommended"],
+              ["Implementation", "Hard"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Nonlinear", "PatchTST"],
+              ["Multivariate", "PatchTST"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Family", "Deep learning"],
+              ["Studies (records) in the corpus", "5 (35)"],
+              ["Rules", "None"],
+              ["To tune first", "Patch length and stride, window length, model size"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Counts from matrix version [v]."
+          }
+        ]
+      },
+      "internal_app": {
+        "group": "further",
+        "title": "Internal app: adding articles",
+        "general": [
+          {
+            "type": "p",
+            "text": "The internal desktop app is reserved for the TS team. It adds studies to the corpus, collects their data and recalculates the matrix. Accounts and roles are created by the team."
+          },
+          {
+            "type": "h",
+            "text": "1 · Add the article"
+          },
+          {
+            "type": "table",
+            "columns": ["Field", "Why it matters"],
+            "rows": [
+              ["Reference, year, source, DOI or URL", "Every score must be traceable to its study"],
+              ["Q1 · Comparison", "Several models, same data, same protocol"],
+              ["Q2 · Simple baseline", "A naive or simple statistical model is included"],
+              ["Q3 · Out of sample", "Errors measured on an unseen period"],
+              ["Q4 · Protocol described", "Horizon, split, settings"],
+              ["Q5 · Data available", "The data can be obtained"],
+              ["Q6 · Peer review", "Journal or refereed conference"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Each criterion scores 1 if met and 0 otherwise; the quality score q is their mean and sets the weight of the study."
+          },
+          {
+            "type": "h",
+            "text": "2 · Add its records"
+          },
+          {
+            "type": "p",
+            "text": "One record per dataset: sector, frequency, metric, number of aggregated datasets, the models compared with their rank and, when published, their error."
+          },
+          {
+            "type": "h",
+            "text": "3 · Collect and check the data"
+          },
+          {
+            "type": "p",
+            "text": "Give the dataset URL and launch the collection. Supported sources: [list to confirm, for example Kaggle and Hugging Face]. They need your own credentials (Kaggle API key, Hugging Face token), stored on your computer and never shared."
+          },
+          {
+            "type": "note",
+            "title": "Check before you save",
+            "text": "Compare the preview with the article: variable, frequency, length and period. If they differ, the profile will be wrong."
+          },
+          {
+            "type": "h",
+            "text": "4 · Recalculate the matrix"
+          },
+          {
+            "type": "p",
+            "text": "Launch a recalculation: a new version is computed and evaluated without blocking the web app. Compare it with the version in production, then put it in production if it is better."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Step", "Tables", "API route"],
+            "rows": [
+              ["Article", "ARTICLE", "POST /admin/articles"],
+              ["Records", "RECORD · CLASSER · DECRIRE", "POST /admin/articles/{id}/records"],
+              ["Collection", "JEU_DONNEES", "POST /admin/records/{record_id}/collect"],
+              [
+                "Recalculation",
+                "TACHE_RECALCUL · VERSION_MATRICE · SCORER · ALIMENTER",
+                "POST /admin/matrices"
+              ],
+              ["Production", "VERSION_MATRICE (en_production)", "POST /admin/matrices/{id}/activate"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Profile certainty: 1 when measured on the collected data, 0.75 when declared by the study, 0.5 when inferred. Collect the data whenever possible."
+          },
+          {
+            "type": "p",
+            "text": "Every admin action is written to the JOURNAL table."
+          }
+        ]
+      },
+      "noise": {
+        "group": "data",
+        "title": "Noise",
+        "general": [
+          {
+            "type": "p",
+            "text": "Noise is the part of a series that no pattern explains: random variation around the trend and the seasons. It decides whether a flexible model learns the signal or memorises the noise, and how far ahead you can usefully forecast."
+          },
+          {
+            "type": "h",
+            "text": "The three variants"
+          },
+          {
+            "type": "table",
+            "columns": ["Variant", "What it means", "TS threshold"],
+            "rows": [
+              ["Low", "The signal dominates; patterns are easy to see.", "Spectral entropy below 0.5"],
+              ["Moderate", "Patterns are visible but blurred.", "From 0.5 to below 0.8"],
+              ["High", "Random variation hides much of the signal.", "0.8 or more"]
+            ]
+          },
+          {
+            "type": "h",
+            "text": "How to find your noise level"
+          },
+          {
+            "type": "p",
+            "text": "Use one main measure, and check it with the others. They look at noise from different angles, so a clear answer is one they agree on."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Spectral entropy",
+                "text": "How evenly the variance spreads across frequencies. 0: a pure cycle, fully predictable. 1: white noise, nothing to predict.",
+                "tag": "USED BY TS"
+              },
+              {
+                "title": "Remainder of a decomposition",
+                "text": "Split the series into trend, seasons and remainder (STL). The larger the remainder's share of the variance, the noisier the series."
+              },
+              {
+                "title": "White-noise test",
+                "text": "A Ljung-Box test on the series or its remainder. If it cannot reject white noise, there is little structure left to learn."
+              },
+              {
+                "title": "Plot and autocorrelation",
+                "text": "Plot the series and its autocorrelation function. Bars that fall inside the confidence band at every lag point to noise."
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Noise depends on context",
+            "text": "The same process can look noisy or smooth depending on how it is measured. Aggregating hourly data into daily totals removes much of the noise; a sensor sampled every second records more of it. Measure noise at the frequency you will forecast, and judge it against what is normal in your field."
+          },
+          {
+            "type": "h",
+            "text": "Why it matters for your model"
+          },
+          {
+            "type": "p",
+            "text": "Noise is a determining characteristic: no preprocessing fully removes it, so it separates the families. On high noise, statistical models (ETS, SARIMA) are penalised in the matrix: gradient boosting outperformed them in the M5 competition."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Low noise · best model", "XGBoost"],
+              ["Moderate noise · best model", "Transformer"],
+              ["High noise · best model", "LightGBM"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "Normalised spectral entropy of the series (Goerg, 2013 [reference to check]). The periodogram gives the share of variance at each frequency; the entropy of that distribution is divided by its maximum, so the result lies between 0 and 1."
+          },
+          {
+            "type": "code",
+            "text": "p(λ) = f(λ) / Σ f(λ)\nH = − Σ p(λ) · log p(λ) / log(n_freq)"
+          },
+          {
+            "type": "table",
+            "columns": ["Item", "Value"],
+            "rows": [
+              ["Measure", "Normalised spectral entropy"],
+              ["Thresholds", "Low < 0.5 · Moderate 0.5 to < 0.8 · High ≥ 0.8 (author-defined)"],
+              ["Threshold origin", "Set by us from the meaning of the measure (N)"],
+              ["Role in the rule", "Determining characteristic, weight 0.15"],
+              ["Rules", "ETS and SARIMA: penalty on high noise (rating 0.25)"],
+              ["Computed by", "[measurement program] · [function]"],
+              ["Stored in", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          },
+          {
+            "type": "code",
+            "text": "import numpy as np\nfrom scipy.signal import periodogram\n\ndef spectral_entropy(x):\n    x = np.asarray(x, dtype=float)\n    x = x - x.mean()\n    _, power = periodogram(x)\n    power = power[1:]            # drop frequency 0\n    p = power / power.sum()\n    p = p[p > 0]\n    return -(p * np.log(p)).sum() / np.log(len(p))"
+          },
+          {
+            "type": "note",
+            "title": "Before measuring:",
+            "text": "remove nothing but the mean. A strong trend concentrates power at low frequencies and lowers the entropy; this is intended, since a trend is predictable. Measure at the forecasting frequency."
+          }
+        ]
+      }
+    },
+    "groups": [
+      {
+        "key": "start",
+        "title": "Start here",
+        "pages": ["what_ts_does", "read_score", "evidence"]
+      },
+      {
+        "key": "data",
+        "title": "Data characteristics",
+        "pages": ["history_length", "trend", "seasonality", "linearity", "noise", "dimensionality"]
+      },
+      {
+        "key": "task",
+        "title": "Task characteristics",
+        "pages": ["calendar_effects", "horizon", "forecast_type"]
+      },
+      {
+        "key": "models",
+        "title": "Models",
+        "pages": ["ets", "sarima", "xgboost", "lightgbm", "lstm", "tcn", "transformer", "patchtst"]
+      },
+      {
+        "key": "further",
+        "title": "Going further",
+        "pages": ["internal_app"]
+      }
+    ],
+    "best_foot": "From matrix version [v]. A best model on one characteristic is not your recommendation: the top 3 combines all your characteristics.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "matrix": {
+    "from_published_studies_to": "From published studies to your top 3",
+    "the_matrix_turns_rankings": "The matrix turns rankings published in comparative studies into a score for every model on every characteristic. Click a step to see what happens, and which file and function do the work.",
+    "in_the_code": "In the code",
+    "formulas_of_matrix_version": "Formulas of matrix version [v]. The full method is described in the article and in the",
+    "technical_documentation": "technical documentation",
+    "steps": "Steps",
+    "steps_list": [
+      {
+        "title": "Characterise the series",
+        "text": "Ten characteristics and their 27 variants describe a series and its task. Each variant is separated from the next by a threshold: calibrated by a study, set by convention, or defined by the authors.",
+        "output": "Output: the list of characteristics, variants and thresholds."
+      },
+      {
+        "title": "Select the models",
+        "text": "Each family is represented by its best model for forecasting, chosen on four conditions: it beats its family, the comparison is independent, no study contradicts it, and at least three independent studies compare it.",
+        "output": "Output: eight models and the naive baseline."
+      },
+      {
+        "title": "Review the studies",
+        "text": "A systematic review collects comparative studies. Each study gives records: the ranking of models on one dataset. Six quality criteria give each study a quality score q.",
+        "output": "Output: articles, records and their quality."
+      },
+      {
+        "title": "Measure the profiles",
+        "text": "The program measures the characteristics of each dataset. A profile is measured (certainty 1), declared (0.75) or inferred (0.5).",
+        "output": "Output: the profile of every record."
+      },
+      {
+        "title": "Compute the matrix",
+        "text": "Each cell crosses a model and a variant. It starts from a prior based on the model structure, then every record that ranks the model on that variant adds successes and failures, weighted by quality and certainty.",
+        "output": "Output: score s and evidence W of every cell, saved as a new version."
+      },
+      {
+        "title": "Recommend",
+        "text": "For your profile, families are ranked by the weighted mean of their scores on the determining variants, then models within each family on the secondary variants. Exclusions apply; the naive baseline is a floor.",
+        "output": "Output: your top 3, the extensions and the evidence level."
+      },
+      {
+        "title": "Evaluate",
+        "text": "The matrix is checked: the computation is reproduced, each study is left out in turn to see if the matrix predicts its winner, and new series test it from outside.",
+        "output": "Output: top-1, top-3 and regret against the constant strategy and chance."
+      }
+    ]
+  },
+  "emails": {
+    "confirm": {
+      "subject": "Confirm your TS account",
+      "body": "Hello, please confirm your email address to activate your TS account. The link expires after [24 hours]. If you did not create an account, you can ignore this email.",
+      "button": "Confirm my email"
+    },
+    "reset": {
+      "subject": "Reset your TS password",
+      "body": "You asked to reset your password. The link can be used once and expires after [1 hour]. If you did not ask for it, you can ignore this email: your password stays the same.",
+      "button": "Choose a new password"
+    }
+  },
+  "errors": {
+    "TOKEN_INVALID": "This link is not valid or has already been used.",
+    "UNAUTHENTICATED": "Your session has expired. Please sign in again.",
+    "INVALID_CREDENTIALS": "Email or password is incorrect.",
+    "EMAIL_NOT_CONFIRMED": "Please confirm your email before signing in.",
+    "FORBIDDEN": "You do not have access to this page.",
+    "ANALYSIS_NOT_FOUND": "This analysis does not exist.",
+    "EMAIL_TAKEN": "An account already uses this email.",
+    "TOKEN_EXPIRED": "This link has expired. Ask for a new one.",
+    "VALIDATION_ERROR": "Some fields are not valid.",
+    "FORECAST_TYPE_NOT_COVERED": "Probabilistic forecasting is not covered in phase 1.",
+    "TOO_MANY_ATTEMPTS": "Too many attempts. Try again in a few minutes.",
+    "INTERNAL_ERROR": "Something went wrong. Please try again.",
+    "password_too_short": "At least 12 characters.",
+    "passwords_differ": "The passwords do not match.",
+    "consent_required": "Please accept to continue.",
+    "no_model_selected": "Select at least one model."
+  },
+  "analyses": {
+    "title": "My analyses",
+    "intro": "Your past analyses, newest first. Open one to see its results and its report.",
+    "new": "New analysis",
+    "col_date": "Date",
+    "col_profile": "Profile",
+    "col_top": "First recommended model",
+    "col_version": "Matrix version",
+    "col_feedback": "Your feedback",
+    "open": "Open",
+    "useful": "Useful",
+    "not_useful": "Not useful",
+    "no_feedback": "No feedback yet",
+    "version_note": "An analysis keeps the matrix version that produced it. Relaunch it to use the current version.",
+    "empty": "No analysis yet. Start your first one.",
+    "show_more": "Show more"
+  }
+}

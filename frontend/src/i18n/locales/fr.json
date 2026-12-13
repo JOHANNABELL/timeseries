@@ -1,0 +1,1703 @@
+{
+  "common": {
+    "brand": "Time Series",
+    "nav": {
+      "choose_model": "Choisir son modèle",
+      "matrix": "Comment la matrice a été construite",
+      "docs": "Documentation",
+      "sign_in": "Se connecter",
+      "my_analyses": "Mes analyses"
+    },
+    "menu": "Menu",
+    "main": "Principal",
+    "language": "Langue",
+    "account_menu": "Menu du compte",
+    "account": "Compte",
+    "yes": "Oui",
+    "no": "Non",
+    "families": {
+      "statistical": "Modèles statistiques",
+      "machine_learning": "Modèles d'apprentissage automatique",
+      "deep_learning": "Modèles d'apprentissage profond"
+    },
+    "families_short": {
+      "statistical": "Statistique",
+      "machine_learning": "Apprentissage automatique",
+      "deep_learning": "Apprentissage profond"
+    },
+    "evidence": {
+      "good_idea": "Bonne idée",
+      "good_practice": "Bonne pratique",
+      "local_best_practice": "Meilleure pratique locale"
+    },
+    "chars": {
+      "history_length": {
+        "label": "Longueur de l'historique",
+        "hint": "Combien d'observations vous avez"
+      },
+      "trend_strength": {
+        "label": "Force de la tendance",
+        "hint": "Part de la série expliquée par la tendance"
+      },
+      "trend_nature": {
+        "label": "Nature de la tendance",
+        "hint": "Une pente fixe ou une marche aléatoire"
+      },
+      "seasonality": {
+        "label": "Saisonnalité",
+        "hint": "Des cycles qui se répètent"
+      },
+      "linearity": {
+        "label": "Linéarité",
+        "hint": "Si la dynamique suit une relation linéaire"
+      },
+      "noise": {
+        "label": "Bruit",
+        "hint": "Part de variation aléatoire"
+      },
+      "dimensionality": {
+        "label": "Dimensionnalité",
+        "hint": "Une série, plusieurs, ou des variables en plus"
+      },
+      "calendar_effects": {
+        "label": "Effets calendaires",
+        "hint": "Jours fériés, jours de la semaine, événements"
+      },
+      "horizon": {
+        "label": "Horizon",
+        "hint": "Jusqu'où vous prévoyez"
+      },
+      "forecast_type": {
+        "label": "Type de prévision",
+        "hint": "Une valeur ou une distribution · probabiliste non couvert en phase 1"
+      }
+    },
+    "variants": {
+      "unknown": "Inconnu",
+      "short": "Court",
+      "medium": "Moyen",
+      "long": "Long",
+      "weak": "Faible",
+      "strong": "Forte",
+      "deterministic": "Déterministe",
+      "stochastic": "Stochastique",
+      "none": "Aucune",
+      "single": "Simple",
+      "multiple": "Multiple",
+      "linear": "Linéaire",
+      "nonlinear": "Non linéaire",
+      "low": "Faible",
+      "moderate": "Modéré",
+      "high": "Fort",
+      "univariate": "Univariée",
+      "covariates": "Avec covariables",
+      "multivariate": "Multivariée",
+      "panel": "Panel",
+      "absent": "Absents",
+      "present": "Présents",
+      "point": "Ponctuelle",
+      "probabilistic": "Probabiliste"
+    }
+  },
+  "home": {
+    "time_series_prediction_models": "Modèles de prévision de séries temporelles",
+    "go_faster_mathematically_and": "Allez plus vite, mathématiquement et statistiquement.",
+    "a_decision_tool_for": "Un outil d'aide à la décision pour choisir ses modèles de prévision",
+    "this_decision_tool_helps": "Cet outil aide les professionnels à trouver les modèles de prévision les mieux adaptés à leurs besoins, à partir d'une étude systématique de la littérature publiée. Au lieu d'entraîner dix modèles pour voir lequel fonctionne, commencez par les trois que désignent les preuves.",
+    "describe_your_series_and": "Décrivez votre série et votre tâche",
+    "enter_the_characteristics_of": "Saisissez les caractéristiques de votre série temporelle et de votre tâche de prévision.",
+    "choose_your_models": "Choisissez vos modèles",
+    "select_the_models_you": "Sélectionnez les modèles que vous envisagez : statistiques, d'apprentissage automatique ou d'apprentissage profond.",
+    "launch_the_matrix": "Lancer la matrice",
+    "get_your_top_3": "Obtenez votre top 3 avec son niveau de preuve, puis téléchargez votre rapport d'une page.",
+    "start": "Commencer",
+    "evidence_not_guesses": "Des preuves, pas des suppositions",
+    "every_recommendation_comes_with": "Chaque recommandation est accompagnée de son niveau de preuve et des études qui la fondent.",
+    "less_compute_less_time": "Moins de calcul, moins de temps",
+    "test_three_justified_models": "Testez trois modèles justifiés au lieu de dix candidats.",
+    "open_and_traceable": "Ouvert et traçable",
+    "open_source_code_and": "Un code ouvert et une méthode documentée, vérifiable pas à pas.",
+    "ts_time_series_prediction": "TS · Modèles de prévision de séries temporelles · Code ouvert",
+    "read_the_documentation": "Lire la documentation"
+  },
+  "auth": {
+    "three_justified_models_instead": "Trois modèles justifiés au lieu de dix essais.",
+    "create_your_account_to": "Créez votre compte pour enregistrer vos analyses et télécharger vos rapports. Vos analyses nous aident aussi à améliorer la matrice.",
+    "the_documentation_is_open": "La documentation est ouverte à tous, sans compte.",
+    "read_it": "La lire",
+    "create_an_account": "Créer un compte",
+    "your_password_has_been": "Votre mot de passe a été modifié. Connectez-vous avec le nouveau.",
+    "welcome_back": "Bon retour",
+    "sign_in_to_continue": "Connectez-vous pour poursuivre vos analyses.",
+    "email": "Email",
+    "password": "Mot de passe",
+    "forgot_password": "Mot de passe oublié ?",
+    "no_account_yet": "Pas encore de compte ?",
+    "create_one": "En créer un",
+    "create_your_account": "Créer votre compte",
+    "we_will_send_you": "Nous vous enverrons un email pour confirmer votre adresse.",
+    "confirm_password": "Confirmer le mot de passe",
+    "i_agree_that_my": "J'accepte que mes analyses soient conservées pour améliorer la matrice. Je peux supprimer mon compte à tout moment.",
+    "create_my_account": "Créer mon compte",
+    "already_have_an_account": "Vous avez déjà un compte ?",
+    "confirm_your_email": "Confirmez votre email",
+    "we_sent_a_link": "Nous avons envoyé un lien à votre adresse. Ouvrez-le pour activer votre compte. Le lien expire après [24 heures].",
+    "resend_the_email": "Renvoyer l'email",
+    "back_to_sign_in": "Retour à la connexion",
+    "reset_your_password": "Réinitialiser votre mot de passe",
+    "enter_the_email_of": "Saisissez l'email de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "send_the_reset_link": "Envoyer le lien",
+    "check_your_inbox": "Consultez votre boîte de réception",
+    "if_an_account_exists": "Si un compte existe pour cet email, nous avons envoyé un lien de réinitialisation. Il ne sert qu'une fois et expire après [1 heure].",
+    "open_the_link_prototype": "Ouvrir le lien (prototype)",
+    "choose_a_new_password": "Choisir un nouveau mot de passe",
+    "your_old_password_will": "Votre ancien mot de passe ne fonctionnera plus.",
+    "new_password": "Nouveau mot de passe",
+    "confirm_new_password": "Confirmer le nouveau mot de passe",
+    "save_my_new_password": "Enregistrer mon nouveau mot de passe",
+    "you_company_com": "vous@entreprise.com",
+    "at_least_12_characters": "Au moins 12 caractères"
+  },
+  "dashboard": {
+    "welcome_back": "Bon retour",
+    "what_would_you_like": "Que voulez-vous faire aujourd'hui ?",
+    "before_you_start": "Avant de commencer :",
+    "a_score_ranks_models": "un score classe les modèles selon les études publiées. Il ne prédit pas l'erreur sur votre propre série : testez toujours les modèles recommandés sur vos données.",
+    "take_the_tour": "Faire la visite",
+    "describe_your_series_and": "Décrivez votre série et votre tâche, choisissez les modèles envisagés et obtenez votre top 3.",
+    "start_an_analysis": "Lancer une analyse →",
+    "follow_each_step_from": "Suivez chaque étape, des études publiées jusqu'au score de chaque modèle sur chaque caractéristique.",
+    "see_the_method": "Voir la méthode →",
+    "learn_what_each_characteristic": "Découvrez ce que signifie chaque caractéristique et ce qu'il faut savoir sur chaque modèle.",
+    "read_the_docs": "Lire la documentation →",
+    "before_you_start_2": "Avant de commencer",
+    "recent_title": "Mes dernières analyses",
+    "recent_text": "Rouvrez un résultat passé, ou modifiez son profil et relancez la matrice.",
+    "recent_cta": "Voir toutes mes analyses →"
+  },
+  "analysis": {
+    "choose_your_data_and": "Choisissez les caractéristiques de vos données et de votre tâche",
+    "for_each_characteristic_on": "Pour chaque caractéristique à gauche, choisissez la variante qui décrit votre série. Pas sûr ? Laissez « Inconnu » ou ouvrez la documentation.",
+    "n_1_data_characteristics": "1 · Caractéristiques des données",
+    "what_your_series_looks": "À quoi ressemble votre série",
+    "n_2_task_characteristics": "2 · Caractéristiques de la tâche",
+    "what_you_ask_the": "Ce que vous demandez au modèle",
+    "probabilistic_forecasting_is_not": "La prévision probabiliste n'est pas couverte en phase 1. La matrice repose uniquement sur des études de prévision ponctuelle.",
+    "n_3_choose_your_models": "3 · Choisissez vos modèles",
+    "the_top_3_is": "Le top 3 est choisi uniquement parmi les modèles sélectionnés",
+    "select_all_models": "Sélectionner tous les modèles",
+    "your_profile": "Votre profil",
+    "models_selected": "modèles sélectionnés",
+    "launch_the_matrix": "Lancer la matrice",
+    "cost_is_not_part": "Le coût ne fait pas partie de la matrice. Vous le verrez à côté de chaque modèle recommandé, dans les résultats.",
+    "summary": "Résumé",
+    "prefilled_note": "Profil repris de l'analyse n° [ID]. Modifiez ce qu'il faut, puis relancez la matrice."
+  },
+  "results": {
+    "edit_my_profile": "← Modifier mon profil",
+    "your_recommendation": "Votre recommandation",
+    "analysis_id_matrix_version": "Analyse n° [ID] · Version de la matrice [v] · [date]",
+    "report": "Rapport",
+    "data_profile": "Profil des données",
+    "task": "Tâche",
+    "models_you_selected": "Modèles sélectionnés",
+    "how_to_read_a": "Comment lire un score.",
+    "the_score_ranks_a": "Le score classe un modèle par rapport aux autres sur vos caractéristiques, selon les études publiées (0 : toujours dernier, 1 : toujours premier). Ce n'est pas une prévision de l'erreur sur votre série.",
+    "top_3_models_to": "Top 3 des modèles à tester",
+    "s_score": "s = [score]",
+    "based_on_our_studies": "D'après nos études, SARIMA correspond à votre profil, car il est bien classé sur les séries linéaires, univariées, peu bruitées et à horizon court. Sur ces caractéristiques, il a battu [modèles] dans [N] études.",
+    "s_score_it_outperformed": "s = [score]. Il a battu [modèles] dans [N] études sur des séries linéaires peu bruitées.",
+    "s_score_it_outperformed_2": "s = [score]. Il a battu [modèles] dans [N] études sur ces caractéristiques.",
+    "extensions_to_test": "Extensions à tester :",
+    "models_close_to_the": "[modèles proches du troisième].",
+    "excluded": "Exclus :",
+    "none_for_this_profile": "aucun pour ce profil.",
+    "about_the_statistical_family": "À propos de la famille statistique",
+    "statistical_models_are_built": "Les modèles statistiques sont conçus pour des dynamiques linéaires. Sur des séries linéaires, peu bruitées et à horizon court, ils sont souvent difficiles à battre et coûtent peu. Ils sont exclus dès que la dynamique devient non linéaire ou que plusieurs séries sont en jeu.",
+    "cost_evaluation": "Évaluation du coût",
+    "assessed_separately_cost_never": "Évalué à part : le coût ne modifie jamais le classement.",
+    "model": "Modèle",
+    "compute_cost": "Coût de calcul",
+    "parameters": "Paramètres",
+    "hardware": "Matériel",
+    "implementation": "Mise en œuvre",
+    "low_2": "[Faible]",
+    "few": "[Peu]",
+    "cpu": "[CPU]",
+    "moderate": "[Moyenne]",
+    "easy": "[Facile]",
+    "high": "[Élevé]",
+    "many": "[Beaucoup]",
+    "gpu": "[GPU]",
+    "hard": "[Difficile]",
+    "points_to_know": "Points à savoir",
+    "strength_explicit_interpretable_model": "Force : modèle explicite et interprétable de la tendance et d'une période saisonnière.",
+    "watch_out_models_a": "Attention : une seule saisonnalité ; la série doit être stationnaire après différenciation.",
+    "strength_explicit_level_trend": "Force : niveau, tendance et saisonnalité explicites ; rapide à ajuster.",
+    "watch_out_univariate_only": "Attention : univarié seulement ; faible sur les séries non linéaires ou très bruitées.",
+    "strength_attention_captures_long": "Force : l'attention capte les dépendances lointaines.",
+    "watch_out_needs_long": "Attention : demande de longs historiques, un GPU et un réglage soigné.",
+    "download_your_report": "Télécharger votre rapport",
+    "one_page_in_pdf": "Une page, en PDF. Choisissez ce qu'il contient.",
+    "profile": "Profil",
+    "top_3_and_scores": "Top 3 et scores",
+    "interpretation": "Interprétation",
+    "extensions": "Extensions",
+    "download_pdf": "Télécharger le PDF",
+    "was_this_analysis_useful": "Cette analyse vous a-t-elle été utile ?",
+    "which_model_did_you": "Quel modèle avez-vous finalement choisi ?",
+    "not_decided_yet": "Pas encore décidé",
+    "another_model": "Un autre modèle",
+    "send": "Envoyer",
+    "your_profile": "Votre profil",
+    "back_to_list": "← Mes analyses",
+    "edit_relaunch": "Modifier le profil et relancer",
+    "relaunch_note": "Relancer crée une nouvelle analyse ; celle-ci reste dans votre historique."
+  },
+  "docs": {
+    "browse_the_documentation": "Parcourir la documentation",
+    "noise": "· Bruit",
+    "start_here": "Pour commencer",
+    "what_ts_does": "Ce que fait TS",
+    "how_to_read_a": "Comment lire un score",
+    "levels_of_evidence": "Niveaux de preuve",
+    "data_characteristics": "Caractéristiques des données",
+    "trend_strength_and_nature": "Force et nature de la tendance",
+    "task_characteristics": "Caractéristiques de la tâche",
+    "models": "Modèles",
+    "going_further": "Pour aller plus loin",
+    "internal_app_adding_articles": "Application interne : ajouter des articles",
+    "data_characteristics_noise": "Caractéristiques des données › Bruit",
+    "general": "Général",
+    "technical": "Technique",
+    "noise_is_the_part": "Le bruit est la part d'une série qu'aucun motif n'explique : la variation aléatoire autour de la tendance et des saisons. Il décide si un modèle flexible apprend le signal ou retient le bruit par cœur, et jusqu'où l'on peut utilement prévoir.",
+    "the_three_variants": "Les trois variantes",
+    "variant": "Variante",
+    "what_it_means": "Ce que cela signifie",
+    "ts_threshold": "Seuil TS",
+    "the_signal_dominates_patterns": "Le signal domine ; les motifs se voient facilement.",
+    "spectral_entropy_below_0": "Entropie spectrale inférieure à 0,5",
+    "patterns_are_visible_but": "Les motifs sont visibles mais flous.",
+    "from_0_5_to": "De 0,5 à moins de 0,8",
+    "random_variation_hides_much": "La variation aléatoire masque une grande partie du signal.",
+    "n_0_8_or_more": "0,8 ou plus",
+    "how_to_find_your": "Comment trouver votre niveau de bruit",
+    "use_one_main_measure": "Utilisez une mesure principale et vérifiez-la avec les autres. Elles regardent le bruit sous des angles différents : une réponse nette est celle sur laquelle elles s'accordent.",
+    "used_by_ts": "UTILISÉE PAR TS",
+    "spectral_entropy": "Entropie spectrale",
+    "how_evenly_the_variance": "La régularité avec laquelle la variance se répartit sur les fréquences. 0 : un cycle pur, entièrement prévisible. 1 : un bruit blanc, rien à prévoir.",
+    "remainder_of_a_decomposition": "Reste d'une décomposition",
+    "split_the_series_into": "Décomposez la série en tendance, saisons et reste (STL). Plus la part du reste dans la variance est grande, plus la série est bruitée.",
+    "white_noise_test": "Test de bruit blanc",
+    "a_ljung_box_test": "Un test de Ljung-Box sur la série ou son reste. S'il ne peut pas rejeter le bruit blanc, il reste peu de structure à apprendre.",
+    "plot_and_autocorrelation": "Graphique et autocorrélation",
+    "plot_the_series_and": "Tracez la série et sa fonction d'autocorrélation. Des barres qui restent dans la bande de confiance à chaque décalage indiquent du bruit.",
+    "noise_depends_on_context": "Le bruit dépend du contexte",
+    "the_same_process_can": "Un même phénomène peut paraître bruité ou lisse selon la façon dont il est mesuré. Agréger des données horaires en totaux journaliers retire une grande partie du bruit ; un capteur lu chaque seconde en enregistre davantage. Mesurez le bruit à la fréquence que vous prévoirez, et jugez-le par rapport à ce qui est normal dans votre domaine.",
+    "why_it_matters_for": "Pourquoi cela compte pour votre modèle",
+    "noise_is_a_determining": "Le bruit est une caractéristique déterminante : aucun prétraitement ne le retire entièrement, il départage donc les familles. Sur un bruit fort, les modèles statistiques (ETS, SARIMA) sont pénalisés dans la matrice : le boosting de gradient les a battus lors de la compétition M5.",
+    "low_noise_best_model": "Bruit faible · meilleur modèle",
+    "moderate_noise_best_model": "Bruit modéré · meilleur modèle",
+    "high_noise_best_model": "Bruit fort · meilleur modèle",
+    "from_matrix_version_v": "Version de la matrice [v]. Le meilleur modèle sur une caractéristique n'est pas votre recommandation : le top 3 combine toutes vos caractéristiques.",
+    "measure": "Mesure",
+    "normalised_spectral_entropy_of": "Entropie spectrale normalisée de la série (Goerg, 2013 [référence à vérifier]). Le périodogramme donne la part de variance à chaque fréquence ; l'entropie de cette distribution est divisée par son maximum, le résultat est donc compris entre 0 et 1.",
+    "item": "Élément",
+    "value": "Valeur",
+    "thresholds": "Seuils",
+    "low_lt_0_5": "Faible < 0,5 · Modéré 0,5 à < 0,8 · Fort ≥ 0,8 (fixés par les auteurs)",
+    "role_in_the_rule": "Rôle dans la règle",
+    "determining_characteristic_weight_0": "Caractéristique déterminante, poids 0,15",
+    "rules": "Règles",
+    "ets_and_sarima_penalty": "ETS et SARIMA : pénalité sur bruit fort (note 0,25)",
+    "computed_by": "Calculé par",
+    "measurement_program_function": "[programme de mesure] · [fonction]",
+    "stored_in": "Stocké dans",
+    "variante_seuil_decrire_record": "VARIANTE (seuil) · DECRIRE (enregistrement ↔ variante)",
+    "python_sketch_the_program": "PYTHON · ESQUISSE (le code du programme fait foi)",
+    "before_measuring": "Avant de mesurer :",
+    "remove_nothing_but_the": "ne retirez que la moyenne. Une tendance forte concentre la puissance aux basses fréquences et fait baisser l'entropie ; c'est voulu, puisqu'une tendance est prévisible. Mesurez à la fréquence de prévision.",
+    "linearity_2": "← Linéarité",
+    "was_this_page_helpful": "Cette page vous a-t-elle aidé ?",
+    "dimensionality_2": "Dimensionnalité →",
+    "search_the_documentation": "Rechercher dans la documentation",
+    "search_noise_patchtst": "Rechercher : bruit, PatchTST…",
+    "level_of_detail": "Niveau de détail",
+    "pages": {
+      "what_ts_does": {
+        "group": "start",
+        "title": "Ce que fait TS",
+        "general": [
+          {
+            "type": "p",
+            "text": "TS recommande trois modèles de prévision à tester en premier, à partir des caractéristiques de votre série et de votre tâche. Il n'entraîne aucun modèle et ne voit jamais vos données."
+          },
+          {
+            "type": "h",
+            "text": "D'où vient la recommandation"
+          },
+          {
+            "type": "p",
+            "text": "Une revue systématique a rassemblé des études publiées qui comparent des modèles de prévision sur des jeux de données réels. Chaque comparaison est un enregistrement : le classement de plusieurs modèles sur un jeu de données. La matrice transforme ces classements en un score pour chaque modèle, sur chaque variante de chaque caractéristique."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "1 · Décrire",
+                "text": "Choisissez la variante de chaque caractéristique qui correspond à votre série et à votre tâche."
+              },
+              {
+                "title": "2 · Choisir",
+                "text": "Cochez les modèles que vous pouvez utiliser. Le top 3 est pris uniquement parmi eux."
+              },
+              {
+                "title": "3 · Tester",
+                "text": "Testez les trois modèles recommandés sur vos données, puis dites-nous lequel vous avez gardé."
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Ce que TS ne fait pas",
+            "text": "TS ne prédit pas l'erreur d'un modèle sur votre série et ne couvre pas la prévision probabiliste en phase 1."
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "La recommandation est calculée par le moteur à partir de la version de la matrice en production. Chaque analyse garde la version qui l'a produite : un ancien résultat reste explicable après un recalcul."
+          },
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Corpus", "[N] études, [N] enregistrements (version courante)"],
+              ["Modèles notés", "8, plus la référence naïve saisonnière"],
+              ["Caractéristiques", "10 dans le formulaire (7 de données, 3 de tâche)"],
+              ["Moteur", "moteur.py"],
+              ["API", "POST /api/v1/analyses"]
+            ]
+          }
+        ]
+      },
+      "read_score": {
+        "group": "start",
+        "title": "Comment lire un score",
+        "general": [
+          {
+            "type": "p",
+            "text": "Un score s classe un modèle face aux autres, sur une variante, selon les études publiées. Il va de 0 (toujours dernier) à 1 (toujours premier)."
+          },
+          {
+            "type": "note",
+            "title": "Un score n'est pas une erreur",
+            "text": "Un score de 0,80 ne veut pas dire 80 % de précision. Il veut dire que le modèle se classe le plus souvent en tête dans les études qui correspondent à cette variante."
+          },
+          {
+            "type": "h",
+            "text": "À lire avec sa preuve"
+          },
+          {
+            "type": "p",
+            "text": "Chaque score s'accompagne d'une quantité de preuves W, proche du nombre d'études qui le fondent. Un score élevé qui repose sur peu de preuves est une piste à tester, pas un résultat."
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "Chaque cellule part d'un a priori fondé sur la structure du modèle, puis chaque enregistrement ajoute des succès et des échecs à partir du rang normalisé du modèle."
+          },
+          {
+            "type": "code",
+            "text": "p = 1 − (r − 1) / (K − 1)\nw = q (1 + ρ) / (1/D + ρ),  ρ = 0.5,  w ≤ 3q\nsuccesses += w · c · p ;  failures += w · c · (1 − p)\ns = successes / (successes + failures)"
+          },
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["r, K", "Rang du modèle, nombre de modèles comparés"],
+              ["q", "Score de qualité de l'étude (moyenne de six critères)"],
+              ["D", "Nombre de jeux de données agrégés dans l'enregistrement"],
+              ["c", "Certitude : 1 mesuré, 0,75 déclaré, 0,5 déduit"],
+              ["A priori", "Moyenne de départ 0,1 à 0,9, poids n0 = 3 ; sa part dans s vaut 3 / (3 + W)"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Formules de la version [v] de la matrice. Fonction : mise_a_jour_matrice.py · calculer()."
+          }
+        ]
+      },
+      "evidence": {
+        "group": "start",
+        "title": "Niveaux de preuve",
+        "general": [
+          {
+            "type": "p",
+            "text": "Le niveau de preuve indique la confiance à accorder à un score. Il dépend de W, la quantité de preuves derrière la cellule."
+          },
+          {
+            "type": "table",
+            "columns": ["Niveau", "Seuil", "Que faire"],
+            "rows": [
+              ["Bonne idée", "W < 2,6", "À tester : l'a priori pèse plus que les études"],
+              ["Bonne pratique", "2,6 ≤ W < 10,8 (environ 3 études)", "À suivre, avec une vérification"],
+              ["Meilleure pratique locale", "W ≥ 10,8 (environ 11 études)", "À suivre"],
+              ["Meilleure pratique reconnue", "W ≥ 10,8 et validation externe", "À suivre en confiance"]
+            ]
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "Les seuils suivent la largeur de l'intervalle de crédibilité à 80 % du score : ± 0,25 à W = 2,6, ± 1/6 à W = 10,8. Au-delà, la note ne peut plus changer de classe."
+          },
+          {
+            "type": "p",
+            "text": "L'a priori pèse 54 % du score au seuil de bonne pratique et 22 % au seuil de meilleure pratique locale."
+          }
+        ]
+      },
+      "history_length": {
+        "group": "data",
+        "title": "Longueur de l'historique",
+        "general": [
+          {
+            "type": "p",
+            "text": "La longueur de l'historique est le nombre d'observations dont vous disposez. Elle fixe ce qu'un modèle peut apprendre : les modèles flexibles demandent de longs historiques, les modèles simples s'accommodent des courts."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie", "Seuil TS"],
+            "rows": [
+              ["Court", "Peu de matière pour apprendre", "Moins de 100 observations"],
+              ["Moyen", "Suffisant pour la plupart des modèles", "100 à 2 000"],
+              ["Long", "Suffisant pour l'apprentissage profond", "Plus de 2 000"]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Comment le savoir",
+            "text": "Comptez les observations à la fréquence que vous prévoirez. Pour la saisonnalité, il faut aussi au moins deux cycles complets."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Court · meilleur modèle", "ETS"],
+              ["Moyen · meilleur modèle", "LightGBM"],
+              ["Long · meilleur modèle", "XGBoost"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Vérifiez sur vos données",
+            "text": "Ces meilleurs modèles valent pour une caractéristique. Votre top 3 combine toutes vos caractéristiques et doit être testé sur votre propre série."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Mesure", "Nombre d'observations n ; cycles n/m ; rapport n/h"],
+              ["Seuils", "Court < 100 · Moyen 100 à 2 000 · Long > 2 000"],
+              ["Origine du seuil", "Convention et fixé par nous (V/N)"],
+              ["Rôle dans la règle", "Caractéristique secondaire, poids 0,10"],
+              ["Règles", "Aucune"],
+              ["Calculé par", "[programme de mesure] · [fonction]"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "trend": {
+        "group": "data",
+        "title": "Force et nature de la tendance",
+        "general": [
+          {
+            "type": "p",
+            "text": "La tendance est le mouvement de fond d'une série. Sa force dit quelle part de la série elle explique ; sa nature dit si sa trajectoire est fixe ou dérive au hasard."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie", "Seuil TS"],
+            "rows": [
+              ["Faible", "La tendance explique moins de la moitié de la série", "F_T < 0,5"],
+              ["Forte", "La tendance explique au moins la moitié", "F_T ≥ 0,5"],
+              [
+                "Déterministe",
+                "Une pente fixe : la série revient sur sa trajectoire",
+                "Test KPSS non rejeté"
+              ],
+              [
+                "Stochastique",
+                "Une pente qui dérive : l'incertitude croît avec l'horizon",
+                "Différenciation nécessaire (KPSS)"
+              ]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Comment le savoir",
+            "text": "Décomposez la série (STL) et comparez la tendance au reste. Un test KPSS, ou le nombre de différenciations appliquées par un ARIMA automatique, vous donne la nature."
+          },
+          {
+            "type": "p",
+            "text": "Toutes les familles gèrent la tendance par différenciation ou décomposition : c'est donc une caractéristique secondaire."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              [
+                "Mesure",
+                "F_T = 1 − Var(reste) / Var(tendance + reste), STL après Box-Cox si besoin ; test KPSS"
+              ],
+              ["Seuils", "Force 0,5 ; nature p < 0,05"],
+              ["Origine du seuil", "Force : fixé par nous (N) ; nature : test (T)"],
+              ["Rôle dans la règle", "Caractéristiques secondaires, poids 0,04 chacune"],
+              ["Règles", "Aucune"],
+              ["Calculé par", "[programme de mesure] · [fonction]"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Référence : Wang, Smith et Hyndman (2006) ; Hyndman et Athanasopoulos (2021)."
+          }
+        ]
+      },
+      "seasonality": {
+        "group": "data",
+        "title": "Saisonnalité",
+        "general": [
+          {
+            "type": "p",
+            "text": "La saisonnalité est un motif qui se répète à période fixe : un jour, une semaine, une année. Une série peut n'en avoir aucune, une seule ou plusieurs à la fois."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie", "Seuil TS"],
+            "rows": [
+              ["Aucune", "Aucun motif qui se répète", "F_S < 0,64 pour chaque période"],
+              ["Simple", "Une période", "Une période avec F_S ≥ 0,64"],
+              [
+                "Multiple",
+                "Plusieurs périodes, par exemple journalière et hebdomadaire",
+                "Au moins deux périodes avec F_S ≥ 0,64"
+              ]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Comment le savoir",
+            "text": "Regardez l'autocorrélation : un pic au décalage m précédé d'un creux indique une période m. Les données horaires cachent souvent un cycle journalier et un cycle hebdomadaire."
+          },
+          {
+            "type": "p",
+            "text": "SARIMA ne modélise qu'une période saisonnière : il est pénalisé sur la saisonnalité multiple."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              [
+                "Mesure",
+                "F_S par période candidate ; périodes trouvées par l'algorithme de périodicité de Wang et al. (premier pic d'autocorrélation précédé d'un creux)"
+              ],
+              ["Seuils", "0,64"],
+              ["Origine du seuil", "Calibré par une étude (C)"],
+              ["Rôle dans la règle", "Caractéristique secondaire, poids 0,10"],
+              ["Règles", "SARIMA : pénalité sur saisonnalité multiple (note 0,25)"],
+              ["Calculé par", "[programme de mesure] · [fonction]"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "linearity": {
+        "group": "data",
+        "title": "Linéarité",
+        "general": [
+          {
+            "type": "p",
+            "text": "Une série est linéaire quand sa prochaine valeur dépend de ses valeurs passées de façon linéaire. Les seuils, les régimes et les saturations la rendent non linéaire."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie", "Seuil TS"],
+            "rows": [
+              [
+                "Linéaire",
+                "Un modèle linéaire capte la dynamique",
+                "Test non significatif, ou gain inférieur à 5 %"
+              ],
+              [
+                "Non linéaire",
+                "Des seuils ou des régimes qu'un modèle linéaire manque",
+                "Test de Teräsvirta significatif et gain ≥ 5 %"
+              ]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Comment le savoir",
+            "text": "Comparez hors échantillon un modèle linéaire et un modèle non linéaire. Si le non linéaire n'est pas nettement meilleur, traitez la série comme linéaire."
+          },
+          {
+            "type": "p",
+            "text": "La linéarité est la caractéristique qui sépare le plus les familles. ETS et SARIMA sont linéaires par construction et sont exclus sur les séries non linéaires."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Linéaire · meilleur modèle", "LightGBM"],
+              ["Non linéaire · meilleur modèle", "PatchTST"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Vérifiez sur vos données",
+            "text": "Ces meilleurs modèles valent pour une caractéristique. Votre top 3 combine toutes vos caractéristiques et doit être testé sur votre propre série."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              [
+                "Mesure",
+                "Test de Teräsvirta (réseau de neurones), plus gain hors échantillon d'un modèle non linéaire"
+              ],
+              ["Seuils", "p < 0,05 et gain ≥ 5 %"],
+              ["Origine du seuil", "Test (T) et fixé par nous (N)"],
+              ["Rôle dans la règle", "Caractéristique déterminante, poids 0,20"],
+              ["Règles", "ETS et SARIMA : exclusion sur dynamique non linéaire"],
+              ["Calculé par", "[programme de mesure] · [fonction]"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Teräsvirta vise la dynamique de la moyenne ; le test BDS réagit aussi à la volatilité et rejetait presque toutes les séries : il n'a pas été retenu."
+          }
+        ]
+      },
+      "dimensionality": {
+        "group": "data",
+        "title": "Dimensionnalité",
+        "general": [
+          {
+            "type": "p",
+            "text": "La dimensionnalité dit ce que le modèle reçoit et doit produire. Elle est déclarée, pas mesurée : un même jeu de données peut servir des tâches différentes."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie"],
+            "rows": [
+              ["Univariée", "Une série, prévue à partir de son propre passé"],
+              ["Avec covariables", "Une série, aidée par d'autres variables (connues ou non dans le futur)"],
+              ["Multivariée", "Plusieurs séries prévues ensemble"],
+              ["Panel", "Beaucoup de séries semblables, un modèle par série ou un modèle global"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "ETS et SARIMA sont univariés et estimés série par série : ils sont exclus pour les tâches avec covariables, multivariées et en panel."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Univariée · meilleur modèle", "LSTM"],
+              ["Multivariée · meilleur modèle", "PatchTST"],
+              ["Panel · meilleur modèle", "LightGBM"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Vérifiez sur vos données",
+            "text": "Ces meilleurs modèles valent pour une caractéristique. Votre top 3 combine toutes vos caractéristiques et doit être testé sur votre propre série."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Mesure", "Déclarée par l'utilisateur (formulaire) ou par l'étude"],
+              ["Seuils", "Quatre classes déclarées"],
+              ["Origine du seuil", "Déclarée (pas de seuil)"],
+              ["Rôle dans la règle", "Caractéristique déterminante, poids 0,15"],
+              ["Règles", "ETS et SARIMA : exclusion avec covariables, multivarié et panel"],
+              ["Calculé par", "Champ dimensionality du formulaire"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "calendar_effects": {
+        "group": "task",
+        "title": "Effets calendaires",
+        "general": [
+          {
+            "type": "p",
+            "text": "Les effets calendaires sont des variations liées aux dates : jours fériés, jours de la semaine, fins de mois, événements. Ils comptent surtout dans l'énergie et le commerce."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie"],
+            "rows": [
+              ["Absents", "Les dates ne changent pas le niveau de la série"],
+              ["Présents", "Certaines dates déplacent la série de façon répétable"]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Comment le savoir",
+            "text": "Comparez les jours fériés ou les jours de la semaine aux jours ordinaires. Un écart net et répété signifie que les effets calendaires sont présents."
+          },
+          {
+            "type": "p",
+            "text": "Toutes les familles peuvent utiliser des indicateurs de calendrier : c'est une caractéristique secondaire. Peu d'études la rapportent encore : ses cellules reposent surtout sur l'a priori."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Mesure", "Test des effets de calendrier"],
+              ["Seuils", "p < 0,05"],
+              ["Origine du seuil", "Test (T)"],
+              ["Rôle dans la règle", "Caractéristique secondaire, poids 0,04"],
+              ["Règles", "Aucune"],
+              ["Calculé par", "[programme de mesure] · [fonction]"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "horizon": {
+        "group": "task",
+        "title": "Horizon",
+        "general": [
+          {
+            "type": "p",
+            "text": "L'horizon est la distance à laquelle vous prévoyez. Les erreurs croissent avec lui, et différemment d'un modèle à l'autre."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie", "Seuil TS"],
+            "rows": [
+              ["Court", "À l'intérieur d'un cycle saisonnier", "h ≤ m [à confirmer]"],
+              ["Moyen", "Quelques cycles plus loin", "[À fixer]"],
+              ["Long", "Bien au-delà du dernier cycle observé", "[À fixer]"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Au-delà de m pas, la prévision ne s'appuie plus sur les valeurs observées du dernier cycle. Comparez aussi l'horizon à l'historique : on ne prévoit pas loin avec peu de passé."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Court · meilleur modèle", "ETS"],
+              ["Moyen · meilleur modèle", "TCN"],
+              ["Long · meilleur modèle", "LightGBM"]
+            ],
+            "foot": true
+          },
+          {
+            "type": "note",
+            "title": "Vérifiez sur vos données",
+            "text": "Ces meilleurs modèles valent pour une caractéristique. Votre top 3 combine toutes vos caractéristiques et doit être testé sur votre propre série."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Mesure", "Déclarée par l'utilisateur (formulaire) ou par l'étude"],
+              ["Seuils", "Rapporté à la période saisonnière m ; limites court/moyen/long [à fixer]"],
+              ["Origine du seuil", "Fixé par nous à partir du sens de la mesure (N)"],
+              ["Rôle dans la règle", "Caractéristique déterminante, poids 0,15"],
+              ["Règles", "Aucune"],
+              ["Calculé par", "Champ horizon du formulaire"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          }
+        ]
+      },
+      "forecast_type": {
+        "group": "task",
+        "title": "Type de prévision",
+        "general": [
+          {
+            "type": "p",
+            "text": "Une prévision ponctuelle donne une valeur par pas. Une prévision probabiliste donne une distribution ou des intervalles. Le classement des modèles peut changer d'un type à l'autre."
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie"],
+            "rows": [
+              ["Ponctuelle", "Jugée par des erreurs comme MAE, RMSE ou MASE"],
+              ["Probabiliste", "Jugée par le CRPS ou des pertes par quantiles · non couverte en phase 1"]
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Phase 1",
+            "text": "La matrice repose uniquement sur des études de prévision ponctuelle. Une demande probabiliste affiche un avertissement, sans résultat."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Mesure", "Déclaré ; révélé dans une étude par sa métrique"],
+              ["Seuils", "Deux classes déclarées"],
+              ["Origine du seuil", "Déclaré (pas de seuil)"],
+              ["Rôle dans la règle", "Non utilisé en phase 1"],
+              ["Règles", "Aucune"],
+              ["Calculé par", "Champ forecast_type du formulaire"],
+              ["Stocké dans", ["VARIANTE (couverte = false)", "VARIANTE (couverte = false)"]]
+            ]
+          }
+        ]
+      },
+      "ets": {
+        "group": "models",
+        "title": "ETS",
+        "general": [
+          {
+            "type": "p",
+            "text": "Lissage exponentiel avec des composantes explicites d'erreur, de tendance et de saisonnalité. Les observations récentes pèsent plus que les anciennes."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Un niveau, une tendance et un motif saisonnier, chacun mis à jour à chaque nouvelle donnée."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Rapide, interprétable, robuste sur les séries courtes et les horizons courts."
+              },
+              {
+                "title": "Attention",
+                "text": "Univarié seulement ; linéaire ; faible sur les séries très bruitées."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Faible"],
+              ["Matériel", "CPU"],
+              ["Mise en œuvre", "Facile"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Horizon court", "ETS"],
+              ["Historique court", "ETS"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Statistique"],
+              ["Études (enregistrements) du corpus", "9 (27)"],
+              ["Règles", "Exclu sur non linéaire, covariables, multivarié, panel ; pénalité sur bruit fort"],
+              [
+                "À régler en premier",
+                "Types d'erreur, de tendance et de saison (additifs ou multiplicatifs), tendance amortie"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "sarima": {
+        "group": "models",
+        "title": "SARIMA",
+        "general": [
+          {
+            "type": "p",
+            "text": "Modèle autorégressif intégré à moyenne mobile saisonnier. ARIMA en est le cas non saisonnier. C'est le modèle le plus comparé du corpus."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "La mémoire courte par les décalages et les erreurs, la tendance par la différenciation, une période saisonnière."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Interprétable, une référence solide sur les séries linéaires univariées."
+              },
+              {
+                "title": "Attention",
+                "text": "Une seule période saisonnière ; série stationnaire après différenciation ; lent sur les longues périodes saisonnières."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Faible"],
+              ["Matériel", "CPU"],
+              ["Mise en œuvre", "Moyenne"]
+            ]
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Statistique"],
+              ["Études (enregistrements) du corpus", "18 (60)"],
+              [
+                "Règles",
+                "Exclu sur non linéaire, covariables, multivarié, panel ; pénalité sur bruit fort et saisonnalité multiple"
+              ],
+              ["À régler en premier", "Ordres (p, d, q)(P, D, Q)m, choisis par un critère d'information"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "xgboost": {
+        "group": "models",
+        "title": "XGBoost",
+        "general": [
+          {
+            "type": "p",
+            "text": "Boosting de gradient sur des arbres de décision construits niveau par niveau. La prévision est posée comme une régression sur des valeurs décalées et des variables."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Les relations non linéaires entre décalages, variables calendaires et covariables."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Fort sur les données bruitées et tabulaires ; gère les covariables ; un modèle peut servir beaucoup de séries."
+              },
+              {
+                "title": "Attention",
+                "text": "Demande de construire les variables (décalages, moyennes glissantes, calendrier) ; n'extrapole pas une tendance hors de la plage d'apprentissage."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Moyen"],
+              ["Matériel", "CPU"],
+              ["Mise en œuvre", "Moyenne"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Bruit faible", "XGBoost"],
+              ["Historique long", "XGBoost"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Apprentissage automatique"],
+              ["Études (enregistrements) du corpus", "6 (19)"],
+              ["Règles", "Aucune"],
+              ["À régler en premier", "Nombre d'arbres, profondeur, taux d'apprentissage, décalages"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "lightgbm": {
+        "group": "models",
+        "title": "LightGBM",
+        "general": [
+          {
+            "type": "p",
+            "text": "Boosting de gradient sur des arbres construits feuille par feuille. Composant central des gagnants de la compétition M5."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Les relations non linéaires entre décalages, variables calendaires et covariables, sur beaucoup de séries à la fois."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Rapide sur de gros volumes ; fort sur bruit fort, panels et horizons longs dans le corpus."
+              },
+              {
+                "title": "Attention",
+                "text": "Même travail sur les variables que XGBoost ; la croissance par feuille peut surapprendre sur peu de données."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Faible à moyen"],
+              ["Matériel", "CPU"],
+              ["Mise en œuvre", "Moyenne"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Bruit fort", "LightGBM"],
+              ["Panel", "LightGBM"],
+              ["Horizon long", "LightGBM"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Apprentissage automatique"],
+              ["Études (enregistrements) du corpus", "5 (8)"],
+              ["Règles", "Aucune"],
+              [
+                "À régler en premier",
+                "Nombre de feuilles, taux d'apprentissage, minimum de données par feuille, décalages"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "lstm": {
+        "group": "models",
+        "title": "LSTM",
+        "general": [
+          {
+            "type": "p",
+            "text": "Réseau de neurones récurrent avec des portes qui gardent ou oublient l'information. La famille couvre aussi GRU et DeepAR."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Les dynamiques non linéaires et les dépendances sur quelques dizaines à quelques centaines de pas."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Apprend des motifs non linéaires sans variables construites à la main."
+              },
+              {
+                "title": "Attention",
+                "text": "Demande de longs historiques ; l'apprentissage séquentiel est lent ; sensible à la mise à l'échelle et au réglage."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Élevé"],
+              ["Matériel", "GPU recommandé"],
+              ["Mise en œuvre", "Difficile"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [["Univariée", "LSTM"]],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Apprentissage profond"],
+              ["Études (enregistrements) du corpus", "23 (72)"],
+              ["Règles", "Aucune"],
+              [
+                "À régler en premier",
+                "Longueur de fenêtre, couches et unités, taux d'apprentissage, arrêt précoce"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "tcn": {
+        "group": "models",
+        "title": "TCN",
+        "general": [
+          {
+            "type": "p",
+            "text": "Réseau convolutif temporel : des convolutions causales et dilatées sur le passé."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Des motifs locaux à plusieurs échelles, dans un champ de vision fixé par les dilatations."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Apprend en parallèle, plus vite que les réseaux récurrents ; gradients stables."
+              },
+              {
+                "title": "Attention",
+                "text": "Ne voit rien au-delà de son champ de vision ; demande assez de données."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Élevé"],
+              ["Matériel", "GPU recommandé"],
+              ["Mise en œuvre", "Difficile"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [["Horizon moyen", "TCN"]],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Apprentissage profond"],
+              ["Études (enregistrements) du corpus", "6 (38)"],
+              ["Règles", "Aucune"],
+              ["À régler en premier", "Taille du noyau, dilatations, nombre de couches"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "transformer": {
+        "group": "models",
+        "title": "Transformer",
+        "general": [
+          {
+            "type": "p",
+            "text": "Réseau fondé sur l'attention. La famille couvre Informer, Autoformer, FEDformer et TFT."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Les dépendances lointaines : chaque pas peut porter attention à n'importe quel pas passé."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Capte la structure lointaine ; TFT gère les covariables."
+              },
+              {
+                "title": "Attention",
+                "text": "Le coût croît vite avec la fenêtre ; demande beaucoup de données et un réglage soigné."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Très élevé"],
+              ["Matériel", "GPU"],
+              ["Mise en œuvre", "Difficile"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [["Bruit modéré", "Transformer"]],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Apprentissage profond"],
+              ["Études (enregistrements) du corpus", "11 (41)"],
+              ["Règles", "Aucune"],
+              ["À régler en premier", "Longueur de fenêtre, taille du modèle, têtes d'attention, dropout"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "patchtst": {
+        "group": "models",
+        "title": "PatchTST",
+        "general": [
+          {
+            "type": "p",
+            "text": "Transformer qui découpe la série en morceaux (patchs) et traite chaque canal séparément. Le Transformer le mieux classé aux horizons longs."
+          },
+          {
+            "type": "h",
+            "text": "Ce qu'il capte"
+          },
+          {
+            "type": "p",
+            "text": "Les motifs locaux dans chaque patch, et les relations lointaines entre patchs."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Forces",
+                "text": "Horizons longs ; coût plus faible qu'un Transformer classique pour la même fenêtre."
+              },
+              {
+                "title": "Attention",
+                "text": "Demande de longs historiques ; l'indépendance des canaux ignore les liens entre variables."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "columns": ["Aspect", "Valeur"],
+            "rows": [
+              ["Coût de calcul", "Élevé"],
+              ["Matériel", "GPU recommandé"],
+              ["Mise en œuvre", "Difficile"]
+            ]
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Non linéaire", "PatchTST"],
+              ["Multivariée", "PatchTST"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Famille", "Apprentissage profond"],
+              ["Études (enregistrements) du corpus", "5 (35)"],
+              ["Règles", "Aucune"],
+              ["À régler en premier", "Longueur et pas des patchs, longueur de fenêtre, taille du modèle"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Comptes de la version [v] de la matrice."
+          }
+        ]
+      },
+      "internal_app": {
+        "group": "further",
+        "title": "Application interne : ajouter des articles",
+        "general": [
+          {
+            "type": "p",
+            "text": "L'application interne de bureau est réservée à l'équipe TS. Elle ajoute des études au corpus, collecte leurs données et recalcule la matrice. Les comptes et les rôles sont créés par l'équipe."
+          },
+          {
+            "type": "h",
+            "text": "1 · Ajouter l'article"
+          },
+          {
+            "type": "table",
+            "columns": ["Champ", "Pourquoi il compte"],
+            "rows": [
+              ["Référence, année, source, DOI ou URL", "Chaque score doit pouvoir être relié à son étude"],
+              ["Q1 · Comparaison", "Plusieurs modèles, mêmes données, même protocole"],
+              ["Q2 · Référence simple", "Un modèle naïf ou statistique simple est inclus"],
+              ["Q3 · Hors échantillon", "Erreurs mesurées sur une période non vue"],
+              ["Q4 · Protocole décrit", "Horizon, découpage, réglages"],
+              ["Q5 · Données disponibles", "Les données peuvent être obtenues"],
+              ["Q6 · Relecture par les pairs", "Revue ou conférence avec comité de lecture"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Chaque critère vaut 1 s'il est rempli, 0 sinon ; le score de qualité q est leur moyenne et fixe le poids de l'étude."
+          },
+          {
+            "type": "h",
+            "text": "2 · Ajouter ses enregistrements"
+          },
+          {
+            "type": "p",
+            "text": "Un enregistrement par jeu de données : secteur, fréquence, métrique, nombre de jeux agrégés, les modèles comparés avec leur rang et, s'il est publié, leur erreur."
+          },
+          {
+            "type": "h",
+            "text": "3 · Collecter et vérifier les données"
+          },
+          {
+            "type": "p",
+            "text": "Indiquez l'URL du jeu de données et lancez la collecte. Sources prises en charge : [liste à confirmer, par exemple Kaggle et Hugging Face]. Elles demandent vos propres identifiants (clé d'API Kaggle, jeton Hugging Face), gardés sur votre ordinateur et jamais partagés."
+          },
+          {
+            "type": "note",
+            "title": "Vérifiez avant d'enregistrer",
+            "text": "Comparez l'aperçu avec l'article : variable, fréquence, longueur et période. S'ils diffèrent, le profil sera faux."
+          },
+          {
+            "type": "h",
+            "text": "4 · Recalculer la matrice"
+          },
+          {
+            "type": "p",
+            "text": "Lancez un recalcul : une nouvelle version est calculée et évaluée sans bloquer l'application web. Comparez-la avec la version en production, puis mettez-la en production si elle est meilleure."
+          }
+        ],
+        "technical": [
+          {
+            "type": "table",
+            "columns": ["Étape", "Tables", "Route API"],
+            "rows": [
+              ["Article", "ARTICLE", "POST /admin/articles"],
+              ["Enregistrements", "RECORD · CLASSER · DECRIRE", "POST /admin/articles/{id}/records"],
+              ["Collecte", "JEU_DONNEES", "POST /admin/records/{record_id}/collect"],
+              ["Recalcul", "TACHE_RECALCUL · VERSION_MATRICE · SCORER · ALIMENTER", "POST /admin/matrices"],
+              ["Mise en production", "VERSION_MATRICE (en_production)", "POST /admin/matrices/{id}/activate"]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Certitude du profil : 1 quand il est mesuré sur les données collectées, 0,75 quand il est déclaré par l'étude, 0,5 quand il est déduit. Collectez les données chaque fois que c'est possible."
+          },
+          {
+            "type": "p",
+            "text": "Chaque action d'administration est inscrite dans la table JOURNAL."
+          }
+        ]
+      },
+      "noise": {
+        "group": "data",
+        "title": "Bruit",
+        "general": [
+          {
+            "type": "p",
+            "text": "Le bruit est la part d'une série qu'aucun motif n'explique : la variation aléatoire autour de la tendance et des saisons. Il décide si un modèle flexible apprend le signal ou retient le bruit par cœur, et jusqu'où l'on peut utilement prévoir."
+          },
+          {
+            "type": "h",
+            "text": "Les trois variantes"
+          },
+          {
+            "type": "table",
+            "columns": ["Variante", "Ce que cela signifie", "Seuil TS"],
+            "rows": [
+              [
+                "Faible",
+                "Le signal domine ; les motifs se voient facilement.",
+                "Entropie spectrale inférieure à 0,5"
+              ],
+              ["Modéré", "Les motifs sont visibles mais flous.", "De 0,5 à moins de 0,8"],
+              ["Fort", "La variation aléatoire masque une grande partie du signal.", "0,8 ou plus"]
+            ]
+          },
+          {
+            "type": "h",
+            "text": "Comment trouver votre niveau de bruit"
+          },
+          {
+            "type": "p",
+            "text": "Utilisez une mesure principale et vérifiez-la avec les autres. Elles regardent le bruit sous des angles différents : une réponse nette est celle sur laquelle elles s'accordent."
+          },
+          {
+            "type": "cards",
+            "items": [
+              {
+                "title": "Entropie spectrale",
+                "text": "La régularité avec laquelle la variance se répartit sur les fréquences. 0 : un cycle pur, entièrement prévisible. 1 : un bruit blanc, rien à prévoir.",
+                "tag": "UTILISÉE PAR TS"
+              },
+              {
+                "title": "Reste d'une décomposition",
+                "text": "Décomposez la série en tendance, saisons et reste (STL). Plus la part du reste dans la variance est grande, plus la série est bruitée."
+              },
+              {
+                "title": "Test de bruit blanc",
+                "text": "Un test de Ljung-Box sur la série ou son reste. S'il ne peut pas rejeter le bruit blanc, il reste peu de structure à apprendre."
+              },
+              {
+                "title": "Graphique et autocorrélation",
+                "text": "Tracez la série et sa fonction d'autocorrélation. Des barres qui restent dans la bande de confiance à chaque décalage indiquent du bruit."
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "title": "Le bruit dépend du contexte",
+            "text": "Un même phénomène peut paraître bruité ou lisse selon la façon dont il est mesuré. Agréger des données horaires en totaux journaliers retire une grande partie du bruit ; un capteur lu chaque seconde en enregistre davantage. Mesurez le bruit à la fréquence que vous prévoirez, et jugez-le par rapport à ce qui est normal dans votre domaine."
+          },
+          {
+            "type": "h",
+            "text": "Pourquoi cela compte pour votre modèle"
+          },
+          {
+            "type": "p",
+            "text": "Le bruit est une caractéristique déterminante : aucun prétraitement ne le retire entièrement, il départage donc les familles. Sur un bruit fort, les modèles statistiques (ETS, SARIMA) sont pénalisés dans la matrice : le boosting de gradient les a battus lors de la compétition M5."
+          },
+          {
+            "type": "best",
+            "items": [
+              ["Bruit faible · meilleur modèle", "XGBoost"],
+              ["Bruit modéré · meilleur modèle", "Transformer"],
+              ["Bruit fort · meilleur modèle", "LightGBM"]
+            ],
+            "foot": true
+          }
+        ],
+        "technical": [
+          {
+            "type": "p",
+            "text": "Entropie spectrale normalisée de la série (Goerg, 2013 [référence à vérifier]). Le périodogramme donne la part de variance à chaque fréquence ; l'entropie de cette distribution est divisée par son maximum, le résultat est donc compris entre 0 et 1."
+          },
+          {
+            "type": "code",
+            "text": "p(λ) = f(λ) / Σ f(λ)\nH = − Σ p(λ) · log p(λ) / log(n_freq)"
+          },
+          {
+            "type": "table",
+            "columns": ["Élément", "Valeur"],
+            "rows": [
+              ["Mesure", "Entropie spectrale normalisée"],
+              ["Seuils", "Faible < 0,5 · Modéré 0,5 à < 0,8 · Fort ≥ 0,8 (fixés par les auteurs)"],
+              ["Origine du seuil", "Fixé par nous à partir du sens de la mesure (N)"],
+              ["Rôle dans la règle", "Caractéristique déterminante, poids 0,15"],
+              ["Règles", "ETS et SARIMA : pénalité sur bruit fort (note 0,25)"],
+              ["Calculé par", "[programme de mesure] · [fonction]"],
+              ["Stocké dans", "VARIANTE (seuil) · DECRIRE"]
+            ]
+          },
+          {
+            "type": "code",
+            "text": "import numpy as np\nfrom scipy.signal import periodogram\n\ndef spectral_entropy(x):\n    x = np.asarray(x, dtype=float)\n    x = x - x.mean()\n    _, power = periodogram(x)\n    power = power[1:]            # drop frequency 0\n    p = power / power.sum()\n    p = p[p > 0]\n    return -(p * np.log(p)).sum() / np.log(len(p))"
+          },
+          {
+            "type": "note",
+            "title": "Avant de mesurer :",
+            "text": "ne retirez que la moyenne. Une tendance forte concentre la puissance aux basses fréquences et fait baisser l'entropie ; c'est voulu, puisqu'une tendance est prévisible. Mesurez à la fréquence de prévision."
+          }
+        ]
+      }
+    },
+    "groups": [
+      {
+        "key": "start",
+        "title": "Pour commencer",
+        "pages": ["what_ts_does", "read_score", "evidence"]
+      },
+      {
+        "key": "data",
+        "title": "Caractéristiques des données",
+        "pages": ["history_length", "trend", "seasonality", "linearity", "noise", "dimensionality"]
+      },
+      {
+        "key": "task",
+        "title": "Caractéristiques de la tâche",
+        "pages": ["calendar_effects", "horizon", "forecast_type"]
+      },
+      {
+        "key": "models",
+        "title": "Modèles",
+        "pages": ["ets", "sarima", "xgboost", "lightgbm", "lstm", "tcn", "transformer", "patchtst"]
+      },
+      {
+        "key": "further",
+        "title": "Pour aller plus loin",
+        "pages": ["internal_app"]
+      }
+    ],
+    "best_foot": "Version de la matrice [v]. Le meilleur modèle sur une caractéristique n'est pas votre recommandation : le top 3 combine toutes vos caractéristiques.",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "matrix": {
+    "from_published_studies_to": "Des études publiées à votre top 3",
+    "the_matrix_turns_rankings": "La matrice transforme les classements publiés dans les études comparatives en un score pour chaque modèle sur chaque caractéristique. Cliquez sur une étape pour voir ce qui se passe, et quel fichier et quelle fonction font le travail.",
+    "in_the_code": "Dans le code",
+    "formulas_of_matrix_version": "Formules de la version [v] de la matrice. La méthode complète est décrite dans l'article et dans la",
+    "technical_documentation": "documentation technique",
+    "steps": "Étapes",
+    "steps_list": [
+      {
+        "title": "Caractériser les séries",
+        "text": "Dix caractéristiques et leurs 27 variantes décrivent une série et sa tâche. Chaque variante est séparée de la suivante par un seuil : calibré par une étude, fixé par convention ou défini par les auteurs.",
+        "output": "Résultat : la liste des caractéristiques, des variantes et des seuils."
+      },
+      {
+        "title": "Sélectionner les modèles",
+        "text": "Chaque famille est représentée par son meilleur modèle de prévision, choisi selon quatre conditions : il bat sa famille, la comparaison est indépendante, aucune étude ne le contredit, et au moins trois études indépendantes le comparent.",
+        "output": "Résultat : huit modèles et la référence naïve."
+      },
+      {
+        "title": "Analyser les études",
+        "text": "Une revue systématique rassemble les études comparatives. Chaque étude donne des enregistrements : le classement des modèles sur un jeu de données. Six critères de qualité donnent à chaque étude un score de qualité q.",
+        "output": "Résultat : les articles, les enregistrements et leur qualité."
+      },
+      {
+        "title": "Mesurer les profils",
+        "text": "Le programme mesure les caractéristiques de chaque jeu de données. Un profil est mesuré (certitude 1), déclaré (0,75) ou déduit (0,5).",
+        "output": "Résultat : le profil de chaque enregistrement."
+      },
+      {
+        "title": "Calculer la matrice",
+        "text": "Chaque cellule croise un modèle et une variante. Elle part d'un a priori fondé sur la structure du modèle, puis chaque enregistrement qui classe le modèle sur cette variante ajoute des succès et des échecs, pondérés par la qualité et la certitude.",
+        "output": "Résultat : le score s et la preuve W de chaque cellule, enregistrés comme une nouvelle version."
+      },
+      {
+        "title": "Recommander",
+        "text": "Pour votre profil, les familles sont classées par la moyenne pondérée de leurs scores sur les variantes déterminantes, puis les modèles de chaque famille sur les variantes secondaires. Les exclusions s'appliquent ; la référence naïve sert de plancher.",
+        "output": "Résultat : votre top 3, les extensions et le niveau de preuve."
+      },
+      {
+        "title": "Évaluer",
+        "text": "La matrice est vérifiée : le calcul est reproduit, chaque étude est mise de côté tour à tour pour voir si la matrice prédit son gagnant, et de nouvelles séries la testent de l'extérieur.",
+        "output": "Résultat : top-1, top-3 et regret, face à la stratégie constante et au hasard."
+      }
+    ]
+  },
+  "emails": {
+    "confirm": {
+      "subject": "Confirmez votre compte TS",
+      "body": "Bonjour, confirmez votre adresse email pour activer votre compte TS. Le lien expire après [24 heures]. Si vous n'avez pas créé de compte, ignorez cet email.",
+      "button": "Confirmer mon email"
+    },
+    "reset": {
+      "subject": "Réinitialisez votre mot de passe TS",
+      "body": "Vous avez demandé à réinitialiser votre mot de passe. Le lien ne sert qu'une fois et expire après [1 heure]. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : votre mot de passe ne change pas.",
+      "button": "Choisir un nouveau mot de passe"
+    }
+  },
+  "errors": {
+    "TOKEN_INVALID": "Ce lien n'est pas valide ou a déjà été utilisé.",
+    "UNAUTHENTICATED": "Votre session a expiré. Connectez-vous à nouveau.",
+    "INVALID_CREDENTIALS": "Email ou mot de passe incorrect.",
+    "EMAIL_NOT_CONFIRMED": "Confirmez votre email avant de vous connecter.",
+    "FORBIDDEN": "Vous n'avez pas accès à cette page.",
+    "ANALYSIS_NOT_FOUND": "Cette analyse n'existe pas.",
+    "EMAIL_TAKEN": "Un compte utilise déjà cet email.",
+    "TOKEN_EXPIRED": "Ce lien a expiré. Demandez-en un nouveau.",
+    "VALIDATION_ERROR": "Certains champs ne sont pas valides.",
+    "FORECAST_TYPE_NOT_COVERED": "La prévision probabiliste n'est pas couverte en phase 1.",
+    "TOO_MANY_ATTEMPTS": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "INTERNAL_ERROR": "Une erreur est survenue. Réessayez.",
+    "password_too_short": "Au moins 12 caractères.",
+    "passwords_differ": "Les mots de passe ne correspondent pas.",
+    "consent_required": "Veuillez accepter pour continuer.",
+    "no_model_selected": "Sélectionnez au moins un modèle."
+  },
+  "analyses": {
+    "title": "Mes analyses",
+    "intro": "Vos analyses passées, de la plus récente à la plus ancienne. Ouvrez-en une pour voir ses résultats et son rapport.",
+    "new": "Nouvelle analyse",
+    "col_date": "Date",
+    "col_profile": "Profil",
+    "col_top": "Premier modèle recommandé",
+    "col_version": "Version de la matrice",
+    "col_feedback": "Votre avis",
+    "open": "Ouvrir",
+    "useful": "Utile",
+    "not_useful": "Pas utile",
+    "no_feedback": "Pas encore d'avis",
+    "version_note": "Une analyse garde la version de la matrice qui l'a produite. Relancez-la pour utiliser la version actuelle.",
+    "empty": "Aucune analyse pour l'instant. Lancez la première.",
+    "show_more": "Afficher plus"
+  }
+}

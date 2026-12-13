@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/*
+ * Charte de TS, reprise des maquettes.
+ * Chaque variable --color-* devient une classe Tailwind : bg-wine, text-ink, border-sand…
+ */
+@theme {
+  /* Couleur principale (boutons, onglet actif, liens) */
+  --color-wine: #7a1f35;
+  --color-wine-soft: #f6e6ea;
+
+  /* Bruns : en-têtes sombres, texte fort */
+  --color-ink: #1f1512;
+  --color-ink-deep: #14100d;
+  --color-brown-dark: #3b2317;
+  --color-brown: #4a2c1d;
+  --color-brown-red: #5a2a22;
+
+  /* Texte courant, du plus fort au plus doux */
+  --color-text: #4d3b33;
+  --color-text-soft: #5c4a41;
+  --color-text-muted: #6e5a50;
+
+  /* Fonds et bordures */
+  --color-cream: #fbf7f3;
+  --color-blush: #f3e6e0;
+  --color-sand-light: #eadfd7;
+  --color-sand: #d9c7bb;
+
+  /* Accents */
+  --color-gold: #e3c07a;
+  --color-rose: #e8b4a0;
+
+  /* États */
+  --color-success: #1f5130;
+  --color-success-soft: #e3f0e6;
+
+  /* Polices */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-brand: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-cream font-sans text-text;
+  }
+}
