@@ -28,7 +28,8 @@
     "evidence": {
       "good_idea": "Bonne idée",
       "good_practice": "Bonne pratique",
-      "local_best_practice": "Meilleure pratique locale"
+      "local_best_practice": "Meilleure pratique locale",
+      "recognised_best_practice": "Meilleure pratique reconnue"
     },
     "chars": {
       "history_length": {
@@ -97,7 +98,21 @@
       "present": "Présents",
       "point": "Ponctuelle",
       "probabilistic": "Probabiliste"
-    }
+    },
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "sign_out": "Se déconnecter",
+    "delete_account": "Supprimer mon compte",
+    "delete_account_text": "Votre compte est supprimé et vos analyses sont anonymisées. Cette action est définitive. Saisissez votre mot de passe pour confirmer.",
+    "cancel": "Annuler",
+    "confirm_delete": "Supprimer définitivement",
+    "signed_in_as": "Connecté en tant que",
+    "skip_to_content": "Aller au contenu",
+    "not_found_title": "Page introuvable",
+    "not_found_text": "Cette page n'existe pas ou a été déplacée.",
+    "back_home": "Retour à l'accueil",
+    "key_value": "{{label}} : {{value}}",
+    "breadcrumb": "Fil d'Ariane"
   },
   "home": {
     "time_series_prediction_models": "Modèles de prévision de séries temporelles",
@@ -149,14 +164,19 @@
     "send_the_reset_link": "Envoyer le lien",
     "check_your_inbox": "Consultez votre boîte de réception",
     "if_an_account_exists": "Si un compte existe pour cet email, nous avons envoyé un lien de réinitialisation. Il ne sert qu'une fois et expire après [1 heure].",
-    "open_the_link_prototype": "Ouvrir le lien (prototype)",
     "choose_a_new_password": "Choisir un nouveau mot de passe",
     "your_old_password_will": "Votre ancien mot de passe ne fonctionnera plus.",
     "new_password": "Nouveau mot de passe",
     "confirm_new_password": "Confirmer le nouveau mot de passe",
     "save_my_new_password": "Enregistrer mon nouveau mot de passe",
     "you_company_com": "vous@entreprise.com",
-    "at_least_12_characters": "Au moins 12 caractères"
+    "at_least_12_characters": "Au moins 12 caractères",
+    "confirming": "Confirmation de votre email…",
+    "email_confirmed": "Votre email est confirmé. Vous pouvez maintenant vous connecter.",
+    "resend_done": "Si votre compte doit encore être confirmé, un nouvel email est en route.",
+    "link_missing": "Ce lien est incomplet. Rouvrez le lien reçu par email.",
+    "ask_new_link": "Demander un nouveau lien",
+    "not_confirmed_resend": "Renvoyer l'email de confirmation"
   },
   "dashboard": {
     "welcome_back": "Bon retour",
@@ -191,12 +211,13 @@
     "launch_the_matrix": "Lancer la matrice",
     "cost_is_not_part": "Le coût ne fait pas partie de la matrice. Vous le verrez à côté de chaque modèle recommandé, dans les résultats.",
     "summary": "Résumé",
-    "prefilled_note": "Profil repris de l'analyse n° [ID]. Modifiez ce qu'il faut, puis relancez la matrice."
+    "prefilled_note": "Profil repris de l'analyse n° {{id}}. Modifiez ce qu'il faut, puis relancez la matrice.",
+    "launching": "Calcul en cours…"
   },
   "results": {
     "edit_my_profile": "← Modifier mon profil",
     "your_recommendation": "Votre recommandation",
-    "analysis_id_matrix_version": "Analyse n° [ID] · Version de la matrice [v] · [date]",
+    "analysis_id_matrix_version": "Analyse n° {{id}} · Version de la matrice {{version}} · {{date}}",
     "report": "Rapport",
     "data_profile": "Profil des données",
     "task": "Tâche",
@@ -204,16 +225,12 @@
     "how_to_read_a": "Comment lire un score.",
     "the_score_ranks_a": "Le score classe un modèle par rapport aux autres sur vos caractéristiques, selon les études publiées (0 : toujours dernier, 1 : toujours premier). Ce n'est pas une prévision de l'erreur sur votre série.",
     "top_3_models_to": "Top 3 des modèles à tester",
-    "s_score": "s = [score]",
-    "based_on_our_studies": "D'après nos études, SARIMA correspond à votre profil, car il est bien classé sur les séries linéaires, univariées, peu bruitées et à horizon court. Sur ces caractéristiques, il a battu [modèles] dans [N] études.",
-    "s_score_it_outperformed": "s = [score]. Il a battu [modèles] dans [N] études sur des séries linéaires peu bruitées.",
-    "s_score_it_outperformed_2": "s = [score]. Il a battu [modèles] dans [N] études sur ces caractéristiques.",
+    "s_score": "s = {{score}}",
+    "based_on_our_studies": "D'après nos études, {{model}} correspond à votre profil : il est bien classé sur {{variants}}. Sur ces caractéristiques, il a battu {{models}} dans {{count}} études.",
+    "s_score_it_outperformed_2": "Il a battu {{models}} dans {{count}} études sur ces caractéristiques.",
     "extensions_to_test": "Extensions à tester :",
-    "models_close_to_the": "[modèles proches du troisième].",
     "excluded": "Exclus :",
     "none_for_this_profile": "aucun pour ce profil.",
-    "about_the_statistical_family": "À propos de la famille statistique",
-    "statistical_models_are_built": "Les modèles statistiques sont conçus pour des dynamiques linéaires. Sur des séries linéaires, peu bruitées et à horizon court, ils sont souvent difficiles à battre et coûtent peu. Ils sont exclus dès que la dynamique devient non linéaire ou que plusieurs séries sont en jeu.",
     "cost_evaluation": "Évaluation du coût",
     "assessed_separately_cost_never": "Évalué à part : le coût ne modifie jamais le classement.",
     "model": "Modèle",
@@ -221,22 +238,7 @@
     "parameters": "Paramètres",
     "hardware": "Matériel",
     "implementation": "Mise en œuvre",
-    "low_2": "[Faible]",
-    "few": "[Peu]",
-    "cpu": "[CPU]",
-    "moderate": "[Moyenne]",
-    "easy": "[Facile]",
-    "high": "[Élevé]",
-    "many": "[Beaucoup]",
-    "gpu": "[GPU]",
-    "hard": "[Difficile]",
     "points_to_know": "Points à savoir",
-    "strength_explicit_interpretable_model": "Force : modèle explicite et interprétable de la tendance et d'une période saisonnière.",
-    "watch_out_models_a": "Attention : une seule saisonnalité ; la série doit être stationnaire après différenciation.",
-    "strength_explicit_level_trend": "Force : niveau, tendance et saisonnalité explicites ; rapide à ajuster.",
-    "watch_out_univariate_only": "Attention : univarié seulement ; faible sur les séries non linéaires ou très bruitées.",
-    "strength_attention_captures_long": "Force : l'attention capte les dépendances lointaines.",
-    "watch_out_needs_long": "Attention : demande de longs historiques, un GPU et un réglage soigné.",
     "download_your_report": "Télécharger votre rapport",
     "one_page_in_pdf": "Une page, en PDF. Choisissez ce qu'il contient.",
     "profile": "Profil",
@@ -252,7 +254,30 @@
     "your_profile": "Votre profil",
     "back_to_list": "← Mes analyses",
     "edit_relaunch": "Modifier le profil et relancer",
-    "relaunch_note": "Relancer crée une nouvelle analyse ; celle-ci reste dans votre historique."
+    "relaunch_note": "Relancer crée une nouvelle analyse ; celle-ci reste dans votre historique.",
+    "rank1_no_outperformed": "D'après nos études, {{model}} correspond à votre profil : il est bien classé sur {{variants}} dans {{count}} études.",
+    "ranked_well": "Il est bien classé sur ces caractéristiques dans {{count}} études.",
+    "about_family": "À propos des {{family}}",
+    "extension_item": "{{model}} (s = {{score}})",
+    "excluded_item": "{{model}} : {{reason}}",
+    "strength": "Atout : {{text}}",
+    "watch_out": "Attention : {{text}}",
+    "levels": {
+      "low": "Faible",
+      "moderate": "Modéré",
+      "high": "Élevé",
+      "few": "Peu",
+      "many": "Beaucoup",
+      "cpu": "CPU",
+      "gpu": "GPU",
+      "easy": "Facile",
+      "hard": "Difficile"
+    },
+    "warnings": "Avertissements",
+    "other_model_name": "Nom du modèle",
+    "feedback_saved": "Merci, votre avis est enregistré.",
+    "select_one_section": "Choisissez au moins une rubrique.",
+    "downloading": "Préparation du PDF…"
   },
   "docs": {
     "browse_the_documentation": "Parcourir la documentation",
@@ -1604,54 +1629,71 @@
         "pages": ["internal_app"]
       }
     ],
-    "best_foot": "Version de la matrice [v]. Le meilleur modèle sur une caractéristique n'est pas votre recommandation : le top 3 combine toutes vos caractéristiques.",
+    "best_foot": "Version de la matrice {{version}}. Le meilleur modèle sur une caractéristique n'est pas votre recommandation : le top 3 combine toutes vos caractéristiques.",
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "feedback_thanks": "Merci pour votre avis."
   },
   "matrix": {
     "from_published_studies_to": "Des études publiées à votre top 3",
     "the_matrix_turns_rankings": "La matrice transforme les classements publiés dans les études comparatives en un score pour chaque modèle sur chaque caractéristique. Cliquez sur une étape pour voir ce qui se passe, et quel fichier et quelle fonction font le travail.",
     "in_the_code": "Dans le code",
-    "formulas_of_matrix_version": "Formules de la version [v] de la matrice. La méthode complète est décrite dans l'article et dans la",
+    "formulas_of_matrix_version": "Formules de la version {{version}} de la matrice. La méthode complète est décrite dans l'article et dans la",
     "technical_documentation": "documentation technique",
     "steps": "Étapes",
     "steps_list": [
       {
         "title": "Caractériser les séries",
         "text": "Dix caractéristiques et leurs 27 variantes décrivent une série et sa tâche. Chaque variante est séparée de la suivante par un seuil : calibré par une étude, fixé par convention ou défini par les auteurs.",
-        "output": "Résultat : la liste des caractéristiques, des variantes et des seuils."
+        "output": "Résultat : la liste des caractéristiques, des variantes et des seuils.",
+        "file": "[programme de mesure]",
+        "fn": "[fonction]"
       },
       {
         "title": "Sélectionner les modèles",
         "text": "Chaque famille est représentée par son meilleur modèle de prévision, choisi selon quatre conditions : il bat sa famille, la comparaison est indépendante, aucune étude ne le contredit, et au moins trois études indépendantes le comparent.",
-        "output": "Résultat : huit modèles et la référence naïve."
+        "output": "Résultat : huit modèles et la référence naïve.",
+        "file": "Grille de sélection",
+        "fn": "—"
       },
       {
         "title": "Analyser les études",
         "text": "Une revue systématique rassemble les études comparatives. Chaque étude donne des enregistrements : le classement des modèles sur un jeu de données. Six critères de qualité donnent à chaque étude un score de qualité q.",
-        "output": "Résultat : les articles, les enregistrements et leur qualité."
+        "output": "Résultat : les articles, les enregistrements et leur qualité.",
+        "file": "ARTICLE · RECORD",
+        "fn": "tables de la base"
       },
       {
         "title": "Mesurer les profils",
         "text": "Le programme mesure les caractéristiques de chaque jeu de données. Un profil est mesuré (certitude 1), déclaré (0,75) ou déduit (0,5).",
-        "output": "Résultat : le profil de chaque enregistrement."
+        "output": "Résultat : le profil de chaque enregistrement.",
+        "file": "[programme de mesure]",
+        "fn": "[fonction]"
       },
       {
         "title": "Calculer la matrice",
         "text": "Chaque cellule croise un modèle et une variante. Elle part d'un a priori fondé sur la structure du modèle, puis chaque enregistrement qui classe le modèle sur cette variante ajoute des succès et des échecs, pondérés par la qualité et la certitude.",
-        "output": "Résultat : le score s et la preuve W de chaque cellule, enregistrés comme une nouvelle version."
+        "output": "Résultat : le score s et la preuve W de chaque cellule, enregistrés comme une nouvelle version.",
+        "file": "mise_a_jour_matrice.py",
+        "fn": "a_priori() · observations() · calculer()",
+        "formula": "p = 1 − (r − 1) / (K − 1)\nw = q (1 + ρ) / (1/D + ρ)\nun record ajoute w·c·p succès, w·c·(1 − p) échecs\ns = succès / total"
       },
       {
         "title": "Recommander",
         "text": "Pour votre profil, les familles sont classées par la moyenne pondérée de leurs scores sur les variantes déterminantes, puis les modèles de chaque famille sur les variantes secondaires. Les exclusions s'appliquent ; la référence naïve sert de plancher.",
-        "output": "Résultat : votre top 3, les extensions et le niveau de preuve."
+        "output": "Résultat : votre top 3, les extensions et le niveau de preuve.",
+        "file": "moteur.py",
+        "fn": "[fonction de recommandation]"
       },
       {
         "title": "Évaluer",
         "text": "La matrice est vérifiée : le calcul est reproduit, chaque étude est mise de côté tour à tour pour voir si la matrice prédit son gagnant, et de nouvelles séries la testent de l'extérieur.",
-        "output": "Résultat : top-1, top-3 et regret, face à la stratégie constante et au hasard."
+        "output": "Résultat : top-1, top-3 et regret, face à la stratégie constante et au hasard.",
+        "file": "evaluer_matrice.py",
+        "fn": "[fonction d'évaluation]"
       }
-    ]
+    ],
+    "step_n": "Étape {{n}}"
   },
   "emails": {
     "confirm": {
@@ -1681,7 +1723,10 @@
     "password_too_short": "Au moins 12 caractères.",
     "passwords_differ": "Les mots de passe ne correspondent pas.",
     "consent_required": "Veuillez accepter pour continuer.",
-    "no_model_selected": "Sélectionnez au moins un modèle."
+    "no_model_selected": "Sélectionnez au moins un modèle.",
+    "NETWORK_ERROR": "Le serveur est injoignable. Vérifiez votre connexion et réessayez.",
+    "email_invalid": "Saisissez une adresse email valide.",
+    "required": "Ce champ est obligatoire."
   },
   "analyses": {
     "title": "Mes analyses",
@@ -1698,6 +1743,9 @@
     "no_feedback": "Pas encore d'avis",
     "version_note": "Une analyse garde la version de la matrice qui l'a produite. Relancez-la pour utiliser la version actuelle.",
     "empty": "Aucune analyse pour l'instant. Lancez la première.",
-    "show_more": "Afficher plus"
+    "show_more": "Afficher plus",
+    "version_short": "v{{version}}",
+    "relaunched_from": "Relancée depuis n° {{id}}",
+    "page_of": "{{shown}} sur {{total}}"
   }
 }

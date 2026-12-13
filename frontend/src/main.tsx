@@ -4,11 +4,22 @@ import './styles/index.css'
 import './i18n'
 import App from './App.tsx'
 
-const root = document.getElementById('root')
-if (!root) throw new Error('Élément #root introuvable dans index.html')
+async function start() {
+  // API simulée seulement si on la demande en développement (npm run dev:mock).
+  // En production cette branche disparaît du build : msw n'est jamais livré.
+  if (import.meta.env.DEV && import.meta.env.VITE_API_MOCK === 'true') {
+    const { startMockApi } = await import('./mocks/browser')
+    await startMockApi()
+  }
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+  const root = document.getElementById('root')
+  if (!root) throw new Error('Élément #root introuvable dans index.html')
+
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+void start()

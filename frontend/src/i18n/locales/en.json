@@ -28,7 +28,8 @@
     "evidence": {
       "good_idea": "Good idea",
       "good_practice": "Good practice",
-      "local_best_practice": "Local best practice"
+      "local_best_practice": "Local best practice",
+      "recognised_best_practice": "Recognised best practice"
     },
     "chars": {
       "history_length": {
@@ -97,7 +98,21 @@
       "present": "Present",
       "point": "Point",
       "probabilistic": "Probabilistic"
-    }
+    },
+    "loading": "Loading…",
+    "retry": "Try again",
+    "sign_out": "Sign out",
+    "delete_account": "Delete my account",
+    "delete_account_text": "Your account is deleted and your analyses are anonymised. This cannot be undone. Enter your password to confirm.",
+    "cancel": "Cancel",
+    "confirm_delete": "Delete permanently",
+    "signed_in_as": "Signed in as",
+    "skip_to_content": "Skip to content",
+    "not_found_title": "Page not found",
+    "not_found_text": "This page does not exist or has moved.",
+    "back_home": "Back to home",
+    "key_value": "{{label}}: {{value}}",
+    "breadcrumb": "Breadcrumb"
   },
   "home": {
     "time_series_prediction_models": "Time Series Prediction Models",
@@ -149,14 +164,19 @@
     "send_the_reset_link": "Send the reset link",
     "check_your_inbox": "Check your inbox",
     "if_an_account_exists": "If an account exists for this email, we have sent a reset link. It can be used once and expires after [1 hour].",
-    "open_the_link_prototype": "Open the link (prototype)",
     "choose_a_new_password": "Choose a new password",
     "your_old_password_will": "Your old password will stop working.",
     "new_password": "New password",
     "confirm_new_password": "Confirm new password",
     "save_my_new_password": "Save my new password",
     "you_company_com": "you@company.com",
-    "at_least_12_characters": "At least 12 characters"
+    "at_least_12_characters": "At least 12 characters",
+    "confirming": "Confirming your email…",
+    "email_confirmed": "Your email is confirmed. You can sign in now.",
+    "resend_done": "If your account still needs confirming, a new email is on its way.",
+    "link_missing": "This link is incomplete. Open the link from your email again.",
+    "ask_new_link": "Ask for a new link",
+    "not_confirmed_resend": "Resend the confirmation email"
   },
   "dashboard": {
     "welcome_back": "Welcome back",
@@ -191,12 +211,13 @@
     "launch_the_matrix": "Launch the matrix",
     "cost_is_not_part": "Cost is not part of the matrix. You will see it next to each recommended model, in the results.",
     "summary": "Summary",
-    "prefilled_note": "Profile copied from analysis #[ID]. Change what you need, then launch the matrix again."
+    "prefilled_note": "Profile copied from analysis #{{id}}. Change what you need, then launch the matrix again.",
+    "launching": "Computing…"
   },
   "results": {
     "edit_my_profile": "← Edit my profile",
     "your_recommendation": "Your recommendation",
-    "analysis_id_matrix_version": "Analysis #[ID] · Matrix version [v] · [date]",
+    "analysis_id_matrix_version": "Analysis #{{id}} · Matrix version {{version}} · {{date}}",
     "report": "Report",
     "data_profile": "Data profile",
     "task": "Task",
@@ -204,16 +225,12 @@
     "how_to_read_a": "How to read a score.",
     "the_score_ranks_a": "The score ranks a model against the others on your characteristics, according to published studies (0: always ranked last, 1: always first). It is not a forecast of the error on your series.",
     "top_3_models_to": "Top 3 models to test",
-    "s_score": "s = [score]",
-    "based_on_our_studies": "Based on our studies, SARIMA matches your profile because it ranks highly on linear, univariate series with low noise and a short horizon. On these characteristics it outperformed [models] in [N] studies.",
-    "s_score_it_outperformed": "s = [score]. It outperformed [models] in [N] studies on linear, low-noise series.",
-    "s_score_it_outperformed_2": "s = [score]. It outperformed [models] in [N] studies on these characteristics.",
+    "s_score": "s = {{score}}",
+    "based_on_our_studies": "Based on our studies, {{model}} matches your profile: it ranks well on {{variants}}. On these characteristics it outperformed {{models}} in {{count}} studies.",
+    "s_score_it_outperformed_2": "It outperformed {{models}} in {{count}} studies on these characteristics.",
     "extensions_to_test": "Extensions to test:",
-    "models_close_to_the": "[models close to the third].",
     "excluded": "Excluded:",
     "none_for_this_profile": "none for this profile.",
-    "about_the_statistical_family": "About the statistical family",
-    "statistical_models_are_built": "Statistical models are built for linear dynamics. On linear series with little noise and a short horizon, they are often hard to beat and cost little to run. They are excluded as soon as the dynamics become nonlinear or several series are involved.",
     "cost_evaluation": "Cost evaluation",
     "assessed_separately_cost_never": "Assessed separately: cost never changes the ranking.",
     "model": "Model",
@@ -221,22 +238,7 @@
     "parameters": "Parameters",
     "hardware": "Hardware",
     "implementation": "Implementation",
-    "low_2": "[Low]",
-    "few": "[Few]",
-    "cpu": "[CPU]",
-    "moderate": "[Moderate]",
-    "easy": "[Easy]",
-    "high": "[High]",
-    "many": "[Many]",
-    "gpu": "[GPU]",
-    "hard": "[Hard]",
     "points_to_know": "Points to know",
-    "strength_explicit_interpretable_model": "Strength: explicit, interpretable model of trend and one seasonal period.",
-    "watch_out_models_a": "Watch out: models a single seasonality; needs a stationary series after differencing.",
-    "strength_explicit_level_trend": "Strength: explicit level, trend and seasonal components; fast to fit.",
-    "watch_out_univariate_only": "Watch out: univariate only; weak on nonlinear or very noisy series.",
-    "strength_attention_captures_long": "Strength: attention captures long-range dependencies.",
-    "watch_out_needs_long": "Watch out: needs long histories, a GPU and careful tuning.",
     "download_your_report": "Download your report",
     "one_page_in_pdf": "One page, in PDF. Choose what to include.",
     "profile": "Profile",
@@ -252,7 +254,30 @@
     "your_profile": "Your profile",
     "back_to_list": "← My analyses",
     "edit_relaunch": "Edit the profile and relaunch",
-    "relaunch_note": "Relaunching creates a new analysis; this one stays in your history."
+    "relaunch_note": "Relaunching creates a new analysis; this one stays in your history.",
+    "rank1_no_outperformed": "Based on our studies, {{model}} matches your profile: it ranks well on {{variants}} in {{count}} studies.",
+    "ranked_well": "It ranks well on these characteristics in {{count}} studies.",
+    "about_family": "About {{family}}",
+    "extension_item": "{{model}} (s = {{score}})",
+    "excluded_item": "{{model}}: {{reason}}",
+    "strength": "Strength: {{text}}",
+    "watch_out": "Watch out: {{text}}",
+    "levels": {
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "few": "Few",
+      "many": "Many",
+      "cpu": "CPU",
+      "gpu": "GPU",
+      "easy": "Easy",
+      "hard": "Hard"
+    },
+    "warnings": "Warnings",
+    "other_model_name": "Name of the model",
+    "feedback_saved": "Thank you, your feedback is saved.",
+    "select_one_section": "Choose at least one section.",
+    "downloading": "Preparing the PDF…"
   },
   "docs": {
     "browse_the_documentation": "Browse the documentation",
@@ -1584,54 +1609,71 @@
         "pages": ["internal_app"]
       }
     ],
-    "best_foot": "From matrix version [v]. A best model on one characteristic is not your recommendation: the top 3 combines all your characteristics.",
+    "best_foot": "From matrix version {{version}}. A best model on one characteristic is not your recommendation: the top 3 combines all your characteristics.",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "feedback_thanks": "Thank you for your feedback."
   },
   "matrix": {
     "from_published_studies_to": "From published studies to your top 3",
     "the_matrix_turns_rankings": "The matrix turns rankings published in comparative studies into a score for every model on every characteristic. Click a step to see what happens, and which file and function do the work.",
     "in_the_code": "In the code",
-    "formulas_of_matrix_version": "Formulas of matrix version [v]. The full method is described in the article and in the",
+    "formulas_of_matrix_version": "Formulas of matrix version {{version}}. The full method is described in the article and in the",
     "technical_documentation": "technical documentation",
     "steps": "Steps",
     "steps_list": [
       {
         "title": "Characterise the series",
         "text": "Ten characteristics and their 27 variants describe a series and its task. Each variant is separated from the next by a threshold: calibrated by a study, set by convention, or defined by the authors.",
-        "output": "Output: the list of characteristics, variants and thresholds."
+        "output": "Output: the list of characteristics, variants and thresholds.",
+        "file": "[measurement program]",
+        "fn": "[function]"
       },
       {
         "title": "Select the models",
         "text": "Each family is represented by its best model for forecasting, chosen on four conditions: it beats its family, the comparison is independent, no study contradicts it, and at least three independent studies compare it.",
-        "output": "Output: eight models and the naive baseline."
+        "output": "Output: eight models and the naive baseline.",
+        "file": "Selection grid",
+        "fn": "—"
       },
       {
         "title": "Review the studies",
         "text": "A systematic review collects comparative studies. Each study gives records: the ranking of models on one dataset. Six quality criteria give each study a quality score q.",
-        "output": "Output: articles, records and their quality."
+        "output": "Output: articles, records and their quality.",
+        "file": "ARTICLE · RECORD",
+        "fn": "database tables"
       },
       {
         "title": "Measure the profiles",
         "text": "The program measures the characteristics of each dataset. A profile is measured (certainty 1), declared (0.75) or inferred (0.5).",
-        "output": "Output: the profile of every record."
+        "output": "Output: the profile of every record.",
+        "file": "[measurement program]",
+        "fn": "[function]"
       },
       {
         "title": "Compute the matrix",
         "text": "Each cell crosses a model and a variant. It starts from a prior based on the model structure, then every record that ranks the model on that variant adds successes and failures, weighted by quality and certainty.",
-        "output": "Output: score s and evidence W of every cell, saved as a new version."
+        "output": "Output: score s and evidence W of every cell, saved as a new version.",
+        "file": "mise_a_jour_matrice.py",
+        "fn": "a_priori() · observations() · calculer()",
+        "formula": "p = 1 − (r − 1) / (K − 1)\nw = q (1 + ρ) / (1/D + ρ)\nrecord adds w·c·p successes, w·c·(1 − p) failures\ns = successes / total"
       },
       {
         "title": "Recommend",
         "text": "For your profile, families are ranked by the weighted mean of their scores on the determining variants, then models within each family on the secondary variants. Exclusions apply; the naive baseline is a floor.",
-        "output": "Output: your top 3, the extensions and the evidence level."
+        "output": "Output: your top 3, the extensions and the evidence level.",
+        "file": "moteur.py",
+        "fn": "[recommendation function]"
       },
       {
         "title": "Evaluate",
         "text": "The matrix is checked: the computation is reproduced, each study is left out in turn to see if the matrix predicts its winner, and new series test it from outside.",
-        "output": "Output: top-1, top-3 and regret against the constant strategy and chance."
+        "output": "Output: top-1, top-3 and regret against the constant strategy and chance.",
+        "file": "evaluer_matrice.py",
+        "fn": "[evaluation function]"
       }
-    ]
+    ],
+    "step_n": "Step {{n}}"
   },
   "emails": {
     "confirm": {
@@ -1661,7 +1703,10 @@
     "password_too_short": "At least 12 characters.",
     "passwords_differ": "The passwords do not match.",
     "consent_required": "Please accept to continue.",
-    "no_model_selected": "Select at least one model."
+    "no_model_selected": "Select at least one model.",
+    "NETWORK_ERROR": "The server cannot be reached. Check your connection and try again.",
+    "email_invalid": "Enter a valid email address.",
+    "required": "This field is required."
   },
   "analyses": {
     "title": "My analyses",
@@ -1678,6 +1723,9 @@
     "no_feedback": "No feedback yet",
     "version_note": "An analysis keeps the matrix version that produced it. Relaunch it to use the current version.",
     "empty": "No analysis yet. Start your first one.",
-    "show_more": "Show more"
+    "show_more": "Show more",
+    "version_short": "v{{version}}",
+    "relaunched_from": "Relaunched from #{{id}}",
+    "page_of": "{{shown}} of {{total}}"
   }
 }

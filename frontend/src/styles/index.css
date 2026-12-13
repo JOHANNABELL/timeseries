@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './animations.css';
 
 /*
  * Charte de TS, reprise des maquettes.
@@ -7,6 +8,7 @@
 @theme {
   /* Couleur principale (boutons, onglet actif, liens) */
   --color-wine: #7a1f35;
+  --color-wine-dark: #6a1a2e;
   --color-wine-soft: #f6e6ea;
 
   /* Bruns : en-têtes sombres, texte fort */
@@ -15,6 +17,7 @@
   --color-brown-dark: #3b2317;
   --color-brown: #4a2c1d;
   --color-brown-red: #5a2a22;
+  --color-code: #2a1a13;
 
   /* Texte courant, du plus fort au plus doux */
   --color-text: #4d3b33;
@@ -24,6 +27,9 @@
   /* Fonds et bordures */
   --color-cream: #fbf7f3;
   --color-blush: #f3e6e0;
+  --color-linen: #f1e7e0;
+  --color-note: #f6ece6;
+  --color-note-border: #e6d2c7;
   --color-sand-light: #eadfd7;
   --color-sand: #d9c7bb;
 
@@ -34,15 +40,56 @@
   /* États */
   --color-success: #1f5130;
   --color-success-soft: #e3f0e6;
+  --color-warning-soft: #fff4e5;
+  --color-warning-border: #e8c08a;
+  --color-warning-text: #5a3a10;
+  --color-stat-soft: #e8eef6;
+  --color-stat: #1f3b63;
 
   /* Polices */
   --font-display: 'Playfair Display', Georgia, serif;
   --font-brand: 'Space Grotesk', system-ui, sans-serif;
   --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Dégradé des boutons principaux et des grandes cartes sombres */
+@utility bg-cta {
+  background-image: linear-gradient(120deg, #4a2c1d, #7a1f35, #4a2c1d);
+}
+@utility bg-deep {
+  background-image: linear-gradient(150deg, #3b2317, #7a1f35);
+}
+@utility bg-badge {
+  background-image: linear-gradient(135deg, #4a2c1d, #7a1f35);
 }
 
 @layer base {
   html {
-    @apply bg-cream font-sans text-text;
+    @apply bg-cream font-sans text-ink;
+  }
+  a {
+    @apply text-wine underline underline-offset-2 hover:text-brown;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Tableaux des maquettes (Mes analyses, coût, documentation) */
+  .ts-table {
+    @apply w-full border-collapse;
+  }
+  .ts-table th,
+  .ts-table td {
+    @apply border-b border-linen px-4 py-3 text-left align-middle text-sm;
+  }
+  .ts-table th {
+    @apply bg-cream font-semibold text-text-muted;
+  }
+  .card {
+    @apply rounded-[20px] border border-sand-light bg-white;
   }
 }
