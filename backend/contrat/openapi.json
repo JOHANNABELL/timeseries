@@ -89,6 +89,18 @@
       "AvisDocEntree": {
         "additionalProperties": false,
         "properties": {
+          "comment": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
           "helpful": {
             "title": "Helpful",
             "type": "boolean"

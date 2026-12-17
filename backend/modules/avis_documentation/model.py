@@ -10,6 +10,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from database import Base
 
 FORMAT_SLUG = "^[a-z0-9_]{1,64}$"
+LONGUEUR_MAX_COMMENTAIRE = 1000
 
 
 class AvisDocumentation(Base):
@@ -17,6 +18,7 @@ class AvisDocumentation(Base):
     __table_args__ = (
         CheckConstraint(f"slug ~ '{FORMAT_SLUG}'", name="slug"),
         CheckConstraint("niveau IN ('general', 'technical')", name="niveau"),
+        CheckConstraint(f"char_length(commentaire) <= {LONGUEUR_MAX_COMMENTAIRE}", name="commentaire_longueur"),
         Index("ix_avis_documentation_slug_niveau", "slug", "niveau"),
     )
 
@@ -26,4 +28,6 @@ class AvisDocumentation(Base):
     slug: Mapped[str] = mapped_column(Text)
     niveau: Mapped[str] = mapped_column(Text)
     utile: Mapped[bool] = mapped_column(Boolean)
+    # Texte libre facultatif. Anonyme, mais la personne peut y écrire des données personnelles.
+    commentaire: Mapped[str | None] = mapped_column(Text)
     date_avis: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

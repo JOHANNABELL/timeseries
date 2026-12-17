@@ -72,6 +72,22 @@ def test_avis_documentation(client):
     assert mauvais_niveau.json()["error"]["fields"] == {"level": "invalid"}
 
 
+def test_avis_documentation_avec_commentaire(client):
+    from sqlalchemy import select
+
+    from database import nouvelle_session
+    from modules.avis_documentation.model import AvisDocumentation
+
+    corps = {"helpful": False, "level": "technical", "comment": "  Il manque un exemple de code.  "}
+    assert client.post(f"{API}/docs/tcn/feedback", json=corps).status_code == 204
+    assert client.post(f"{API}/docs/tcn/feedback", json={**corps, "comment": "   "}).status_code == 204
+    trop_long = client.post(f"{API}/docs/tcn/feedback", json={**corps, "comment": "x" * 1001})
+    assert trop_long.json()["error"]["fields"] == {"comment": "too_long"}
+    with nouvelle_session() as db:
+        commentaires = db.scalars(select(AvisDocumentation.commentaire).order_by(AvisDocumentation.date_avis)).all()
+    assert sorted(commentaires, key=str) == sorted(["Il manque un exemple de code.", None], key=str)
+
+
 def test_route_inconnue_et_identifiant_mal_forme(client, pro):
     reponse = client.get(f"{API}/analyses/pas-un-uuid", headers=pro)
     assert reponse.status_code == 422
