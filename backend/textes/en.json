@@ -1,0 +1,10 @@
+{
+  "confirmation": {
+    "sujet": "Confirm your email address – Time Series",
+    "texte": "Hello,\n\nTo activate your Time Series account, open this link:\n{lien}\n\nIf you did not create an account, ignore this email.\n"
+  },
+  "reinitialisation": {
+    "sujet": "Choose a new password – Time Series",
+    "texte": "Hello,\n\nTo choose a new password, open this link:\n{lien}\n\nThis link works only once. If you did not ask for it, ignore this email: your password does not change.\n"
+  }
+}
