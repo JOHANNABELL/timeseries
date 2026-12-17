@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from main import DemarrageRefuse, create_app, preparer_matrice
 from modules.matrice import chargeur, verifications
+from modules.matrice.moteur import NOTATION_MATRICE
 from tests import fabriques
 from tests.conftest import mettre_en_production
 
@@ -13,7 +14,7 @@ from tests.conftest import mettre_en_production
 def test_fichier_valide_demarre(tmp_path):
     chemin = fabriques.ecrire(tmp_path / "m.xlsx")
     mettre_en_production(chemin)
-    en_service = preparer_matrice(chemin, fabriques.NotationFactice())
+    en_service = preparer_matrice(chemin, NOTATION_MATRICE)
     assert en_service.numero == 1
     assert en_service.empreinte == chargeur.empreinte(chemin)
     assert en_service.matrice.familles_modeles["Naïf"] == "Référence"
@@ -27,14 +28,14 @@ def test_note_a_0_3_refuse_le_demarrage(tmp_path):
     chemin = fabriques.ecrire(tmp_path / "m.xlsx", lambda f: f["Notes"][1].__setitem__(1, 0.3))
     mettre_en_production(chemin)
     with pytest.raises(DemarrageRefuse, match=r"Note non permise pour Naïf / HIST_COURT : 0\.3"):
-        preparer_matrice(chemin, fabriques.NotationFactice())
+        preparer_matrice(chemin, NOTATION_MATRICE)
 
 
 def test_cellule_vide_refuse_le_demarrage(tmp_path):
     chemin = fabriques.ecrire(tmp_path / "m.xlsx", lambda f: f["Notes"][2].__setitem__(3, None))
     mettre_en_production(chemin)
     with pytest.raises(DemarrageRefuse, match=r"Cellule vide : Notes!D3"):
-        preparer_matrice(chemin, fabriques.NotationFactice())
+        preparer_matrice(chemin, NOTATION_MATRICE)
 
 
 def test_empreinte_differente_refuse_le_demarrage(tmp_path):
@@ -42,23 +43,23 @@ def test_empreinte_differente_refuse_le_demarrage(tmp_path):
     mettre_en_production(ancien)
     nouveau = fabriques.ecrire(tmp_path / "nouveau.xlsx", lambda f: f["Notes"][1].__setitem__(1, 0.5))
     with pytest.raises(DemarrageRefuse, match="empreinte du fichier"):
-        preparer_matrice(nouveau, fabriques.NotationFactice())
+        preparer_matrice(nouveau, NOTATION_MATRICE)
 
 
 def test_sans_version_en_production_refuse_le_demarrage(tmp_path):
     chemin = fabriques.ecrire(tmp_path / "m.xlsx")
     with pytest.raises(DemarrageRefuse, match="Aucune version"):
-        preparer_matrice(chemin, fabriques.NotationFactice())
+        preparer_matrice(chemin, NOTATION_MATRICE)
 
 
 def test_fichier_absent_refuse_le_demarrage(tmp_path):
     with pytest.raises(DemarrageRefuse, match="introuvable"):
-        preparer_matrice(tmp_path / "absent.xlsx", fabriques.NotationFactice())
+        preparer_matrice(tmp_path / "absent.xlsx", NOTATION_MATRICE)
 
 
 def test_le_serveur_demarre_sans_matrice_et_repond_503(caplog):
     # Base vide (aucune version en production) : la matrice est refusée, mais le serveur démarre.
-    with TestClient(create_app(notation=fabriques.NotationFactice())) as client:
+    with TestClient(create_app()) as client:
         assert client.get("/docs").status_code == 200
         reponse = client.get("/api/v1/catalog")
         assert reponse.status_code == 503
@@ -72,7 +73,7 @@ def test_fichier_illisible_ne_bloque_pas(tmp_path):
     abime = tmp_path / "abime.xlsx"
     abime.write_bytes(b"pas un classeur")
     with pytest.raises(DemarrageRefuse, match="illisible"):
-        preparer_matrice(abime, fabriques.NotationFactice())
+        preparer_matrice(abime, NOTATION_MATRICE)
 
 
 @pytest.mark.parametrize(

@@ -1,8 +1,5 @@
 """Analyses : lancement, contrôles du profil, historique, confidentialité, avis."""
 
-from fastapi.testclient import TestClient
-
-from main import create_app
 from tests.conftest import creer_utilisateur, entete
 
 API = "/api/v1/analyses"
@@ -23,8 +20,10 @@ def test_lancement_et_resultat_conforme(client, pro):
     assert resultat["version_matrice"]["numero"] == 1
     assert len(resultat["version_matrice"]["empreinte"]) == 64
     assert resultat["groupes_manquants"] == ["H"]
-    assert [c["modele"] for c in resultat["classement"]] == ["ETS", "LSTM", "Naïf"]
+    assert resultat["groupes_utilises"] == ["HIST"]
+    assert [(p["modeles"], p["rang"]) for p in resultat["classement"]] == [(["ETS"], 1), (["LSTM"], 1), (["Naïf"], 3)]
     assert resultat["classement"][2]["famille"] == "Référence"
+    assert [s["groupe"] for s in resultat["scenarios"]] == ["H"]
     assert corps["matrix_version"]["number"] == 1
     assert corps["feedback"] is None
 
@@ -107,12 +106,9 @@ def test_avis(client, pro):
     assert inconnu.json()["error"]["fields"] == {"chosen_model": "unknown_model"}
 
 
-def test_moteur_pas_pret_repond_503(pro):
-    # Application sans notation branchée : c'est l'état actuel tant que S_cap et S_int ne sont pas définis.
-    with TestClient(create_app()) as c:
-        reponse = c.post(API, headers=pro, json={"models": MODELES})
-    assert reponse.status_code == 503
-    assert reponse.json()["error"]["code"] == "ENGINE_NOT_READY"
+def test_premier_modele_dans_l_historique(client, pro):
+    _lancer(client, pro, task_characteristics={"H": "H_LONG"})
+    assert client.get(API, headers=pro).json()["items"][0]["first_model"] == "LSTM"
 
 
 def test_suppression_du_compte_garde_les_analyses_anonymes(client, pro):

@@ -67,10 +67,7 @@ def lancer(
 
     profil = {**entree.data_characteristics, **entree.task_characteristics}
     choisis = [m for m, retenu in entree.models.items() if retenu]
-    try:
-        brut = moteur.recommander(matrice, notation, profil, choisis)
-    except moteur.NotationPasPrete:
-        raise ErreurMetier("ENGINE_NOT_READY", 503, "The recommendation engine is not available yet.") from None
+    brut = moteur.recommander(matrice, notation, profil, choisis)
     brut["version_matrice"] = {"numero": numero, "empreinte": empreinte}
     resultat = ResultatAnalyse.model_validate(brut)  # refuse tout JSON hors contrat
 

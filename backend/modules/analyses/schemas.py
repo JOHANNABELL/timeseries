@@ -25,12 +25,16 @@ class VersionDuResultat(_Strict):
     empreinte: str = Field(pattern="^[0-9a-f]{64}$")
 
 
-class LigneClassement(_Strict):
+class Place(_Strict):
+    """Une place du classement. Plusieurs modèles partagent une place s'ils sont de la même famille
+    et ont les mêmes notes sur tout le profil (« XGBoost ou LightGBM »)."""
+
     rang: int = Field(ge=1)
-    modele: str
+    modeles: list[str] = Field(min_length=1)
     famille: str
-    s_cap: float
-    s_int: float
+    s_cap: float | None = Field(ge=0, le=1)  # None : aucun groupe capital connu, ou modèle exclu
+    s_int: float | None = Field(ge=0, le=1)  # None : aucun groupe intermédiaire connu, ou modèle exclu
+    exclu: bool
 
 
 class Exclusion(_Strict):
@@ -44,15 +48,18 @@ class Exclusion(_Strict):
 
 class Scenario(_Strict):
     groupe: str
-    # PROVISOIRE (forme à fixer) : variante → modèles dans l'ordre du classement.
-    si: dict[str, list[str]]
+    # Variante supposée → places du classement libre dans l'ordre (chaque place : un ou plusieurs modèles).
+    si: dict[str, list[list[str]]]
 
 
 class ResultatAnalyse(_Strict):
     version_matrice: VersionDuResultat
     profil_connu: Profil
+    groupes_utilises: list[str]
     groupes_manquants: list[str]
-    classement: list[LigneClassement]
+    classement: list[Place]  # libre : tous les modèles non exclus de la matrice
+    classement_restreint: list[Place]  # modèles choisis ; les exclus en dernier
+    famille_recommandee: str | None
     exclus: list[Exclusion]
     scenarios: list[Scenario]
     avertissements: list[str]

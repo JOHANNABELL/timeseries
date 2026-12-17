@@ -1,4 +1,4 @@
-"""Fabriques de données de test : une petite matrice de production fictive et une notation factice.
+"""Fabriques de données de test : de petites matrices de production fictives.
 
 La matrice ci-dessous n'est PAS la vraie matrice du projet : elle sert seulement à tester le code.
 """
@@ -8,8 +8,7 @@ from pathlib import Path
 
 from openpyxl import Workbook
 
-from modules.matrice.chargeur import COLONNES, Matrice
-from modules.matrice.moteur import Scores
+from modules.matrice.chargeur import COLONNES
 
 Feuilles = dict[str, list[list[object]]]
 
@@ -60,8 +59,8 @@ def feuilles_valides() -> Feuilles:
     }
 
 
-def ecrire(chemin: Path, modifier: Callable[[Feuilles], None] | None = None) -> Path:
-    feuilles = feuilles_valides()
+def ecrire(chemin: Path, modifier: Callable[[Feuilles], None] | None = None, feuilles: Feuilles | None = None) -> Path:
+    feuilles = feuilles or feuilles_valides()
     if modifier:
         modifier(feuilles)
     classeur = Workbook()
@@ -75,10 +74,68 @@ def ecrire(chemin: Path, modifier: Callable[[Feuilles], None] | None = None) -> 
     return chemin
 
 
-class NotationFactice:
-    """S_cap = somme des notes des variantes connues ; S_int = nombre de variantes connues notées 1.
-    Formules arbitraires, uniquement pour tester l'ordre, le départage et les scénarios."""
-
-    def noter(self, matrice: Matrice, modele: str, profil: dict[str, str]) -> Scores:
-        notes = [float(matrice.notes[modele][v]) for v in profil.values()]  # type: ignore[arg-type]
-        return Scores(s_cap=sum(notes), s_int=float(sum(1 for n in notes if n == 1)))
+def feuilles_exemple_document() -> Feuilles:
+    """Reprend l'« Exemple chiffré » du document « Scores S_cap et S_int » : modèles fictifs A, B, C,
+    notes inventées par le document ; résultats attendus : C (0,827 ; 0,321), B (0,769 ; 0,821), A (0,769 ; 0,679)."""
+    groupes = [  # (groupe, rôle, poids, nature, variantes)
+        ("DYN", "capital", 0.20, "donnees", ["DYN_LIN", "DYN_NLIN"]),
+        ("BRUIT", "capital", 0.15, "donnees", ["BRUIT_FAIBLE", "BRUIT_MOD"]),
+        ("DIM", "capital", 0.15, "tache", ["DIM_UNI", "DIM_COV"]),
+        ("H", "capital", 0.15, "tache", ["H_COURT", "H_LONG"]),
+        ("HIST", "intermediaire", 0.10, "donnees", ["HIST_COURT", "HIST_LONG"]),
+        ("SAIS", "intermediaire", 0.10, "donnees", ["SAIS_ABS", "SAIS_SIMPLE"]),
+        ("TEND_I", "intermediaire", 0.04, "donnees", ["TEND_FAIBLE", "TEND_FORTE"]),
+        ("TEND_N", "intermediaire", 0.04, "donnees", ["TEND_DET", "TEND_STO"]),
+        ("CAL", "intermediaire", 0.04, "donnees", ["CAL_ABS", "CAL_PRES"]),
+        ("COUT", "filtre", 0.03, "tache", ["COUT_FAIBLE", "COUT_FORT"]),
+    ]
+    codes = [v for *_, variantes in groupes for v in variantes]
+    profil_notes = {  # notes du document sur les variantes du profil ; 0,5 ailleurs
+        "A": {
+            "DYN_NLIN": 1,
+            "BRUIT_MOD": 0.5,
+            "DIM_UNI": 1,
+            "H_LONG": 0.5,
+            "HIST_LONG": 1,
+            "SAIS_SIMPLE": 0.5,
+            "TEND_FAIBLE": 0.5,
+            "TEND_STO": 0.5,
+        },
+        "B": {
+            "DYN_NLIN": 0.25,
+            "BRUIT_MOD": 1,
+            "DIM_UNI": 1,
+            "H_LONG": 1,
+            "HIST_LONG": 0.5,
+            "SAIS_SIMPLE": 1,
+            "TEND_FAIBLE": 1,
+            "TEND_STO": 1,
+        },
+        "C": {
+            "DYN_NLIN": 1,
+            "BRUIT_MOD": 1,
+            "DIM_UNI": 1,
+            "H_LONG": 0.25,
+            "HIST_LONG": 0.25,
+            "SAIS_SIMPLE": 0.25,
+            "TEND_FAIBLE": 0.5,
+            "TEND_STO": 0.5,
+        },
+    }
+    feuilles = feuilles_valides()
+    feuilles["Notes"] = [["Modele", *codes]] + [[m, *(n.get(c, 0.5) for c in codes)] for m, n in profil_notes.items()]
+    feuilles["Modeles"] = [
+        feuilles["Modeles"][0],
+        ["A", "Statistique", None, "A", None, None, None],
+        ["B", "ML", None, "B", None, None, None],
+        ["C", "DL", None, "C", None, None, None],
+    ]
+    feuilles["Familles"].append(["ML", "oui", "ML", None])
+    feuilles["Groupes"] = [feuilles["Groupes"][0]] + [
+        [g, role, poids, nature, ordre, g, None] for ordre, (g, role, poids, nature, _) in enumerate(groupes, start=1)
+    ]
+    feuilles["Variantes"] = [feuilles["Variantes"][0]] + [
+        [v, g, v, None, None, None] for g, *_, variantes in groupes for v in variantes
+    ]
+    feuilles["Regles"] = [feuilles["Regles"][0]]
+    return feuilles

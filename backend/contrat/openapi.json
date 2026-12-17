@@ -755,41 +755,6 @@
         "title": "Libelles",
         "type": "object"
       },
-      "LigneClassement": {
-        "additionalProperties": false,
-        "properties": {
-          "famille": {
-            "title": "Famille",
-            "type": "string"
-          },
-          "modele": {
-            "title": "Modele",
-            "type": "string"
-          },
-          "rang": {
-            "minimum": 1.0,
-            "title": "Rang",
-            "type": "integer"
-          },
-          "s_cap": {
-            "title": "S Cap",
-            "type": "number"
-          },
-          "s_int": {
-            "title": "S Int",
-            "type": "number"
-          }
-        },
-        "required": [
-          "rang",
-          "modele",
-          "famille",
-          "s_cap",
-          "s_int"
-        ],
-        "title": "LigneClassement",
-        "type": "object"
-      },
       "ModeleSortie": {
         "properties": {
           "equivalence": {
@@ -917,6 +882,69 @@
         "title": "PageUtilisateurs",
         "type": "object"
       },
+      "Place": {
+        "additionalProperties": false,
+        "description": "Une place du classement. Plusieurs modèles partagent une place s'ils sont de la même famille\net ont les mêmes notes sur tout le profil (« XGBoost ou LightGBM »).",
+        "properties": {
+          "exclu": {
+            "title": "Exclu",
+            "type": "boolean"
+          },
+          "famille": {
+            "title": "Famille",
+            "type": "string"
+          },
+          "modeles": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Modeles",
+            "type": "array"
+          },
+          "rang": {
+            "minimum": 1.0,
+            "title": "Rang",
+            "type": "integer"
+          },
+          "s_cap": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Cap"
+          },
+          "s_int": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Int"
+          }
+        },
+        "required": [
+          "rang",
+          "modeles",
+          "famille",
+          "s_cap",
+          "s_int",
+          "exclu"
+        ],
+        "title": "Place",
+        "type": "object"
+      },
       "ReinitialisationEntree": {
         "properties": {
           "password": {
@@ -955,9 +983,16 @@
           },
           "classement": {
             "items": {
-              "$ref": "#/components/schemas/LigneClassement"
+              "$ref": "#/components/schemas/Place"
             },
             "title": "Classement",
+            "type": "array"
+          },
+          "classement_restreint": {
+            "items": {
+              "$ref": "#/components/schemas/Place"
+            },
+            "title": "Classement Restreint",
             "type": "array"
           },
           "exclus": {
@@ -967,11 +1002,29 @@
             "title": "Exclus",
             "type": "array"
           },
+          "famille_recommandee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Famille Recommandee"
+          },
           "groupes_manquants": {
             "items": {
               "type": "string"
             },
             "title": "Groupes Manquants",
+            "type": "array"
+          },
+          "groupes_utilises": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Groupes Utilises",
             "type": "array"
           },
           "profil_connu": {
@@ -995,8 +1048,11 @@
         "required": [
           "version_matrice",
           "profil_connu",
+          "groupes_utilises",
           "groupes_manquants",
           "classement",
+          "classement_restreint",
+          "famille_recommandee",
           "exclus",
           "scenarios",
           "avertissements"
@@ -1099,7 +1155,10 @@
           "si": {
             "additionalProperties": {
               "items": {
-                "type": "string"
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
               },
               "type": "array"
             },

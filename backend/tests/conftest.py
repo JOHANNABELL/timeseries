@@ -86,7 +86,7 @@ def expediteur() -> ExpediteurMemoire:
 def client(expediteur: ExpediteurMemoire) -> Iterator[TestClient]:
     fabriques.ecrire(CHEMIN_MATRICE)
     mettre_en_production(CHEMIN_MATRICE)
-    application = create_app(notation=fabriques.NotationFactice(), expediteur=expediteur)
+    application = create_app(expediteur=expediteur)
     with TestClient(application) as c:  # « with » déclenche le démarrage (chargement de la matrice)
         yield c
 

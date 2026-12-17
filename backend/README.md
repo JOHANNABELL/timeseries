@@ -48,10 +48,15 @@ python scripts/exporter_openapi.py   # après tout changement d'un schéma JSON
 
 La base de test est vidée et reconstruite par la migration : ne jamais pointer `TEST_DATABASE_URL` vers une vraie base.
 
-## En attente (décisions sur la matrice)
+## Moteur de recommandation
 
-- Formules de S_cap et S_int : tant qu'elles ne sont pas fixées, `POST /analyses` répond 503 `ENGINE_NOT_READY`.
-- Colonnes des 8 feuilles : alignées sur `matrice_production_10.xlsx`, dans `modules/matrice/chargeur.py` (`COLONNES`).
+`modules/matrice/moteur.py` suit le document « Scores S_cap et S_int : définition et calcul » :
+S_cap (groupes capitaux) et S_int (groupes intermédiaires) sont des moyennes pondérées des notes sur les
+caractéristiques connues seulement ; classement S_cap puis S_int puis nom ; modèles de même famille aux notes
+identiques regroupés ; classement libre et restreint ; famille recommandée ; un scénario par groupe manquant.
+Le coût (groupe « filtre ») n'entre dans aucun score. Les tests reprennent l'exemple chiffré du document.
+
+## En attente
+
+- Filtre du coût : la règle « trop coûteux pour les moyens déclarés » n'est pas encore définie.
 - Insertion de la ligne `version_matrice` d'une nouvelle version : pas encore de script.
-- Forme des scénarios dans `resultat_json` : provisoire.
-- Script `scripts/exporter_production.py` : à écrire quand les colonnes seront fixées.

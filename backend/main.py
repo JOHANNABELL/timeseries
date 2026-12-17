@@ -21,7 +21,7 @@ from config import reglages
 from database import nouvelle_session
 from modules.matrice import chargeur, verifications
 from modules.matrice.controller import EmpreinteRefusee, controler_empreinte
-from modules.matrice.moteur import NOTATION_EN_ATTENTE, Notation
+from modules.matrice.moteur import NOTATION_MATRICE, Notation
 from routes import routeur_api
 
 journal_technique = logging.getLogger("ts")
@@ -49,7 +49,7 @@ def preparer_matrice(chemin: Path, notation: Notation) -> MatriceEnService:
         return MatriceEnService(matrice, empreinte, version.id_version, version.numero, notation)
 
 
-def create_app(notation: Notation = NOTATION_EN_ATTENTE, expediteur: Expediteur | None = None) -> FastAPI:
+def create_app(notation: Notation = NOTATION_MATRICE, expediteur: Expediteur | None = None) -> FastAPI:
     r = reglages()
 
     @asynccontextmanager
