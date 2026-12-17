@@ -112,9 +112,19 @@
             ],
             "title": "Level",
             "type": "string"
+          },
+          "page": {
+            "examples": [
+              "/docs/tcn"
+            ],
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Page",
+            "type": "string"
           }
         },
         "required": [
+          "page",
           "helpful",
           "level"
         ],
@@ -2179,20 +2189,9 @@
         ]
       }
     },
-    "/api/v1/docs/{slug}/feedback": {
+    "/api/v1/docs/feedback": {
       "post": {
-        "operationId": "donner_avis_api_v1_docs__slug__feedback_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "schema": {
-              "title": "Slug",
-              "type": "string"
-            }
-          }
-        ],
+        "operationId": "donner_avis_api_v1_docs_feedback_post",
         "requestBody": {
           "content": {
             "application/json": {

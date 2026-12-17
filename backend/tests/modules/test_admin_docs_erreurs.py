@@ -65,10 +65,19 @@ def test_versions_de_la_matrice(client, admin):
 
 
 def test_avis_documentation(client):
-    assert client.post(f"{API}/docs/arima/feedback", json={"helpful": True, "level": "general"}).status_code == 204
-    mauvais_slug = client.post(f"{API}/docs/ARIMA-x/feedback", json={"helpful": True, "level": "general"})
-    assert mauvais_slug.status_code == 422
-    mauvais_niveau = client.post(f"{API}/docs/arima/feedback", json={"helpful": True, "level": "expert"})
+    ok = client.post(
+        f"{API}/docs/feedback", json={"page": "/docs/ARIMA-x?level=technical", "helpful": True, "level": "general"}
+    )
+    assert ok.status_code == 204  # aucune règle de format sur la route
+    sans_page = client.post(f"{API}/docs/feedback", json={"helpful": True, "level": "general"})
+    assert sans_page.json()["error"]["fields"] == {"page": "required"}
+    page_vide = client.post(f"{API}/docs/feedback", json={"page": "   ", "helpful": True, "level": "general"})
+    assert page_vide.json()["error"]["fields"] == {"page": "required"}
+    trop_longue = client.post(
+        f"{API}/docs/feedback", json={"page": "/" + "x" * 255, "helpful": True, "level": "general"}
+    )
+    assert trop_longue.json()["error"]["fields"] == {"page": "too_long"}
+    mauvais_niveau = client.post(f"{API}/docs/feedback", json={"page": "/docs/tcn", "helpful": True, "level": "expert"})
     assert mauvais_niveau.json()["error"]["fields"] == {"level": "invalid"}
 
 
@@ -78,14 +87,14 @@ def test_avis_documentation_avec_commentaire(client):
     from database import nouvelle_session
     from modules.avis_documentation.model import AvisDocumentation
 
-    corps = {"helpful": False, "level": "technical", "comment": "  Il manque un exemple de code.  "}
-    assert client.post(f"{API}/docs/tcn/feedback", json=corps).status_code == 204
-    assert client.post(f"{API}/docs/tcn/feedback", json={**corps, "comment": "   "}).status_code == 204
-    trop_long = client.post(f"{API}/docs/tcn/feedback", json={**corps, "comment": "x" * 1001})
+    corps = {"page": "/docs/tcn", "helpful": False, "level": "technical", "comment": "  Il manque un exemple.  "}
+    assert client.post(f"{API}/docs/feedback", json=corps).status_code == 204
+    assert client.post(f"{API}/docs/feedback", json={**corps, "comment": "   "}).status_code == 204
+    trop_long = client.post(f"{API}/docs/feedback", json={**corps, "comment": "x" * 1001})
     assert trop_long.json()["error"]["fields"] == {"comment": "too_long"}
     with nouvelle_session() as db:
-        commentaires = db.scalars(select(AvisDocumentation.commentaire).order_by(AvisDocumentation.date_avis)).all()
-    assert sorted(commentaires, key=str) == sorted(["Il manque un exemple de code.", None], key=str)
+        lignes = db.execute(select(AvisDocumentation.page, AvisDocumentation.commentaire)).all()
+    assert sorted(lignes, key=str) == sorted([("/docs/tcn", "Il manque un exemple."), ("/docs/tcn", None)], key=str)
 
 
 def test_route_inconnue_et_identifiant_mal_forme(client, pro):
