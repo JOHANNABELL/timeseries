@@ -67,7 +67,10 @@ Administrateur = Annotated[Utilisateur, Depends(exiger_admin)]
 
 
 def matrice(request: Request) -> MatriceEnService:
-    return request.app.state.matrice
+    en_service = request.app.state.matrice
+    if en_service is None:
+        raise ErreurMetier("MATRIX_NOT_LOADED", 503, "The matrix is not loaded.")
+    return en_service
 
 
 def expediteur(request: Request) -> Expediteur:

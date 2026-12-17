@@ -10,8 +10,15 @@ def test_catalogue_public(client):
     assert corps["matrix_version"]["number"] == 1
     assert [g["key"] for g in corps["data_characteristics"]] == ["HIST"]
     assert [g["key"] for g in corps["task_characteristics"]] == ["H"]
-    assert corps["data_characteristics"][0]["variants"][0] == {"code": "HIST_COURT", "label": "Historique court"}
-    assert {"key": "Naïf", "family": None} in corps["models"]
+    assert corps["data_characteristics"][0]["variants"][0] == {
+        "code": "HIST_COURT",
+        "label": {"fr": "Historique court", "en": None},
+        "help": {"fr": "n < 100", "en": None},
+    }
+    assert corps["task_characteristics"][0]["role"] == "capital"
+    naif = next(m for m in corps["models"] if m["key"] == "Naïf")
+    assert naif["family"] == "Référence"
+    assert {"key": "Référence", "recommendable": False, "label": {"fr": "Référence", "en": None}} in corps["families"]
 
 
 def test_routes_admin_refusees_aux_professionnels(client, pro):

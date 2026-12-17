@@ -2,7 +2,7 @@
 
 import math
 
-from modules.matrice.chargeur import NATURES_GROUPE, TYPES_REGLE, Matrice
+from modules.matrice.chargeur import NATURES_GROUPE, ROLES_GROUPE, TYPES_REGLE, Matrice
 
 NOTES_PERMISES = (0, 0.25, 0.5, 1)
 TOLERANCE_POIDS = 1e-9
@@ -18,8 +18,12 @@ def verifier(matrice: Matrice) -> list[str]:
     erreurs: list[str] = []
 
     erreurs += [f"Feuille absente : {f}." for f in matrice.feuilles_manquantes]
+    erreurs += [f"Colonne absente : {c}." for c in matrice.colonnes_manquantes]
+    numero = matrice.version.get("numero")
+    if matrice.version and (isinstance(numero, bool) or not isinstance(numero, int) or numero < 1):
+        erreurs.append(f"Version : le numéro doit être un entier ≥ 1 (lu : {numero!r}).")
 
-    # Aucune cellule vide (sauf la famille du Naïf)
+    # Aucune cellule vide dans les colonnes obligatoires (libellés, aides et descriptions peuvent rester vides)
     erreurs += [f"Cellule vide : {c}." for c in matrice.cellules_vides]
 
     # Notes dans {0 ; 0,25 ; 0,5 ; 1}
@@ -46,6 +50,8 @@ def verifier(matrice: Matrice) -> list[str]:
     for groupe in matrice.groupes.values():
         if groupe.nature not in NATURES_GROUPE:
             erreurs.append(f"Nature inconnue pour le groupe {groupe.code} : {groupe.nature!r}.")
+        if groupe.role not in ROLES_GROUPE:
+            erreurs.append(f"Rôle inconnu pour le groupe {groupe.code} : {groupe.role!r}.")
 
     # Somme des poids = 1
     poids = [g.poids for g in matrice.groupes.values()]
@@ -60,12 +66,14 @@ def verifier(matrice: Matrice) -> list[str]:
             erreurs.append(f"Une règle vise un modèle inconnu : {regle.modele}.")
         if regle.variante not in matrice.variantes:
             erreurs.append(f"Une règle vise une variante inconnue : {regle.variante}.")
+        if not _est_note_permise(regle.note_fixee):
+            erreurs.append(f"Note fixée non permise pour {regle.modele} / {regle.variante} : {regle.note_fixee!r}.")
         if regle.type_regle not in TYPES_REGLE:
             erreurs.append(f"Type de règle inconnu pour {regle.modele} / {regle.variante} : {regle.type_regle!r}.")
 
     # Chaque famille citée dans Modeles existe dans Familles
     for modele, famille in matrice.familles_modeles.items():
-        if famille is not None and famille not in matrice.familles:
+        if famille not in matrice.familles:
             erreurs.append(f"La famille {famille} du modèle {modele} n'existe pas dans Familles.")
 
     return erreurs

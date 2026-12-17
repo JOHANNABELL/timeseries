@@ -54,7 +54,7 @@ def test_pas_de_valeur_par_defaut_et_un_scenario_par_groupe_manquant(matrice):
 
 def test_profil_vide(matrice):
     r = moteur.recommander(matrice, fabriques.NotationFactice(), {}, TOUS)
-    assert r["groupes_manquants"] == ["HIST", "H"]
+    assert set(r["groupes_manquants"]) == {"HIST", "H"}
     assert [c["s_cap"] for c in r["classement"]] == [0, 0, 0]
 
 

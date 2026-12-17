@@ -1,7 +1,9 @@
 """Point d'entrée : `uvicorn main:app`.
 
 Au démarrage, la matrice est chargée une seule fois, contrôlée, puis son empreinte SHA-256 est
-comparée à celle de la version en production. Au moindre écart, le serveur refuse de démarrer.
+comparée à celle de la version en production. Aucun problème de matrice n'empêche le démarrage :
+le serveur démarre sans elle, écrit la raison dans le journal technique, et les routes qui ont
+besoin de la matrice répondent 503 MATRIX_NOT_LOADED.
 """
 
 import logging
@@ -26,7 +28,8 @@ journal_technique = logging.getLogger("ts")
 
 
 class DemarrageRefuse(RuntimeError):
-    """Le fichier de la matrice n'est pas utilisable : le message liste toutes les raisons."""
+    """Le fichier de la matrice n'est pas utilisable : le message liste toutes les raisons.
+    Attrapée au démarrage : le serveur démarre quand même, sans matrice."""
 
 
 def preparer_matrice(chemin: Path, notation: Notation) -> MatriceEnService:
@@ -51,9 +54,14 @@ def create_app(notation: Notation = NOTATION_EN_ATTENTE, expediteur: Expediteur 
 
     @asynccontextmanager
     async def cycle_de_vie(application: FastAPI) -> AsyncIterator[None]:
-        application.state.matrice = preparer_matrice(r.chemin_matrice, notation)
         application.state.expediteur = expediteur or creer_expediteur(r)
-        journal_technique.info("Matrice v%s chargée (%s).", application.state.matrice.numero, r.chemin_matrice.name)
+        try:
+            application.state.matrice = preparer_matrice(r.chemin_matrice, notation)
+        except Exception as erreur:  # aucun problème de matrice n'empêche le démarrage
+            application.state.matrice = None
+            journal_technique.warning("Matrice non chargée, le serveur démarre sans elle : %s", erreur)
+        else:
+            journal_technique.info("Matrice v%s chargée (%s).", application.state.matrice.numero, r.chemin_matrice.name)
         yield
 
     application = FastAPI(

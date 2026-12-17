@@ -5,7 +5,15 @@ from sqlalchemy.orm import Session
 
 from modules.matrice.chargeur import Matrice
 from modules.matrice.model import VersionMatrice
-from modules.matrice.schemas import CatalogueSortie, GroupeSortie, ModeleSortie, VarianteSortie, VersionCourte
+from modules.matrice.schemas import (
+    CatalogueSortie,
+    FamilleSortie,
+    GroupeSortie,
+    Libelles,
+    ModeleSortie,
+    VarianteSortie,
+    VersionCourte,
+)
 
 
 class EmpreinteRefusee(Exception):
@@ -29,18 +37,30 @@ def controler_empreinte(db: Session, empreinte: str) -> VersionMatrice:
     return version
 
 
+def _libelles(libelles) -> Libelles:
+    return Libelles(fr=libelles.fr, en=libelles.en)
+
+
+def _ordre(valeur: object) -> int | None:
+    return valeur if isinstance(valeur, int) and not isinstance(valeur, bool) else None
+
+
 def _groupes(matrice: Matrice, nature: str) -> list[GroupeSortie]:
+    groupes = [g for g in matrice.groupes.values() if g.nature == nature]
+    groupes.sort(key=lambda g: (_ordre(g.ordre) is None, _ordre(g.ordre) or 0))
     return [
         GroupeSortie(
             key=g.code,
+            role=g.role,
+            order=_ordre(g.ordre),
+            label=_libelles(g.libelles),
             variants=[
-                VarianteSortie(code=v.code, label=v.caracteristique)
+                VarianteSortie(code=v.code, label=_libelles(v.libelles), help=_libelles(v.aide))
                 for v in matrice.variantes.values()
                 if v.groupe == g.code
             ],
         )
-        for g in matrice.groupes.values()
-        if g.nature == nature
+        for g in groupes
     ]
 
 
@@ -49,7 +69,14 @@ def catalogue(matrice: Matrice, version: VersionCourte) -> CatalogueSortie:
         matrix_version=version,
         data_characteristics=_groupes(matrice, "donnees"),
         task_characteristics=_groupes(matrice, "tache"),
-        models=[ModeleSortie(key=m, family=f) for m, f in matrice.familles_modeles.items()],
+        families=[
+            FamilleSortie(key=f.code, recommendable=f.recommandable, label=_libelles(f.libelles))
+            for f in matrice.familles_detail.values()
+        ],
+        models=[
+            ModeleSortie(key=m.code, family=m.famille, equivalence=m.equivalence, label=_libelles(m.libelles))
+            for m in matrice.modeles_detail.values()
+        ],
     )
 
 

@@ -28,7 +28,7 @@ class VersionDuResultat(_Strict):
 class LigneClassement(_Strict):
     rang: int = Field(ge=1)
     modele: str
-    famille: str | None
+    famille: str
     s_cap: float
     s_int: float
 
@@ -37,7 +37,9 @@ class Exclusion(_Strict):
     modele: str
     variante: str
     type: Literal["exclusion", "penalite"]
-    justification: str
+    note_fixee: float
+    raison_fr: str | None
+    raison_en: str | None
 
 
 class Scenario(_Strict):

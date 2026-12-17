@@ -31,8 +31,12 @@ alembic upgrade head
 uvicorn main:app --reload
 ```
 
-Le serveur refuse de démarrer si le fichier de matrice (`FICHIER_MATRICE`) est absent, s'il ne passe pas
-les contrôles, ou si son empreinte SHA-256 diffère de celle de la version en production (table `version_matrice`).
+Swagger : http://localhost:8000/docs (désactivé quand `MODE=production`).
+
+Le serveur démarre toujours. Si le fichier de matrice (`FICHIER_MATRICE`) est absent, illisible, échoue aux
+contrôles, ou si son empreinte SHA-256 diffère de celle de la version en production (table `version_matrice`),
+la raison est écrite dans le terminal (« Matrice non chargée… ») et les routes qui ont besoin de la matrice
+(`/catalog`, `/analyses`) répondent 503 `MATRIX_NOT_LOADED`. Les comptes fonctionnent normalement.
 
 ## Tests et qualité
 
@@ -47,6 +51,7 @@ La base de test est vidée et reconstruite par la migration : ne jamais pointer 
 ## En attente (décisions sur la matrice)
 
 - Formules de S_cap et S_int : tant qu'elles ne sont pas fixées, `POST /analyses` répond 503 `ENGINE_NOT_READY`.
-- Colonnes des 8 feuilles du fichier de production : disposition provisoire dans `modules/matrice/chargeur.py` (`DISPOSITION`).
+- Colonnes des 8 feuilles : alignées sur `matrice_production_10.xlsx`, dans `modules/matrice/chargeur.py` (`COLONNES`).
+- Insertion de la ligne `version_matrice` d'une nouvelle version : pas encore de script.
 - Forme des scénarios dans `resultat_json` : provisoire.
 - Script `scripts/exporter_production.py` : à écrire quand les colonnes seront fixées.

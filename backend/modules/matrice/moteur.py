@@ -48,7 +48,9 @@ def _exclusions(matrice: Matrice, profil: dict[str, str], modeles: list[str]) ->
             "modele": r.modele,
             "variante": r.variante,
             "type": r.type_regle,
-            "justification": r.justification,
+            "note_fixee": r.note_fixee,
+            "raison_fr": r.raison.fr,
+            "raison_en": r.raison.en,
         }
         for r in matrice.regles
         if r.modele in modeles and r.variante in variantes
@@ -89,7 +91,7 @@ def recommander(matrice: Matrice, notation: Notation, profil: dict[str, str], mo
         for groupe in groupes_manquants
     ]
     return {
-        "version_matrice": {"numero": matrice.version.get("numero"), "empreinte": None},
+        "version_matrice": {"numero": None, "empreinte": None},  # rempli par le contrôleur
         "profil_connu": dict(profil),
         "groupes_manquants": groupes_manquants,
         "classement": _classement(matrice, notation, profil, ordre),

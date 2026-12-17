@@ -259,6 +259,13 @@
             "title": "Data Characteristics",
             "type": "array"
           },
+          "families": {
+            "items": {
+              "$ref": "#/components/schemas/FamilleSortie"
+            },
+            "title": "Families",
+            "type": "array"
+          },
           "matrix_version": {
             "$ref": "#/components/schemas/VersionCourte"
           },
@@ -281,6 +288,7 @@
           "matrix_version",
           "data_characteristics",
           "task_characteristics",
+          "families",
           "models"
         ],
         "title": "CatalogueSortie",
@@ -452,13 +460,35 @@
       "Exclusion": {
         "additionalProperties": false,
         "properties": {
-          "justification": {
-            "title": "Justification",
-            "type": "string"
-          },
           "modele": {
             "title": "Modele",
             "type": "string"
+          },
+          "note_fixee": {
+            "title": "Note Fixee",
+            "type": "number"
+          },
+          "raison_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raison En"
+          },
+          "raison_fr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raison Fr"
           },
           "type": {
             "enum": [
@@ -477,15 +507,57 @@
           "modele",
           "variante",
           "type",
-          "justification"
+          "note_fixee",
+          "raison_fr",
+          "raison_en"
         ],
         "title": "Exclusion",
+        "type": "object"
+      },
+      "FamilleSortie": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Libelles"
+          },
+          "recommendable": {
+            "title": "Recommendable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "recommendable",
+          "label"
+        ],
+        "title": "FamilleSortie",
         "type": "object"
       },
       "GroupeSortie": {
         "properties": {
           "key": {
             "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Libelles"
+          },
+          "order": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order"
+          },
+          "role": {
+            "title": "Role",
             "type": "string"
           },
           "variants": {
@@ -498,6 +570,9 @@
         },
         "required": [
           "key",
+          "role",
+          "order",
+          "label",
           "variants"
         ],
         "title": "GroupeSortie",
@@ -648,10 +723,9 @@
         "title": "LancementEntree",
         "type": "object"
       },
-      "LigneClassement": {
-        "additionalProperties": false,
+      "Libelles": {
         "properties": {
-          "famille": {
+          "en": {
             "anyOf": [
               {
                 "type": "string"
@@ -660,7 +734,33 @@
                 "type": "null"
               }
             ],
-            "title": "Famille"
+            "title": "En"
+          },
+          "fr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fr"
+          }
+        },
+        "required": [
+          "fr",
+          "en"
+        ],
+        "title": "Libelles",
+        "type": "object"
+      },
+      "LigneClassement": {
+        "additionalProperties": false,
+        "properties": {
+          "famille": {
+            "title": "Famille",
+            "type": "string"
           },
           "modele": {
             "title": "Modele",
@@ -692,7 +792,7 @@
       },
       "ModeleSortie": {
         "properties": {
-          "family": {
+          "equivalence": {
             "anyOf": [
               {
                 "type": "string"
@@ -701,16 +801,25 @@
                 "type": "null"
               }
             ],
-            "title": "Family"
+            "title": "Equivalence"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
           },
           "key": {
             "title": "Key",
             "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Libelles"
           }
         },
         "required": [
           "key",
-          "family"
+          "family",
+          "equivalence",
+          "label"
         ],
         "title": "ModeleSortie",
         "type": "object"
@@ -1069,14 +1178,17 @@
             "title": "Code",
             "type": "string"
           },
+          "help": {
+            "$ref": "#/components/schemas/Libelles"
+          },
           "label": {
-            "title": "Label",
-            "type": "string"
+            "$ref": "#/components/schemas/Libelles"
           }
         },
         "required": [
           "code",
-          "label"
+          "label",
+          "help"
         ],
         "title": "VarianteSortie",
         "type": "object"

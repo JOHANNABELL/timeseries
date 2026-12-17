@@ -24,7 +24,7 @@ def test_lancement_et_resultat_conforme(client, pro):
     assert len(resultat["version_matrice"]["empreinte"]) == 64
     assert resultat["groupes_manquants"] == ["H"]
     assert [c["modele"] for c in resultat["classement"]] == ["ETS", "LSTM", "Naïf"]
-    assert resultat["classement"][2]["famille"] is None
+    assert resultat["classement"][2]["famille"] == "Référence"
     assert corps["matrix_version"]["number"] == 1
     assert corps["feedback"] is None
 

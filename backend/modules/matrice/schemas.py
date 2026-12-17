@@ -9,25 +9,43 @@ class VersionCourte(BaseModel):
     number: int
 
 
+class Libelles(BaseModel):
+    fr: str | None
+    en: str | None
+
+
 class VarianteSortie(BaseModel):
     code: str
-    label: str
+    label: Libelles
+    help: Libelles
 
 
 class GroupeSortie(BaseModel):
     key: str
+    role: str  # capital, intermediaire ou filtre
+    order: int | None
+    label: Libelles
     variants: list[VarianteSortie]
+
+
+class FamilleSortie(BaseModel):
+    key: str
+    recommendable: bool
+    label: Libelles
 
 
 class ModeleSortie(BaseModel):
     key: str
-    family: str | None
+    family: str
+    equivalence: str | None
+    label: Libelles
 
 
 class CatalogueSortie(BaseModel):
     matrix_version: VersionCourte
     data_characteristics: list[GroupeSortie]
     task_characteristics: list[GroupeSortie]
+    families: list[FamilleSortie]
     models: list[ModeleSortie]
 
 
