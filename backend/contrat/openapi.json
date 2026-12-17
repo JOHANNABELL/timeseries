@@ -1104,16 +1104,12 @@
               }
             ]
           },
-          "first_model": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "First Model"
+          "first_place": {
+            "items": {
+              "type": "string"
+            },
+            "title": "First Place",
+            "type": "array"
           },
           "matrix_version": {
             "$ref": "#/components/schemas/VersionCourte"
@@ -1142,7 +1138,7 @@
           "analysis_id",
           "created_at",
           "matrix_version",
-          "first_model",
+          "first_place",
           "profile_summary",
           "feedback",
           "source_analysis_id"

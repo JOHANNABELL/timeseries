@@ -3,9 +3,20 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { DEMO_EMAIL, DEMO_PASSWORD, db } from '../mocks/db'
+import catalogue from '../mocks/catalogue.json'
 import en from '../i18n/locales/en.json'
 import fr from '../i18n/locales/fr.json'
 import { renderApp } from './render'
+
+// Libellés du catalogue simulé (structure de la matrice v10 ; libellés anglais absents → libellés français).
+const groupLabel = (key: string) =>
+  [...catalogue.data_characteristics, ...catalogue.task_characteristics].find((g) => g.key === key)!.label.fr!
+const variantShort = (code: string) => {
+  const variant = [...catalogue.data_characteristics, ...catalogue.task_characteristics]
+    .flatMap((g) => g.variants)
+    .find((v) => v.code === code)!
+  return variant.label.fr!.split(' : ').slice(1).join(' : ')
+}
 
 async function signIn(user = userEvent.setup()) {
   await user.type(await screen.findByLabelText(en.auth.email), DEMO_EMAIL)
@@ -91,8 +102,8 @@ describe('analyse', () => {
     ).toBeInTheDocument()
     expect(await screen.findAllByRole('radiogroup')).toHaveLength(10)
 
-    const linearity = screen.getByRole('radiogroup', { name: en.common.chars.linearity.label })
-    await user.click(within(linearity).getByRole('radio', { name: en.common.variants.linear }))
+    const linearity = screen.getByRole('radiogroup', { name: groupLabel('DYN') })
+    await user.click(within(linearity).getByRole('radio', { name: variantShort('DYN_LIN') }))
     await user.click(screen.getByRole('button', { name: en.analysis.launch_the_matrix }))
 
     expect(
@@ -106,13 +117,13 @@ describe('analyse', () => {
 
     // Modifier le profil et relancer : le formulaire est prérempli.
     await user.click(screen.getByRole('link', { name: en.results.edit_relaunch }))
-    const prefilled = await screen.findByRole('radiogroup', { name: en.common.chars.linearity.label })
-    expect(within(prefilled).getByRole('radio', { name: en.common.variants.linear })).toHaveAttribute(
+    const prefilled = await screen.findByRole('radiogroup', { name: groupLabel('DYN') })
+    expect(within(prefilled).getByRole('radio', { name: variantShort('DYN_LIN') })).toHaveAttribute(
       'aria-checked',
       'true',
     )
 
-    await user.click(within(prefilled).getByRole('radio', { name: en.common.variants.nonlinear }))
+    await user.click(within(prefilled).getByRole('radio', { name: variantShort('DYN_NLIN') }))
     await user.click(screen.getByRole('button', { name: en.analysis.launch_the_matrix }))
     await screen.findByRole('heading', { level: 1, name: en.results.your_recommendation })
 
@@ -123,14 +134,25 @@ describe('analyse', () => {
     expect(JSON.stringify(db.analysisFor(owner, originalId))).toBe(originalBefore)
   })
 
-  it('bloque le lancement pour la prévision probabiliste (non couverte en phase 1)', async () => {
+  it("n'envoie pas les caractéristiques inconnues et montre les scénarios", async () => {
     renderApp('/analysis/new')
     const user = await signIn()
-    const type = await screen.findByRole('radiogroup', { name: en.common.chars.forecast_type.label })
-    await user.click(within(type).getByRole('radio', { name: en.common.variants.probabilistic }))
+    // Tout est sur « Inconnu » par défaut : rien n'est inventé à la place de l'utilisateur.
+    const horizon = await screen.findByRole('radiogroup', { name: groupLabel('H') })
+    expect(within(horizon).getByRole('radio', { name: en.common.variants.unknown })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    await user.click(within(horizon).getByRole('radio', { name: variantShort('H_LONG') }))
+    await user.click(screen.getByRole('button', { name: en.analysis.launch_the_matrix }))
+    await screen.findByRole('heading', { level: 1, name: en.results.your_recommendation })
 
-    expect(screen.getByRole('status')).toHaveTextContent(en.analysis.probabilistic_forecasting_is_not)
-    expect(screen.getByRole('button', { name: en.analysis.launch_the_matrix })).toBeDisabled()
+    const [created] = db.analysesOf(db.findUser(DEMO_EMAIL)!.user_id)
+    const stored = db.analysisFor(db.findUser(DEMO_EMAIL)!.user_id, created.analysis_id)!
+    expect(stored.task_characteristics).toEqual({ H: 'H_LONG' })
+    expect(stored.data_characteristics).toEqual({})
+    expect(screen.getByRole('heading', { level: 2, name: en.results.scenarios })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: en.results.full_ranking })).toBeInTheDocument()
   })
 
   it("enregistre l'avis de l'utilisateur", async () => {
@@ -149,7 +171,7 @@ describe('analyse', () => {
   it("répond « analyse introuvable » pour l'analyse d'un autre utilisateur", async () => {
     renderApp('/analysis/00000000-0000-0000-0000-000000000000')
     await signIn()
-    expect(await screen.findByRole('alert')).toHaveTextContent(en.errors.ANALYSIS_NOT_FOUND)
+    expect(await screen.findByRole('alert')).toHaveTextContent(en.errors.NOT_FOUND)
   })
 })
 
@@ -183,6 +205,16 @@ describe('interface', () => {
     ).toBeInTheDocument()
     // La vue technique est gardée d'une page à l'autre.
     expect(screen.getByRole('tab', { name: en.docs.technical })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('envoie un avis sur une page de documentation, avec un commentaire facultatif', async () => {
+    const user = userEvent.setup()
+    renderApp('/docs/noise')
+    await screen.findByRole('heading', { level: 1, name: en.docs.pages.noise.title })
+    await user.click(screen.getByRole('button', { name: en.common.no }))
+    await user.type(screen.getByLabelText(en.docs.comment_label), 'Il manque un exemple.')
+    await user.click(screen.getByRole('button', { name: en.docs.send_feedback }))
+    expect(await screen.findByText(en.docs.feedback_thanks)).toBeInTheDocument()
   })
 
   it('montre la page introuvable pour une adresse inconnue', async () => {

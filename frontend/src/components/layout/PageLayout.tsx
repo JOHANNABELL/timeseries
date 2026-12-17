@@ -18,7 +18,9 @@ export function PageLayout({ title, children, footer = false }: PageLayoutProps)
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
       <SkipLink />
-      <AppHeader />
+      <div className="print:hidden">
+        <AppHeader />
+      </div>
       <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         {children}
       </main>

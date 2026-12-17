@@ -1,0 +1,534 @@
+{
+  "matrix_version": {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "number": 10
+  },
+  "data_characteristics": [
+    {
+      "key": "DYN",
+      "role": "capital",
+      "order": 1,
+      "label": {
+        "fr": "Linéarité",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "DYN_LIN",
+          "label": {
+            "fr": "Linéarité : linéaire",
+            "en": null
+          },
+          "help": {
+            "fr": "H0 non rejetée",
+            "en": null
+          }
+        },
+        {
+          "code": "DYN_NLIN",
+          "label": {
+            "fr": "Linéarité : non linéaire",
+            "en": null
+          },
+          "help": {
+            "fr": "H0 rejetée (alpha = 0,05)",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "BRUIT",
+      "role": "capital",
+      "order": 2,
+      "label": {
+        "fr": "Bruit",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "BRUIT_FAIBLE",
+          "label": {
+            "fr": "Bruit : faible",
+            "en": null
+          },
+          "help": {
+            "fr": "H < 0,5",
+            "en": null
+          }
+        },
+        {
+          "code": "BRUIT_MOD",
+          "label": {
+            "fr": "Bruit : modéré",
+            "en": null
+          },
+          "help": {
+            "fr": "0,5 <= H < 0,8",
+            "en": null
+          }
+        },
+        {
+          "code": "BRUIT_FORT",
+          "label": {
+            "fr": "Bruit : fort",
+            "en": null
+          },
+          "help": {
+            "fr": "H >= 0,8",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "HIST",
+      "role": "intermediaire",
+      "order": 5,
+      "label": {
+        "fr": "Longueur",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "HIST_COURT",
+          "label": {
+            "fr": "Longueur : court",
+            "en": null
+          },
+          "help": {
+            "fr": "n < 100 ou n < 2m",
+            "en": null
+          }
+        },
+        {
+          "code": "HIST_MOYEN",
+          "label": {
+            "fr": "Longueur : moyen",
+            "en": null
+          },
+          "help": {
+            "fr": "100 <= n < 2000, n >= 2m",
+            "en": null
+          }
+        },
+        {
+          "code": "HIST_LONG",
+          "label": {
+            "fr": "Longueur : long",
+            "en": null
+          },
+          "help": {
+            "fr": "n >= 2000",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "SAIS",
+      "role": "intermediaire",
+      "order": 6,
+      "label": {
+        "fr": "Saisonnalité",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "SAIS_ABS",
+          "label": {
+            "fr": "Saisonnalité : absente",
+            "en": null
+          },
+          "help": {
+            "fr": "F_S < 0,64 pour tout m_j",
+            "en": null
+          }
+        },
+        {
+          "code": "SAIS_SIMPLE",
+          "label": {
+            "fr": "Saisonnalité : simple",
+            "en": null
+          },
+          "help": {
+            "fr": "F_S >= 0,64, une période",
+            "en": null
+          }
+        },
+        {
+          "code": "SAIS_MULT",
+          "label": {
+            "fr": "Saisonnalité : multiple",
+            "en": null
+          },
+          "help": {
+            "fr": "F_S >= 0,64, >= 2 périodes",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "TEND_I",
+      "role": "intermediaire",
+      "order": 7,
+      "label": {
+        "fr": "Tendance (intensité)",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "TEND_FAIBLE",
+          "label": {
+            "fr": "Tendance (intensité) : faible",
+            "en": null
+          },
+          "help": {
+            "fr": "F_T < 0,5",
+            "en": null
+          }
+        },
+        {
+          "code": "TEND_FORTE",
+          "label": {
+            "fr": "Tendance (intensité) : forte",
+            "en": null
+          },
+          "help": {
+            "fr": "F_T >= 0,5",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "TEND_N",
+      "role": "intermediaire",
+      "order": 8,
+      "label": {
+        "fr": "Tendance (nature)",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "TEND_DET",
+          "label": {
+            "fr": "Tendance (nature) : déterministe",
+            "en": null
+          },
+          "help": {
+            "fr": "d = 0 (KPSS)",
+            "en": null
+          }
+        },
+        {
+          "code": "TEND_STO",
+          "label": {
+            "fr": "Tendance (nature) : stochastique",
+            "en": null
+          },
+          "help": {
+            "fr": "d >= 1 (KPSS)",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "CAL",
+      "role": "intermediaire",
+      "order": 9,
+      "label": {
+        "fr": "Effets calendaires",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "CAL_ABS",
+          "label": {
+            "fr": "Effets calendaires : absents",
+            "en": null
+          },
+          "help": {
+            "fr": "gamma_j = 0 pour tout j",
+            "en": null
+          }
+        },
+        {
+          "code": "CAL_PRES",
+          "label": {
+            "fr": "Effets calendaires : présents",
+            "en": null
+          },
+          "help": {
+            "fr": "il existe gamma_j != 0",
+            "en": null
+          }
+        }
+      ]
+    }
+  ],
+  "task_characteristics": [
+    {
+      "key": "DIM",
+      "role": "capital",
+      "order": 3,
+      "label": {
+        "fr": "Dimensionnalité",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "DIM_UNI",
+          "label": {
+            "fr": "Dimensionnalité : univariée",
+            "en": null
+          },
+          "help": {
+            "fr": "d = 1, q = 0",
+            "en": null
+          }
+        },
+        {
+          "code": "DIM_COV",
+          "label": {
+            "fr": "Dimensionnalité : avec covariables",
+            "en": null
+          },
+          "help": {
+            "fr": "d = 1, q >= 1",
+            "en": null
+          }
+        },
+        {
+          "code": "DIM_MULTI",
+          "label": {
+            "fr": "Dimensionnalité : multivariée",
+            "en": null
+          },
+          "help": {
+            "fr": "d >= 2",
+            "en": null
+          }
+        },
+        {
+          "code": "DIM_PANEL",
+          "label": {
+            "fr": "Dimensionnalité : panel",
+            "en": null
+          },
+          "help": {
+            "fr": "p >> 1",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "H",
+      "role": "capital",
+      "order": 4,
+      "label": {
+        "fr": "Horizon",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "H_COURT",
+          "label": {
+            "fr": "Horizon : court",
+            "en": null
+          },
+          "help": {
+            "fr": "h <= m/2",
+            "en": null
+          }
+        },
+        {
+          "code": "H_MOYEN",
+          "label": {
+            "fr": "Horizon : moyen",
+            "en": null
+          },
+          "help": {
+            "fr": "m/2 < h <= m",
+            "en": null
+          }
+        },
+        {
+          "code": "H_LONG",
+          "label": {
+            "fr": "Horizon : long",
+            "en": null
+          },
+          "help": {
+            "fr": "h > m",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "key": "COUT",
+      "role": "filtre",
+      "order": 10,
+      "label": {
+        "fr": "Budget de coût",
+        "en": null
+      },
+      "variants": [
+        {
+          "code": "COUT_FAIBLE",
+          "label": {
+            "fr": "Budget de coût : faible",
+            "en": null
+          },
+          "help": {
+            "fr": "minutes, CPU",
+            "en": null
+          }
+        },
+        {
+          "code": "COUT_MOYEN",
+          "label": {
+            "fr": "Budget de coût : moyen",
+            "en": null
+          },
+          "help": {
+            "fr": "heures, CPU",
+            "en": null
+          }
+        },
+        {
+          "code": "COUT_FORT",
+          "label": {
+            "fr": "Budget de coût : fort",
+            "en": null
+          },
+          "help": {
+            "fr": "jours, GPU",
+            "en": null
+          }
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "key": "Référence",
+      "recommendable": false,
+      "label": {
+        "fr": "Référence",
+        "en": null
+      }
+    },
+    {
+      "key": "Statistique",
+      "recommendable": true,
+      "label": {
+        "fr": "Statistique",
+        "en": null
+      }
+    },
+    {
+      "key": "ML",
+      "recommendable": true,
+      "label": {
+        "fr": "ML",
+        "en": null
+      }
+    },
+    {
+      "key": "DL",
+      "recommendable": true,
+      "label": {
+        "fr": "DL",
+        "en": null
+      }
+    }
+  ],
+  "models": [
+    {
+      "key": "Naïf",
+      "family": "Référence",
+      "equivalence": null,
+      "label": {
+        "fr": "Naïf",
+        "en": "Naïf"
+      }
+    },
+    {
+      "key": "ETS",
+      "family": "Statistique",
+      "equivalence": null,
+      "label": {
+        "fr": "ETS",
+        "en": "ETS"
+      }
+    },
+    {
+      "key": "ARIMA",
+      "family": "Statistique",
+      "equivalence": null,
+      "label": {
+        "fr": "ARIMA",
+        "en": "ARIMA"
+      }
+    },
+    {
+      "key": "XGBoost",
+      "family": "ML",
+      "equivalence": "EQ1",
+      "label": {
+        "fr": "XGBoost",
+        "en": "XGBoost"
+      }
+    },
+    {
+      "key": "LightGBM",
+      "family": "ML",
+      "equivalence": "EQ1",
+      "label": {
+        "fr": "LightGBM",
+        "en": "LightGBM"
+      }
+    },
+    {
+      "key": "LSTM",
+      "family": "DL",
+      "equivalence": null,
+      "label": {
+        "fr": "LSTM",
+        "en": "LSTM"
+      }
+    },
+    {
+      "key": "TCN",
+      "family": "DL",
+      "equivalence": null,
+      "label": {
+        "fr": "TCN",
+        "en": "TCN"
+      }
+    },
+    {
+      "key": "Transformer",
+      "family": "DL",
+      "equivalence": null,
+      "label": {
+        "fr": "Transformer",
+        "en": "Transformer"
+      }
+    },
+    {
+      "key": "PatchTST",
+      "family": "DL",
+      "equivalence": null,
+      "label": {
+        "fr": "PatchTST",
+        "en": "PatchTST"
+      }
+    }
+  ]
+}

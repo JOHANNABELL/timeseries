@@ -90,6 +90,10 @@ export default function DocsPage() {
             <DocBlocks blocks={blocks} matrixVersion={catalog?.matrix_version.number} />
           </section>
 
+          <div className="card rounded-[18px] px-5 py-4 text-[15px] min-[761px]:px-9">
+            <DocFeedback key={slug} slug={slug} level={level} />
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-2 text-[15px]">
             {prev ? (
               <Link to={`/docs/${prev}${keepLevel}`} className="font-semibold no-underline" rel="prev">
@@ -98,7 +102,6 @@ export default function DocsPage() {
             ) : (
               <span />
             )}
-            <DocFeedback key={slug} slug={slug} level={level} />
             {next ? (
               <Link to={`/docs/${next}${keepLevel}`} className="font-semibold no-underline" rel="next">
                 {pages[next]?.title} →
@@ -185,10 +188,14 @@ function DocsNav({
   )
 }
 
+const MAX_COMMENT = 1000
+
 function DocFeedback({ slug, level }: { slug: string; level: Level }) {
   const { t } = useTranslation()
   const { sendDocFeedback } = useData()
   // Le composant est recréé à chaque page (key={slug}) : on peut redonner un avis sur la suivante.
+  const [helpful, setHelpful] = useState<boolean | null>(null)
+  const [comment, setComment] = useState('')
   const [sent, setSent] = useState(false)
 
   if (sent) {
@@ -198,24 +205,60 @@ function DocFeedback({ slug, level }: { slug: string; level: Level }) {
       </span>
     )
   }
-  const send = (helpful: boolean) => {
+  const send = () => {
+    if (helpful === null) return
+    // La page est identifiée par sa route, sans « ?level=… » (le niveau est envoyé à part).
     // L'avis est facultatif : en cas d'échec réseau, on remercie quand même sans bloquer la lecture.
-    sendDocFeedback(slug, helpful, level).catch(() => undefined)
+    sendDocFeedback({ page: `/docs/${slug}`, helpful, level, comment: comment.trim() || null }).catch(
+      () => undefined,
+    )
     setSent(true)
   }
   return (
-    <span className="flex items-center gap-2.5 text-text-soft">
-      {t('docs.was_this_page_helpful')}
-      {[true, false].map((helpful) => (
-        <button
-          key={String(helpful)}
-          type="button"
-          onClick={() => send(helpful)}
-          className="min-h-10 cursor-pointer rounded-full border border-sand bg-white px-3.5 text-sm font-medium"
-        >
-          {helpful ? t('common.yes') : t('common.no')}
-        </button>
-      ))}
-    </span>
+    <div className="flex w-full flex-col gap-3 text-text-soft">
+      <span className="flex flex-wrap items-center gap-2.5">
+        {t('docs.was_this_page_helpful')}
+        {[true, false].map((value) => (
+          <button
+            key={String(value)}
+            type="button"
+            aria-pressed={helpful === value}
+            onClick={() => setHelpful(value)}
+            className={cx(
+              'min-h-10 cursor-pointer rounded-full border px-3.5 text-sm font-medium',
+              helpful === value ? 'border-wine bg-wine text-white' : 'border-sand bg-white',
+            )}
+          >
+            {value ? t('common.yes') : t('common.no')}
+          </button>
+        ))}
+      </span>
+      {helpful !== null && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="doc-comment" className="text-sm font-semibold text-ink">
+            {t('docs.comment_label')}
+          </label>
+          <textarea
+            id="doc-comment"
+            value={comment}
+            maxLength={MAX_COMMENT}
+            rows={3}
+            onChange={(event) => setComment(event.target.value)}
+            aria-describedby="doc-comment-note"
+            className="rounded-[10px] border border-sand bg-white px-3 py-2 text-[15px] text-ink"
+          />
+          <span id="doc-comment-note" className="text-[13px] text-text-muted">
+            {t('docs.comment_note', { max: MAX_COMMENT })}
+          </span>
+          <button
+            type="button"
+            onClick={send}
+            className="min-h-10 cursor-pointer self-start rounded-full border border-wine bg-white px-4 text-sm font-semibold text-wine"
+          >
+            {t('docs.send_feedback')}
+          </button>
+        </div>
+      )}
+    </div>
   )
 }

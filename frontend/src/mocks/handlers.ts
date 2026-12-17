@@ -1,8 +1,8 @@
 // Routes de l'API simulée, conformes au « Contrat d'API (JSON) – TS ». DÉVELOPPEMENT ET TESTS UNIQUEMENT.
 // Le cookie httpOnly de renouvellement est imité par une session gardée dans la base simulée.
 import { delay, http, HttpResponse } from 'msw'
-import type { Feedback, LaunchRequest } from '../api/types'
-import { catalog, db, isKnownModel, isKnownVariant } from './db'
+import type { DocFeedback, Feedback, LaunchRequest } from '../api/types'
+import { allModels, catalog, checkProfile, db } from './db'
 
 const API = `${import.meta.env.VITE_API_URL ?? '/api/v1'}`
 // Petit délai pour voir les états de chargement en développement ; aucun en test.
@@ -20,6 +20,7 @@ function currentUser(request: Request): string | undefined {
 }
 
 const unauthenticated = () => fail(401, 'UNAUTHENTICATED', 'Your session has expired.')
+const notFound = () => fail(404, 'NOT_FOUND', 'Analysis not found.')
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 async function json<T>(request: Request): Promise<Partial<T>> {
@@ -142,45 +143,26 @@ export const handlers = [
   }),
 
   // ---- Catalogue et analyses ----
-  http.get(`${API}/catalog`, ({ request }) => HttpResponse.json(catalog(lang(request)))),
+  http.get(`${API}/catalog`, () => HttpResponse.json(catalog())),
 
   http.post(`${API}/analyses`, async ({ request }) => {
     const owner = currentUser(request)
     if (!owner) return unauthenticated()
     const body = (await json<LaunchRequest>(request)) as LaunchRequest
-    const fields: Record<string, string> = {}
-    for (const [key, value] of Object.entries({
-      ...body.data_characteristics,
-      ...body.task_characteristics,
-    })) {
-      if (!isKnownVariant(key, value)) fields[key] = 'unknown_variant'
+    const fields: Record<string, string> = {
+      ...checkProfile(body.data_characteristics, 'data_characteristics'),
+      ...checkProfile(body.task_characteristics, 'task_characteristics'),
     }
-    if (body.data_characteristics?.dimensionality === 'unknown') fields.dimensionality = 'unknown_variant'
-    const models = Object.entries(body.models ?? {})
-    if (models.some(([key]) => !isKnownModel(key))) fields.models = 'unknown_model'
-    if (!models.some(([, on]) => on)) fields.models = 'no_model_selected'
+    const models = body.models ?? {}
+    const keys = Object.keys(models)
+    if (keys.length !== allModels().length || !allModels().every((m) => keys.includes(m)))
+      fields.models = 'models_must_list_all'
+    else if (!Object.values(models).some(Boolean)) fields.models = 'no_model_selected'
     if (Object.keys(fields).length) return fail(422, 'VALIDATION_ERROR', 'Some fields are not valid.', fields)
-    if (body.task_characteristics?.forecast_type === 'probabilistic') {
-      return fail(422, 'FORECAST_TYPE_NOT_COVERED', 'Probabilistic forecasting is not covered in phase 1.')
-    }
-    if (body.source_analysis_id && !db.analysisFor(owner, body.source_analysis_id)) {
-      return fail(404, 'ANALYSIS_NOT_FOUND', 'This analysis does not exist.')
-    }
+    if (body.source_analysis_id && !db.analysisFor(owner, body.source_analysis_id)) return notFound()
     const { owner: _owner, ...analysis } = db.createAnalysis(owner, body, lang(request))
     void _owner
-    return HttpResponse.json(
-      {
-        analysis_id: analysis.analysis_id,
-        created_at: analysis.created_at,
-        matrix_version: analysis.matrix_version,
-        recommendations: analysis.recommendations,
-        extensions: analysis.extensions,
-        excluded: analysis.excluded,
-        family_notes: analysis.family_notes,
-        warnings: analysis.warnings,
-      },
-      { status: 201 },
-    )
+    return HttpResponse.json(analysis, { status: 201 })
   }),
 
   http.get(`${API}/analyses`, ({ request }) => {
@@ -202,44 +184,37 @@ export const handlers = [
     const owner = currentUser(request)
     if (!owner) return unauthenticated()
     const found = db.analysisFor(owner, String(params.id))
-    if (!found) return fail(404, 'ANALYSIS_NOT_FOUND', 'This analysis does not exist.')
+    if (!found) return notFound()
     const { owner: _owner, ...analysis } = found
     void _owner
     return HttpResponse.json(analysis)
-  }),
-
-  http.post(`${API}/analyses/:id/report`, async ({ request, params }) => {
-    const owner = currentUser(request)
-    if (!owner) return unauthenticated()
-    if (!db.analysisFor(owner, String(params.id)))
-      return fail(404, 'ANALYSIS_NOT_FOUND', 'This analysis does not exist.')
-    const { sections } = await json<{ sections: string[] }>(request)
-    if (!sections?.length)
-      return fail(422, 'VALIDATION_ERROR', 'Some fields are not valid.', { sections: 'required' })
-    // Un PDF minimal d'une page, à la place du vrai rapport.
-    const pdf = `%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF`
-    return new HttpResponse(pdf, {
-      headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="ts-report-${String(params.id).slice(0, 8)}.pdf"`,
-      },
-    })
   }),
 
   http.patch(`${API}/analyses/:id/feedback`, async ({ request, params }) => {
     const owner = currentUser(request)
     if (!owner) return unauthenticated()
     const body = await json<Feedback>(request)
-    const saved = db.setFeedback(owner, String(params.id), body as Feedback)
-    if (!saved) return fail(404, 'ANALYSIS_NOT_FOUND', 'This analysis does not exist.')
+    const other = body.chosen_model_other?.trim() || null
+    const fields: Record<string, string> = {}
+    if (body.chosen_model && body.chosen_model !== 'other' && !allModels().includes(body.chosen_model))
+      fields.chosen_model = 'unknown_model'
+    if (body.chosen_model === 'other' && !other) fields.chosen_model_other = 'required'
+    if (body.chosen_model !== 'other' && other) fields.chosen_model_other = 'only_with_other'
+    if (Object.keys(fields).length) return fail(422, 'VALIDATION_ERROR', 'Some fields are not valid.', fields)
+    const saved = db.setFeedback(owner, String(params.id), { ...body, chosen_model_other: other })
+    if (!saved) return notFound()
     return HttpResponse.json({
       analysis_id: String(params.id),
-      useful: saved.useful,
-      chosen_model: saved.chosen_model,
+      ...saved,
       updated_at: new Date().toISOString(),
     })
   }),
 
   // ---- Documentation ----
-  http.post(`${API}/docs/:slug/feedback`, () => new HttpResponse(null, { status: 204 })),
+  http.post(`${API}/docs/feedback`, async ({ request }) => {
+    const body = await json<DocFeedback>(request)
+    if (!body.page?.trim())
+      return fail(422, 'VALIDATION_ERROR', 'Some fields are not valid.', { page: 'required' })
+    return new HttpResponse(null, { status: 204 })
+  }),
 ]

@@ -1,38 +1,41 @@
-// 4 · Formulaire d'analyse, construit à partir du catalogue envoyé par le serveur.
+// 4 · Formulaire d'analyse, construit à partir du catalogue envoyé par le serveur (codes et libellés de la matrice).
 // Avec ?from=<id>, il est rempli avec le profil et les modèles de cette analyse (« Modifier le profil et relancer »).
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+// Une caractéristique laissée sur « Inconnu » n'est pas envoyée : le serveur la retire du calcul et propose des scénarios.
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 import { errorCode } from '../api/httpClient'
-import type { Catalog, Characteristic, Family, ModelSelection, Profile } from '../api/types'
+import type { Catalog, Characteristic, ModelSelection, Profile } from '../api/types'
 import { PageLayout } from '../components/layout/PageLayout'
 import { Button } from '../components/ui/Button'
 import { Alert, LoadError, Spinner } from '../components/ui/Feedback'
 import { RadioPills } from '../components/ui/Fields'
 import { useData } from '../contexts/DataContext'
-import { characteristicLabel, variantLabel } from '../lib/format'
+import { catalogLabels } from '../lib/labels'
 import { useFormErrors } from '../lib/useFormErrors'
 
-const FAMILIES: Family[] = ['statistical', 'machine_learning', 'deep_learning']
-
-/** Valeurs de départ : « inconnu » quand le catalogue le propose, sinon la première variante. Tous les modèles cochés. */
-function initialProfile(characteristics: Characteristic[]): Profile {
-  return Object.fromEntries(
-    characteristics.map((c) => [c.key, c.variants.includes('unknown') ? 'unknown' : (c.variants[0] ?? '')]),
-  )
-}
+/** Valeur des boutons pour « Inconnu » : la clé est alors retirée du profil envoyé. */
+const UNKNOWN = ''
 
 /** Garde seulement les valeurs encore présentes dans le catalogue (la version de la matrice a pu changer). */
-function keepKnown(base: Profile, characteristics: Characteristic[], from?: Profile): Profile {
-  if (!from) return base
-  const result = { ...base }
-  for (const c of characteristics)
-    if (from[c.key] && c.variants.includes(from[c.key])) result[c.key] = from[c.key]
+function keepKnown(characteristics: Characteristic[], from?: Profile): Profile {
+  const result: Profile = {}
+  for (const c of characteristics) {
+    const value = from?.[c.key]
+    if (value && c.variants.some((v) => v.code === value)) result[c.key] = value
+  }
   return result
 }
 
+function withValue(profile: Profile, key: string, value: string): Profile {
+  const next = { ...profile }
+  if (value === UNKNOWN) delete next[key]
+  else next[key] = value
+  return next
+}
+
 export default function AnalysisFormPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { loadCatalog, loadAnalysis, launchMatrix } = useData()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -47,27 +50,15 @@ export default function AnalysisFormPage() {
   const { errors, fromError, clear } = useFormErrors()
 
   // Chargement unique par analyse source : changer de langue ne remet pas le formulaire à zéro
-  // (les libellés viennent des fichiers de textes, les clés du catalogue restent les mêmes).
+  // (le catalogue porte les libellés des deux langues).
   const load = useCallback(
     () =>
       Promise.all([loadCatalog(), sourceId ? loadAnalysis(sourceId) : Promise.resolve(null)])
         .then(([cat, source]) => {
           setLoadError(null)
           setCatalog(cat)
-          setData(
-            keepKnown(
-              initialProfile(cat.data_characteristics),
-              cat.data_characteristics,
-              source?.data_characteristics,
-            ),
-          )
-          setTask(
-            keepKnown(
-              initialProfile(cat.task_characteristics),
-              cat.task_characteristics,
-              source?.task_characteristics,
-            ),
-          )
+          setData(keepKnown(cat.data_characteristics, source?.data_characteristics))
+          setTask(keepKnown(cat.task_characteristics, source?.task_characteristics))
           setModels(
             Object.fromEntries(
               cat.models.map((m) => [m.key, source?.models ? Boolean(source.models[m.key]) : true]),
@@ -82,18 +73,14 @@ export default function AnalysisFormPage() {
     void load()
   }, [load])
 
-  // Libellés traduits par les fichiers de textes ; libellé du serveur si la clé est nouvelle.
-  const rows = (characteristics: Characteristic[]) =>
-    characteristics.map((c) => ({
-      ...c,
-      label: characteristicLabel(t, c.key, c.label),
-      hint: t(`common.chars.${c.key}.hint`, { defaultValue: '' }),
-    }))
-
-  const notCovered = useMemo(() => {
-    if (!catalog) return false
-    return catalog.task_characteristics.some((c) => c.not_covered?.includes(task[c.key]))
-  }, [catalog, task])
+  const labels = catalogLabels(catalog, i18n.language)
+  // Pour une ligne : « Inconnu » puis les variantes du groupe ; l'aide affichée est celle de la variante choisie.
+  const options = (c: Characteristic) => [
+    { value: UNKNOWN, label: t('common.variants.unknown') },
+    ...c.variants.map((v) => ({ value: v.code, label: labels.variantShort(v.code) })),
+  ]
+  const fieldError = (side: 'data_characteristics' | 'task_characteristics', key: string) =>
+    errors.fields[`${side}.${key}`]
 
   const selectedCount = Object.values(models).filter(Boolean).length
   const allChecked = selectedCount === Object.keys(models).length
@@ -137,15 +124,15 @@ export default function AnalysisFormPage() {
                 subtitle={t('analysis.what_your_series_looks')}
                 delay="d1"
               >
-                {rows(catalog.data_characteristics).map((c) => (
+                {catalog.data_characteristics.map((c) => (
                   <CharacteristicRow
                     key={c.key}
-                    label={c.label}
-                    hint={c.hint}
-                    options={c.variants.map((v) => ({ value: v, label: variantLabel(t, v) }))}
-                    value={data[c.key]}
-                    onChange={(value) => setData((current) => ({ ...current, [c.key]: value }))}
-                    error={errors.fields[c.key]}
+                    label={labels.group(c.key)}
+                    hint={data[c.key] ? labels.help(data[c.key]) : ''}
+                    options={options(c)}
+                    value={data[c.key] ?? UNKNOWN}
+                    onChange={(value) => setData((current) => withValue(current, c.key, value))}
+                    error={fieldError('data_characteristics', c.key)}
                   />
                 ))}
               </Section>
@@ -155,22 +142,23 @@ export default function AnalysisFormPage() {
                 subtitle={t('analysis.what_you_ask_the')}
                 delay="d2"
               >
-                {rows(catalog.task_characteristics).map((c) => (
+                {catalog.task_characteristics.map((c) => (
                   <CharacteristicRow
                     key={c.key}
-                    label={c.label}
-                    hint={c.hint}
-                    options={c.variants.map((v) => ({ value: v, label: variantLabel(t, v) }))}
-                    value={task[c.key]}
-                    onChange={(value) => setTask((current) => ({ ...current, [c.key]: value }))}
-                    error={errors.fields[c.key]}
+                    label={labels.group(c.key)}
+                    hint={
+                      c.role === 'filtre'
+                        ? t('analysis.filter_not_in_score')
+                        : task[c.key]
+                          ? labels.help(task[c.key])
+                          : ''
+                    }
+                    options={options(c)}
+                    value={task[c.key] ?? UNKNOWN}
+                    onChange={(value) => setTask((current) => withValue(current, c.key, value))}
+                    error={fieldError('task_characteristics', c.key)}
                   />
                 ))}
-                {notCovered && (
-                  <Alert tone="warning" className="mx-6 my-4">
-                    {t('analysis.probabilistic_forecasting_is_not')}
-                  </Alert>
-                )}
               </Section>
 
               <Section
@@ -193,16 +181,16 @@ export default function AnalysisFormPage() {
                     {t('analysis.select_all_models')}
                   </label>
                   <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-                    {FAMILIES.map((family) => {
-                      const list = catalog.models.filter((m) => m.family === family)
+                    {catalog.families.map((family) => {
+                      const list = catalog.models.filter((m) => m.family === family.key)
                       if (!list.length) return null
                       return (
                         <fieldset
-                          key={family}
+                          key={family.key}
                           className="m-0 flex flex-col gap-2 rounded-[14px] border border-sand-light bg-cream p-4"
                         >
                           <legend className="px-1.5 text-sm font-semibold text-wine">
-                            {t(`common.families.${family}`)}
+                            {labels.family(family.key)}
                           </legend>
                           {list.map((m) => (
                             <label key={m.key} className="flex min-h-10 items-center gap-2.5 text-[15px]">
@@ -214,7 +202,7 @@ export default function AnalysisFormPage() {
                                   setModels((current) => ({ ...current, [m.key]: !current[m.key] }))
                                 }
                               />
-                              {m.key}
+                              {labels.model(m.key)}
                             </label>
                           ))}
                         </fieldset>
@@ -236,17 +224,20 @@ export default function AnalysisFormPage() {
             >
               <h2 className="m-0 font-brand text-xl font-semibold">{t('analysis.your_profile')}</h2>
               <dl className="m-0 flex flex-col gap-2.5 text-sm">
-                {rows([...catalog.data_characteristics, ...catalog.task_characteristics]).map((c) => (
-                  <div
-                    key={c.key}
-                    className="flex justify-between gap-3 border-b border-dashed border-sand-light pb-2"
-                  >
-                    <dt className="text-text-muted">{c.label}</dt>
-                    <dd className="m-0 text-right font-semibold">
-                      {variantLabel(t, data[c.key] ?? task[c.key] ?? '')}
-                    </dd>
-                  </div>
-                ))}
+                {[...catalog.data_characteristics, ...catalog.task_characteristics].map((c) => {
+                  const value = data[c.key] ?? task[c.key]
+                  return (
+                    <div
+                      key={c.key}
+                      className="flex justify-between gap-3 border-b border-dashed border-sand-light pb-2"
+                    >
+                      <dt className="text-text-muted">{labels.group(c.key)}</dt>
+                      <dd className="m-0 text-right font-semibold">
+                        {value ? labels.variantShort(value) : t('common.variants.unknown')}
+                      </dd>
+                    </div>
+                  )
+                })}
               </dl>
               <p className="m-0 text-sm text-text-soft">
                 <strong>{selectedCount}</strong> {t('analysis.models_selected')}
@@ -254,14 +245,14 @@ export default function AnalysisFormPage() {
               {errors.general && <Alert tone="error">{errors.general}</Alert>}
               <Button
                 size="lg"
-                disabled={busy || selectedCount === 0 || notCovered}
+                disabled={busy || selectedCount === 0}
                 onClick={() => void onLaunch()}
                 aria-describedby="cost-note"
               >
                 {busy ? t('analysis.launching') : t('analysis.launch_the_matrix')}
               </Button>
               <p id="cost-note" className="m-0 text-[13px] leading-normal text-text-muted">
-                {t('analysis.cost_is_not_part')}
+                {t('analysis.unknown_note')} {t('analysis.cost_is_not_part')}
               </p>
             </aside>
           </div>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { errorCode } from '../api/httpClient'
 import type { AnalysisSummary } from '../api/types'
 import { FeedbackChip } from '../components/analyses/AnalysisRows'
-import { useProfileText } from '../lib/useProfileText'
+import { useFirstPlace, useProfileText } from '../lib/useProfileText'
 import { PageLayout } from '../components/layout/PageLayout'
 import { Button, ButtonLink } from '../components/ui/Button'
 import { LoadError, Spinner } from '../components/ui/Feedback'
@@ -17,6 +17,7 @@ export default function AnalysesPage() {
   const { t, i18n } = useTranslation()
   const { listAnalyses } = useData()
   const profile = useProfileText()
+  const firstPlace = useFirstPlace()
   const [items, setItems] = useState<AnalysisSummary[]>([])
   const [page, setPage] = useState(0)
   const [total, setTotal] = useState<number | null>(null)
@@ -85,7 +86,7 @@ export default function AnalysesPage() {
                     <tr key={item.analysis_id} className="transition-colors hover:bg-cream">
                       <td className="text-text-muted">{formatDate(item.created_at, i18n.language)}</td>
                       <td className="font-semibold">
-                        {item.first_model}
+                        {firstPlace(item.first_place)}
                         {item.source_analysis_id && (
                           <span className="block text-xs font-normal text-text-muted">
                             {t('analyses.relaunched_from', { id: item.source_analysis_id.slice(0, 8) })}
@@ -103,7 +104,7 @@ export default function AnalysesPage() {
                         <ButtonLink
                           to={`/analysis/${item.analysis_id}`}
                           variant="outline"
-                          aria-label={`${t('analyses.open')} · ${item.first_model} · ${formatDate(item.created_at, i18n.language)}`}
+                          aria-label={`${t('analyses.open')} · ${firstPlace(item.first_place)} · ${formatDate(item.created_at, i18n.language)}`}
                           className="min-h-10 px-3.5"
                         >
                           {t('analyses.open')}

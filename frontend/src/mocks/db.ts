@@ -1,111 +1,31 @@
 // Base en mémoire de l'API simulée. DÉVELOPPEMENT ET TESTS UNIQUEMENT.
-// Les résultats d'analyse sont FABRIQUÉS pour faire tourner l'interface : ce n'est pas la matrice.
+// Le catalogue reprend la STRUCTURE de la matrice version 10 (groupes, codes, libellés : catalogue.json).
+// Les résultats d'analyse sont FABRIQUÉS pour faire tourner l'interface : ce ne sont pas les notes de la matrice
+// et les scores ne veulent rien dire. Seul le serveur calcule les vrais S_cap et S_int.
 import type {
   Analysis,
+  AnalysisResult,
   AnalysisSummary,
   Catalog,
-  Family,
   Feedback,
   LaunchRequest,
-  Recommendation,
+  Place,
   User,
 } from '../api/types'
+import catalogue from './catalogue.json'
 
 export const DEMO_EMAIL = 'demo@ts.local'
 export const DEMO_PASSWORD = 'demo-password-123'
 
-const VERSION = { id: '00000000-mock-version-0000-000000000010', number: 10 }
+const CATALOG = catalogue as Catalog
+const VERSION = CATALOG.matrix_version
+const GROUPS = [...CATALOG.data_characteristics, ...CATALOG.task_characteristics]
+const FAMILY = Object.fromEntries(CATALOG.models.map((m) => [m.key, m.family]))
+const MODELS = CATALOG.models.map((m) => m.key)
+const FAKE_EMPREINTE = '0'.repeat(64)
 
-const FAMILY: Record<string, Family> = {
-  ETS: 'statistical',
-  SARIMA: 'statistical',
-  XGBoost: 'machine_learning',
-  LightGBM: 'machine_learning',
-  LSTM: 'deep_learning',
-  TCN: 'deep_learning',
-  Transformer: 'deep_learning',
-  PatchTST: 'deep_learning',
-}
-
-const LABELS: Record<string, Record<string, string>> = {
-  en: {
-    history_length: 'History length',
-    trend_strength: 'Trend strength',
-    trend_nature: 'Trend nature',
-    seasonality: 'Seasonality',
-    linearity: 'Linearity',
-    noise: 'Noise',
-    dimensionality: 'Dimensionality',
-    calendar_effects: 'Calendar effects',
-    horizon: 'Horizon',
-    forecast_type: 'Forecast type',
-  },
-  fr: {
-    history_length: "Longueur de l'historique",
-    trend_strength: 'Force de la tendance',
-    trend_nature: 'Nature de la tendance',
-    seasonality: 'Saisonnalité',
-    linearity: 'Linéarité',
-    noise: 'Bruit',
-    dimensionality: 'Dimensionnalité',
-    calendar_effects: 'Effets calendaires',
-    horizon: 'Horizon',
-    forecast_type: 'Type de prévision',
-  },
-}
-
-const DATA_VARIANTS: Array<[string, string[]]> = [
-  ['history_length', ['unknown', 'short', 'medium', 'long']],
-  ['trend_strength', ['unknown', 'weak', 'strong']],
-  ['trend_nature', ['unknown', 'deterministic', 'stochastic']],
-  ['seasonality', ['unknown', 'none', 'single', 'multiple']],
-  ['linearity', ['unknown', 'linear', 'nonlinear']],
-  ['noise', ['unknown', 'low', 'moderate', 'high']],
-  ['dimensionality', ['univariate', 'covariates', 'multivariate', 'panel']],
-]
-const TASK_VARIANTS: Array<[string, string[]]> = [
-  ['calendar_effects', ['absent', 'present']],
-  ['horizon', ['short', 'medium', 'long']],
-  ['forecast_type', ['point', 'probabilistic']],
-]
-
-export function catalog(language: string): Catalog {
-  const labels = LABELS[language] ?? LABELS.en
-  return {
-    matrix_version: VERSION,
-    data_characteristics: DATA_VARIANTS.map(([key, variants]) => ({ key, label: labels[key], variants })),
-    task_characteristics: TASK_VARIANTS.map(([key, variants]) => ({
-      key,
-      label: labels[key],
-      variants,
-      ...(key === 'forecast_type' ? { not_covered: ['probabilistic'] } : {}),
-    })),
-    models: Object.entries(FAMILY).map(([key, family]) => ({ key, family })),
-  }
-}
-
-// Textes d'exemple renvoyés comme le ferait le serveur, dans la langue demandée.
-const COST: Record<string, Recommendation['cost']> = {
-  ETS: { compute: 'low', parameters: 'few', hardware: 'cpu', implementation: 'easy' },
-  SARIMA: { compute: 'low', parameters: 'few', hardware: 'cpu', implementation: 'moderate' },
-  XGBoost: { compute: 'moderate', parameters: 'moderate', hardware: 'cpu', implementation: 'moderate' },
-  LightGBM: { compute: 'moderate', parameters: 'moderate', hardware: 'cpu', implementation: 'moderate' },
-  LSTM: { compute: 'high', parameters: 'many', hardware: 'gpu', implementation: 'hard' },
-  TCN: { compute: 'high', parameters: 'many', hardware: 'gpu', implementation: 'hard' },
-  Transformer: { compute: 'high', parameters: 'many', hardware: 'gpu', implementation: 'hard' },
-  PatchTST: { compute: 'high', parameters: 'many', hardware: 'gpu', implementation: 'hard' },
-}
-const MOCK_POINT = {
-  en: { strength: 'Example text from the simulated API.', watch: 'Replace with the server answer.' },
-  fr: { strength: "Texte d'exemple de l'API simulée.", watch: 'Remplacé par la réponse du serveur.' },
-}
-const MOCK_FAMILY_NOTE = {
-  en: 'Example family note from the simulated API. The real text comes from the server.',
-  fr: "Note de famille d'exemple de l'API simulée. Le vrai texte vient du serveur.",
-}
-const MOCK_EXCLUSION = {
-  en: 'Example exclusion from the simulated API',
-  fr: "Exclusion d'exemple de l'API simulée",
+export function catalog(): Catalog {
+  return CATALOG
 }
 
 /** Petit hachage stable, pour que le même profil donne toujours le même faux résultat. */
@@ -115,54 +35,79 @@ function hash(text: string): number {
   return h >>> 0
 }
 
-function fakeResult(
-  request: LaunchRequest,
-  language: 'en' | 'fr',
-): Omit<Analysis, 'analysis_id' | 'created_at'> {
-  const profile = { ...request.data_characteristics, ...request.task_characteristics }
+/** Faux score dans {0 ; 0,25 ; … ; 1}, ou null si aucun groupe de ce rôle n'est connu. */
+function fakeScore(seed: string, known: boolean): number | null {
+  return known ? (hash(seed) % 5) / 4 : null
+}
+
+function fakePlaces(profile: Record<string, string>, models: string[], excluded: Set<string>): Place[] {
   const seed = JSON.stringify(profile)
-  const chosen = Object.keys(request.models).filter((m) => request.models[m] && FAMILY[m])
-  // Exemple d'exclusion, pour voir l'affichage : un modèle statistique sur une série non linéaire.
-  const excludedModels =
-    profile.linearity === 'nonlinear' ? chosen.filter((m) => FAMILY[m] === 'statistical') : []
-  const ranked = chosen
-    .filter((m) => !excludedModels.includes(m))
-    .sort((a, b) => hash(seed + a) - hash(seed + b))
-  const matched = Object.entries(profile)
-    .filter(([, v]) => v !== 'unknown')
-    .slice(0, 4)
-    .map(([k, v]) => `${k}.${v}`)
-  const levels = ['local_best_practice', 'good_practice', 'good_practice', 'good_idea'] as const
-  const recommendations: Recommendation[] = ranked.slice(0, 3).map((model, i) => ({
-    rank: i + 1,
-    model,
-    family: FAMILY[model],
-    score: Math.round((0.74 - i * 0.07) * 100) / 100,
-    evidence: { W: Math.round((11.5 - i * 4) * 10) / 10, level: levels[i] },
-    interpretation: {
-      matched_variants: matched,
-      studies_count: 12 - i * 3,
-      outperformed: ranked.slice(3, 5),
-    },
-    cost: COST[model],
-    points_to_know: { strengths: [MOCK_POINT[language].strength], watch_out: [MOCK_POINT[language].watch] },
-  }))
-  const families = [...new Set(recommendations.map((r) => r.family))]
+  const roles = new Set(GROUPS.filter((g) => profile[g.key]).map((g) => g.role))
+  const places: Place[] = models
+    .filter((m) => !excluded.has(m))
+    .map((m) => ({
+      rang: 1,
+      modeles: [m],
+      famille: FAMILY[m],
+      s_cap: fakeScore(`${seed}cap${m}`, roles.has('capital')),
+      s_int: fakeScore(`${seed}int${m}`, roles.has('intermediaire')),
+      exclu: false,
+    }))
+  places.sort(
+    (a, b) =>
+      (b.s_cap ?? -1) - (a.s_cap ?? -1) ||
+      (b.s_int ?? -1) - (a.s_int ?? -1) ||
+      a.modeles[0].localeCompare(b.modeles[0]),
+  )
+  places.forEach((place, i) => {
+    const previous = places[i - 1]
+    place.rang =
+      previous && previous.s_cap === place.s_cap && previous.s_int === place.s_int ? previous.rang : i + 1
+  })
+  const last = places.length + 1
+  return [
+    ...places,
+    ...models
+      .filter((m) => excluded.has(m))
+      .map((m) => ({ rang: last, modeles: [m], famille: FAMILY[m], s_cap: null, s_int: null, exclu: true })),
+  ]
+}
+
+function fakeResult(request: LaunchRequest): AnalysisResult {
+  const profile = { ...request.data_characteristics, ...request.task_characteristics }
+  // Exemple d'exclusion, pour voir l'affichage : modèles statistiques sur une dynamique non linéaire.
+  const excluded = new Set(profile.DYN === 'DYN_NLIN' ? ['ETS', 'ARIMA'] : [])
+  const chosen = MODELS.filter((m) => request.models[m])
+  const free = fakePlaces(profile, MODELS, excluded).filter((p) => !p.exclu)
+  const missing = GROUPS.filter((g) => !profile[g.key]).map((g) => g.key)
   return {
-    matrix_version: VERSION,
-    recommendations,
-    extensions: ranked.slice(3, 5).map((model, i) => ({
-      model,
-      score: Math.round((0.52 - i * 0.04) * 100) / 100,
-      evidence: { W: 3.1, level: 'good_practice' },
+    version_matrice: { numero: VERSION.number, empreinte: FAKE_EMPREINTE },
+    profil_connu: profile,
+    groupes_utilises: GROUPS.filter((g) => profile[g.key] && g.role !== 'filtre').map((g) => g.key),
+    groupes_manquants: missing,
+    classement: free,
+    classement_restreint: fakePlaces(profile, chosen, excluded),
+    famille_recommandee: free.find((p) => p.s_cap !== null && p.famille !== 'Référence')?.famille ?? null,
+    exclus: [...excluded].map((m) => ({
+      modele: m,
+      variante: 'DYN_NLIN',
+      type: 'exclusion' as const,
+      note_fixee: 0,
+      raison_fr: "Exemple d'exclusion de l'API simulée.",
+      raison_en: 'Example exclusion from the simulated API.',
     })),
-    excluded: excludedModels.map((model) => ({
-      model,
-      rule: 'linearity.nonlinear',
-      reason: MOCK_EXCLUSION[language],
+    scenarios: GROUPS.filter((g) => !profile[g.key] && g.role !== 'filtre').map((g) => ({
+      groupe: g.key,
+      si: Object.fromEntries(
+        g.variants.map((v) => [
+          v.code,
+          fakePlaces({ ...profile, [g.key]: v.code }, MODELS, excluded)
+            .filter((p) => !p.exclu)
+            .map((p) => p.modeles),
+        ]),
+      ),
     })),
-    family_notes: families.slice(0, 1).map((family) => ({ family, text: MOCK_FAMILY_NOTE[language] })),
-    warnings: [],
+    avertissements: [],
   }
 }
 
@@ -181,7 +126,8 @@ interface State {
   emailTokens: Record<string, { email: string; kind: 'confirm' | 'reset' }>
 }
 
-const STORAGE_KEY = 'ts_mock_db'
+// Version 2 : nouveau format des analyses (les anciennes données du navigateur sont ignorées).
+const STORAGE_KEY = 'ts_mock_db_v2'
 
 function seed(): State {
   const demo: StoredUser = {
@@ -195,58 +141,40 @@ function seed(): State {
   }
   const profiles: Array<[Record<string, string>, Record<string, string>, Feedback | null]> = [
     [
-      {
-        history_length: 'medium',
-        trend_strength: 'strong',
-        trend_nature: 'stochastic',
-        seasonality: 'none',
-        linearity: 'linear',
-        noise: 'low',
-        dimensionality: 'univariate',
-      },
-      { calendar_effects: 'absent', horizon: 'short', forecast_type: 'point' },
+      { DYN: 'DYN_LIN', BRUIT: 'BRUIT_FAIBLE', HIST: 'HIST_MOYEN', SAIS: 'SAIS_ABS', TEND_I: 'TEND_FORTE' },
+      { DIM: 'DIM_UNI', H: 'H_COURT' },
       { useful: true, chosen_model: null },
     ],
     [
-      {
-        history_length: 'long',
-        trend_strength: 'weak',
-        trend_nature: 'unknown',
-        seasonality: 'multiple',
-        linearity: 'nonlinear',
-        noise: 'high',
-        dimensionality: 'panel',
-      },
-      { calendar_effects: 'present', horizon: 'long', forecast_type: 'point' },
+      { DYN: 'DYN_NLIN', BRUIT: 'BRUIT_FORT', HIST: 'HIST_LONG', SAIS: 'SAIS_MULT', CAL: 'CAL_PRES' },
+      { DIM: 'DIM_PANEL', H: 'H_LONG' },
       null,
     ],
     [
-      {
-        history_length: 'medium',
-        trend_strength: 'unknown',
-        trend_nature: 'unknown',
-        seasonality: 'single',
-        linearity: 'nonlinear',
-        noise: 'moderate',
-        dimensionality: 'multivariate',
-      },
-      { calendar_effects: 'absent', horizon: 'medium', forecast_type: 'point' },
+      { DYN: 'DYN_NLIN', BRUIT: 'BRUIT_MOD', HIST: 'HIST_MOYEN', SAIS: 'SAIS_SIMPLE' },
+      { DIM: 'DIM_MULTI', H: 'H_MOYEN' },
       { useful: false, chosen_model: null },
     ],
   ]
-  const all = Object.fromEntries(Object.keys(FAMILY).map((m) => [m, true]))
+  const all = Object.fromEntries(MODELS.map((m) => [m, true]))
   const analyses = profiles.map(([data, task, feedback], i) => {
     const request: LaunchRequest = { data_characteristics: data, task_characteristics: task, models: all }
-    const result = fakeResult(request, 'en')
-    if (feedback) feedback.chosen_model = result.recommendations[0]?.model ?? null
+    const result = fakeResult(request)
+    if (feedback) feedback.chosen_model = result.classement[0]?.modeles[0] ?? null
     return {
-      ...result,
       analysis_id: `c41d7a20-1f0e-4c8b-9a77-2b6f0e9d1a5${i}`,
       created_at: new Date(Date.UTC(2026, 11, 12 - i * 3, 8, 41)).toISOString(),
+      matrix_version: VERSION,
+      language: 'en' as const,
       data_characteristics: data,
       task_characteristics: task,
       models: all,
-      feedback,
+      result,
+      feedback: feedback && {
+        useful: feedback.useful ?? null,
+        chosen_model: feedback.chosen_model ?? null,
+        chosen_model_other: null,
+      },
       source_analysis_id: null,
       owner: demo.user_id,
     }
@@ -363,12 +291,14 @@ export const db = {
   userForToken: (token: string | undefined) => (token ? state.accessTokens[token] : undefined),
   createAnalysis(owner: string, request: LaunchRequest, language: 'en' | 'fr'): Analysis & { owner: string } {
     const analysis = {
-      ...fakeResult(request, language),
       analysis_id: uuid(),
       created_at: new Date().toISOString(),
-      data_characteristics: request.data_characteristics,
-      task_characteristics: request.task_characteristics,
+      matrix_version: VERSION,
+      language,
+      data_characteristics: request.data_characteristics ?? {},
+      task_characteristics: request.task_characteristics ?? {},
       models: request.models,
+      result: fakeResult(request),
       feedback: null,
       source_analysis_id: request.source_analysis_id ?? null,
       owner,
@@ -388,10 +318,8 @@ export const db = {
         analysis_id: a.analysis_id,
         created_at: a.created_at,
         matrix_version: a.matrix_version,
-        first_model: a.recommendations[0]?.model ?? '—',
-        profile_summary: ['history_length', 'linearity', 'noise', 'dimensionality', 'horizon'].map(
-          (k) => `${k}.${a.data_characteristics?.[k] ?? a.task_characteristics?.[k]}`,
-        ),
+        first_place: a.result.classement[0]?.modeles ?? [],
+        profile_summary: [...Object.values(a.data_characteristics), ...Object.values(a.task_characteristics)],
         feedback: a.feedback ?? null,
         source_analysis_id: a.source_analysis_id ?? null,
       }))
@@ -399,12 +327,28 @@ export const db = {
   setFeedback(owner: string, id: string, feedback: Feedback) {
     const analysis = db.analysisFor(owner, id)
     if (!analysis) return null
-    analysis.feedback = { ...(analysis.feedback ?? { useful: null, chosen_model: null }), ...feedback }
+    analysis.feedback = {
+      useful: feedback.useful ?? null,
+      chosen_model: feedback.chosen_model ?? null,
+      chosen_model_other: feedback.chosen_model_other ?? null,
+    }
     save()
     return analysis.feedback
   },
 }
 
-export const isKnownVariant = (key: string, variant: string): boolean =>
-  [...DATA_VARIANTS, ...TASK_VARIANTS].some(([k, vs]) => k === key && vs.includes(variant))
-export const isKnownModel = (key: string): boolean => key in FAMILY
+/** Groupe connu de cette nature (« donnees » ou « tache ») et variante de ce groupe. */
+export function checkProfile(
+  profile: Record<string, string> | undefined,
+  side: 'data_characteristics' | 'task_characteristics',
+): Record<string, string> {
+  const list = side === 'data_characteristics' ? CATALOG.data_characteristics : CATALOG.task_characteristics
+  const fields: Record<string, string> = {}
+  for (const [key, value] of Object.entries(profile ?? {})) {
+    const group = list.find((g) => g.key === key)
+    if (!group) fields[`${side}.${key}`] = 'unknown_characteristic'
+    else if (!group.variants.some((v) => v.code === value)) fields[`${side}.${key}`] = 'unknown_variant'
+  }
+  return fields
+}
+export const allModels = (): string[] => MODELS

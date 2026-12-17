@@ -95,7 +95,7 @@ class ResumeSortie(BaseModel):
     analysis_id: uuid.UUID
     created_at: datetime
     matrix_version: VersionCourte
-    first_model: str | None
+    first_place: list[str]  # modèles de la première place du classement libre (vide si aucun)
     profile_summary: list[str]
     feedback: AvisSortie | None
     source_analysis_id: uuid.UUID | None

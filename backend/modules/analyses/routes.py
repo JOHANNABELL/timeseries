@@ -31,10 +31,10 @@ def _version(a: Analyse) -> VersionCourte:
     return VersionCourte(id=a.id_version, number=a.resultat_json["version_matrice"]["numero"])
 
 
-def _premier(a: Analyse) -> str | None:
-    """Première place du classement libre, par exemple « XGBoost ou LightGBM »."""
+def _premiere_place(a: Analyse) -> list[str]:
+    """Modèles de la première place du classement libre, par exemple [« LightGBM », « XGBoost »]."""
     classement = a.resultat_json["classement"]
-    return " ou ".join(classement[0]["modeles"]) if classement else None
+    return list(classement[0]["modeles"]) if classement else []
 
 
 def _complete(a: Analyse) -> AnalyseSortie:
@@ -81,7 +81,7 @@ def lister(
                 analysis_id=a.id_analyse,
                 created_at=a.date_analyse,
                 matrix_version=_version(a),
-                first_model=_premier(a),
+                first_place=_premiere_place(a),
                 profile_summary=[*a.donnees_json.values(), *a.tache_json.values()],
                 feedback=_avis(a),
                 source_analysis_id=a.id_analyse_source,

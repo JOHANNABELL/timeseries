@@ -108,7 +108,7 @@ def test_avis(client, pro):
 
 def test_premier_modele_dans_l_historique(client, pro):
     _lancer(client, pro, task_characteristics={"H": "H_LONG"})
-    assert client.get(API, headers=pro).json()["items"][0]["first_model"] == "LSTM"
+    assert client.get(API, headers=pro).json()["items"][0]["first_place"] == ["LSTM"]
 
 
 def test_suppression_du_compte_garde_les_analyses_anonymes(client, pro):

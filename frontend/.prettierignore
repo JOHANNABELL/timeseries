@@ -1,3 +1,5 @@
 dist
 coverage
 package-lock.json
+src/api/schema.gen.ts
+src/mocks/catalogue.json
